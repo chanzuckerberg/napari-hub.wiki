@@ -65,6 +65,7 @@ Design works iteratively with both UX research and engineering: The final hub de
 * [Layout options for feedback on the plugin page](https://www.figma.com/file/DwzCNiWrpLN9PVlrjWRjn9/?node-id=146%3A2)
 
 **[v0 final design specifications](https://www.figma.com/file/pDKU0CdSzpSWGaoXXQVJLz/v0-hub-final-designs?node-id=0%3A1)**
+
 (Use the top left section of the sidebar in this Figma file to navigate between final designs for each page of the hub, illustrations and icons, and visual explanations showing how the designs change at various screen widths.)
 _Final designs are subject to slight updates, and also are only considered final for this first release: we will continue to iterate the hub and its design moving forward._
 
