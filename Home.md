@@ -48,4 +48,25 @@ User experience research (UXR) centers on a community of users, employing a seri
 
 ## Design
 
+This is where you can find designs for the upcoming iteration of the napari hub.
+
+### How does design fit in?
+
+Design works iteratively with both UX research and engineering: The final hub designs are informed by UX research, and sometimes early design works helps to frame research, as in the case of user testing. The design scope of each release is dependent upon both engineering feasibility and user needs.
+
+### Mockups
+
+**Design explorations**
+* [Landing page layout explorations](https://www.figma.com/file/0f0J1hjaSEUAhmUDpTaVMo/?node-id=77%3A0)
+* [Plugin page layout explorations](https://www.figma.com/file/DwzCNiWrpLN9PVlrjWRjn9/?node-id=13%3A40)
+
+**Designs for user testing**
+* [Prototype for testing the overall flow and landing page design](https://www.figma.com/proto/1fyQEp5hAyyTJyHAZpkNNW/Flow?page-id=18%3A98&node-id=18%3A104&viewport=246%2C278%2C0.08507812023162842&scaling=min-zoom)
+* [Layout options for feedback on the plugin page](https://www.figma.com/file/DwzCNiWrpLN9PVlrjWRjn9/?node-id=146%3A2)
+
+**[v0 final design specifications](https://www.figma.com/file/pDKU0CdSzpSWGaoXXQVJLz/v0-hub-final-designs?node-id=0%3A1)**
+(Use the top left section of the sidebar in this Figma file to navigate between final designs for each page of the hub, illustrations and icons, and visual explanations showing how the designs change at various screen widths.)
+_Final designs are subject to slight updates, and also are only considered final for this first release: we will continue to iterate the hub and its design moving forward._
+
+
 ## Engineering
