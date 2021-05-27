@@ -1,0 +1,1 @@
+Plugin developers can use the hub to share their plugin with the napari community.
