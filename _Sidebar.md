@@ -1,1 +1,0 @@
-For Plugin Developers
