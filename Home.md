@@ -4,7 +4,7 @@ This page is to track resources for the napari hub development team, such as UXR
 
 ## UXR
 
-Welcome to the napari hub ux research library! Here we’ll be sharing the user experience research findings that have helped our team make decisions grounded in community needs and value.
+Here you can find user experience research findings that have helped our team make decisions grounded in community needs and value.
 
 ### _What is User Experience Research?_
 User experience research (UXR) centers on a community of users, employing a series of methodologies to understand who they think and behave, identify their needs/motivations and challenges, evaluate their perception of existing functionality- all to help product teams make informed decisions that will add value to a community. You can learn more about UXR methods [here](https://www.nngroup.com/articles/ux-research-cheat-sheet/), and more about UX research at CZI [here](https://cziscience.medium.com/product-design-user-experience-research-to-accelerate-science-f9fbbb0d0a06) and [here](https://cziscience.medium.com/user-experience-research-in-the-imaging-field-6bb89e592bb9).
