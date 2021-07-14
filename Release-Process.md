@@ -18,4 +18,4 @@ When everything looks good, click on `Publish` to publish the release! 🎉
 
 ## 4. Post-Deployment smoke test
 
-Wait for the [GitHub action deployment](https://github.com/chanzuckerberg/napari-hub/actions/workflows/deploy.yml?query=event%3Apush) to complete. Once it's done, review the production site at https://napari-hub.org and verify things are working.
+Wait for the [GitHub action deployment](https://github.com/chanzuckerberg/napari-hub/actions/workflows/deploy.yml?query=event%3Apush+is%3Ain_progress) to complete. Once it's done, review the production site at https://napari-hub.org and verify things are working.
