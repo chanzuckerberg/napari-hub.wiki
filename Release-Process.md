@@ -14,7 +14,7 @@ Make sure there's no objection with the release and that people have reviewed th
 
 Draft a new release [here](https://github.com/chanzuckerberg/napari-hub/releases/new). The tag version **and** release title should be the **same**, and the version should follow [semver](https://semver.org/). The description should be the change list.
 
-When everything looks good, click on `Publish` to publish the release! 🎉 
+When everything looks good, click on `Publish` to publish the release! 🎉 🎉 
 
 ## 4. Post-Deployment smoke test
 
