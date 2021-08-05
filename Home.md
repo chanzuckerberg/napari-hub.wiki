@@ -51,7 +51,12 @@ User experience research (UXR) centers on a community of users, employing a seri
 **Goal:** evaluate task completion, ease and comprehension sentiment of user journey to search and choose a napari plugin. Identify areas of confusions and opportunities for design improvements prior to development.  
 **Impact:** Changes made to layout to improve flow clarity, prioritize relevant metadata, and ensure site allows users to perform tasks as expected.
 
+V1 Work!
 
+[**Hub Plugin Categories**](https://docs.google.com/document/d/1d7eW5OiXo5T5oPGOJS1yN-OKQN4XECY-BO7BrsJcv0I/edit?usp=sharing ) (July-September 2021)
+**Goal:** Gain stronger understanding of category content, architecture, and representation will allow our team to make design decisions that improve users’ ability to discover, compare, and evaluate a plugin that “just works” for their need, reducing wasted time in search and instilling more confidence in the ecosystem. A strong framework will help developers place their plugin in context valuable to the end user. 
+
+**Impact:** Changes made to search experience to allow users to explore plugins by grounding dimensions that make sense to them.
 
 
 ## Design
