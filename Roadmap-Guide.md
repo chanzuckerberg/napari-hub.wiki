@@ -1,5 +1,3 @@
-# Roadmap
-
 We maintain our product [roadmap](https://github.com/chanzuckerberg/napari-hub/projects/1) for the napari hub as a project board in our Github repo. Our product roadmap is where you can learn about what features we're working on, what stage they're in, and when we hope to make them available. Questions or comments about items on the roadmap? [Join the discussion](https://github.com/chanzuckerberg/napari-hub/discussions).
 
 ## Release Phases
