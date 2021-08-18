@@ -8,7 +8,7 @@ Release phases indicate the stages that the product or feature goes through, fro
     Features still under heavy development, and subject to change. No documentation or support provided. May only be available for specific users.
 * **beta**: *Publicly available in limited capacity* <br />
     Features mostly complete and documented. Timeline and requirements for full release usually published. Support may be limited.
-* **full**: *Generally available to all customers* <br />
+* **full**: *Generally available to all users* <br />
     Ready for wide use, with documentation and support from the napari hub team. 
 
 Some of our features may still be in the exploratory stages and have no timeframe available. These are included in the roadmap for early feedback. These are marked as follows:
