@@ -10,6 +10,8 @@ You can learn more by exploring:
 
 ## Product
 
+- [Roadmap](https://github.com/chanzuckerberg/napari-hub/projects/1) & [Roadmap guide](https://github.com/chanzuckerberg/napari-hub/wiki/Roadmap-Guide)
+
 ## UXR
 
 Here you can find user experience research findings that have helped our team make decisions grounded in community needs and value.
@@ -87,3 +89,4 @@ _Final designs are subject to slight updates, and also are only considered final
 
 ### Infrastructure diagram
 [lucidchart](https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/view)
+
