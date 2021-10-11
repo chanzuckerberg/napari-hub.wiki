@@ -1,43 +1,5 @@
 High-level documentation for the napari hub frontend architecture.
 
-## Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Components](#components)
-  - [Composition](#composition)
-  - [Types](#types)
-  - [Styling](#styling)
-  - [Material UI](#material-ui)
-  - [Icons](#icons)
-  - [Responsive Design](#responsive-design)
-    - [Why Fresnel?](#why-fresnel)
-    - [Breakpoints](#breakpoints)
-- [State Management](#state-management)
-  - [URL Parameters](#url-parameters)
-  - [SPDX](#spdx)
-  - [Plugin Data](#plugin-data)
-  - [Plugin Search](#plugin-search)
-    - [Searching](#searching)
-      - [Creating the index](#creating-the-index)
-      - [User Queries](#user-queries)
-    - [Filtering](#filtering)
-    - [Chips](#chips)
-      - [Query Parameter Serialization](#query-parameter-serialization)
-    - [Sorting](#sorting)
-      - [Relevance](#relevance)
-- [Pages](#pages)
-  - [Plugin Page](#plugin-page)
-    - [Markdown Rendering](#markdown-rendering)
-    - [Dynamic TOC from Markdown](#dynamic-toc-from-markdown)
-  - [Search Page](#search-page)
-    - [Description Rendering](#description-rendering)
-  - [Markdown Pages (FAQ, About, Privacy, etc.)](#markdown-pages-faq-about-privacy-etc)
-    - [Dynamic TOC from HTML](#dynamic-toc-from-html)
-- [Server Side Rendering](#server-side-rendering)
-  - [Client vs. Server](#client-vs-server)
-  - [SEO](#seo)
-  - [Performance](#performance)
-
 ## Components
 
 Conceptually, you can think of the frontend as a [function that takes in some
