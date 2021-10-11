@@ -1,5 +1,3 @@
-# Frontend Project Structure
-
 - [eslint/](../tree/main/frontend/eslint): [ESLint](./tooling.md#linting) configuration files split up by environment.
 - [jest/](../tree/main/frontend/jest/): [Jest](./testing.md) configuration files for unit/integration/E2E tests.
   - [e2e.config.js](../tree/main/frontend/jest/e2e.config.js): Jest configuration file for E2E tests.
