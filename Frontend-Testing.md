@@ -1,19 +1,9 @@
-# Frontend Testing
-
 We use several automated testing strategies for the napari hub frontend. Testing
 is handled entirely using [Jest](https://jestjs.io/) and community plugins. For
 unit and integration tests, we use Jest with [React Testing
 Library](https://testing-library.com/docs/react-testing-library/intro/), and for
 E2E tests, we use Jest and
 [Playwright](https://github.com/playwright-community/jest-playwright).
-
-## Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Fixture Data](#fixture-data)
-- [Unit / Integration Tests](#unit-integration-tests)
-- [E2E Tests](#e2e-tests)
-- [Snapshots](#snapshots)
 
 ## Fixture Data
 
