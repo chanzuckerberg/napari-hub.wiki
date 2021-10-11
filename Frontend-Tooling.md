@@ -1,20 +1,3 @@
-# Frontend Tooling
-
-## Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [TypeScript](#typescript)
-- [Linting](#linting)
-- [Styling](#styling)
-  - [Tailwind](#tailwind)
-  - [SCSS Modules](#scss-modules)
-    - [Type Definitions](#type-definitions)
-- [Package Scripts](#package-scripts)
-- [Development Mode](#development-mode)
-  - [Disabling the Mock Server](#disabling-the-mock-server)
-- [Building for Production](#building-for-production)
-- [Plop Generator](#plop-generator)
-
 ## TypeScript
 
 [TypeScript](https://www.typescriptlang.org/) is a superset language of
