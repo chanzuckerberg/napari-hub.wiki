@@ -2,6 +2,7 @@ The napari hub lets users explore napari plugins based on the Imaging Modalities
 
 This guide orients plugin developers to the information architecture we implement and how to label their plugin so that it can be viewed using categories.
 
+![preview of categories filters](https://user-images.githubusercontent.com/1245615/146843891-4f0cef00-78ab-4cd9-a5de-7f0a35be9ce8.png)
 ## Information architecture design principles
 
 A few key principles guided the design and development of the information architecture of feature:
