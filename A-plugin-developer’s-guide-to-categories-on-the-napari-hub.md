@@ -40,13 +40,15 @@ For example, imagine a plugin which implements a pre-trained deep learning model
 
 The plugin developer would label their plugin by adding the following to their .napari/config.yml file:
 
-`labels:`
-` ontology: EDAM-BIOIMAGING:alpha06`
-` terms:`
-` - 3D Image # Data Shape`
-` - Cell segmentation # Processing step`
-` - Model-based segmentation # Processing step`
-` - Fluorescence Microscopy # Imaging Modality`
+``` YAML
+labels:
+  ontology: EDAM-BIOIMAGING:alpha06
+  terms:
+  - 3D Image # Data Shape
+  - Cell segmentation # Processing step
+  - Model-based segmentation # Processing step
+  - Fluorescence Microscopy # Imaging Modality
+```
 
 Then, on the napari hub if a user filtered by “Image Segmentation” under “Workflow Step”, all plugins including any type of segmentation in their EDAM terms would be displayed, including the above example (because both “Cell segmentation” and “Model-based segmentation” are children of “Image segmentation”)
 
