@@ -10,7 +10,7 @@ You can learn more by exploring:
 
 ## Product
 
-- [Roadmap](https://github.com/chanzuckerberg/napari-hub/projects/1) & [Roadmap guide](https://github.com/chanzuckerberg/napari-hub/wiki/Roadmap-Guide)
+- [Roadmap](https://github.com/orgs/chanzuckerberg/projects/12/views/1) & [Roadmap guide](https://github.com/chanzuckerberg/napari-hub/wiki/Roadmap-Guide)
 
 ## UXR
 
