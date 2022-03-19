@@ -22,8 +22,6 @@ To support these principles
 
 ## Labeling your plugin
 
-*Note, the functionality described here has not yet launched but will be live no earlier than Jan 25, 2022.*
-
 On the napari hub search page, we present filters for Imaging Modality, Workflow Step, and Supported Data that map onto corresponding terms in the [EDAM Bioimaging ontology](https://github.com/edamontology/edam-bioimaging). 
 
 * Imaging Modality corresponds to the [Topic > Imaging](https://bioportal.bioontology.org/ontologies/EDAM-BIOIMAGING/?p=classes&conceptid=http%3A%2F%2Fedamontology.org%2Ftopic_3382) class
