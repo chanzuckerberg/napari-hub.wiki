@@ -73,3 +73,37 @@ MOCK_SERVER=false API_URL=https://api.napari-hub.org yarn dev
 yarn build
 API_URL=https://api.napari-hub.org yarn start
 ```
+
+## Creating Components
+
+### What is JSX?
+
+### What are hooks?
+
+### How to organize components?
+
+### How to organize copy strings? (I18n)
+
+### Component Best Practices
+
+## Testing
+
+### Unit / Integration Tests
+
+### Snapshot Tests
+
+### E2E Tests
+
+## Creating a Pull Request (PR)
+
+### How do I create a PR?
+
+### PR Best Practices
+
+## Deployment and Releases
+
+### How is my code deployed?
+
+### When is my code released to production?
+
+### Feature Flagging
