@@ -2,7 +2,7 @@ The napari hub frontend is React based web application written in primarily Type
 
 ## Learning Material
 
-The frontend is built with a log of different technologies. Below you'll find a list of links you can check out to get familiar with our tech stack:
+The frontend is built with a lot of different technologies. Below you'll find a list of links you can check out to get familiar with our tech stack:
 
 - [MDN Getting Started with the Web](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web)
 - [web.dev Learn CSS!](https://web.dev/learn/css/)
