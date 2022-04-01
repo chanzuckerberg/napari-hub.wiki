@@ -102,7 +102,44 @@ API_URL=https://api.napari-hub.org yarn start
 
 ### Components
 
+Components are stored in `src/components`. Each component should be named using `PascalCase`, and should have the following file structure:
+
+```
+src/components/
+  NewComponent/
+    index.ts
+    NewComponent.ts
+    NewComponent.test.ts // [Optional] Unit tests
+    NewComponent.module.scss // [Optiona] SCSS styles
+```
+
 ### Copy Strings (i18n)
+
+Copy strings are stored in the `i18n` directory. The file structure should look like:
+
+```
+i18n/
+  en/
+    about.mdx
+    common.json
+    contact.mdx
+    footer.json
+    ...
+  es/
+    ...
+  jp/
+    ...
+```
+
+The `MDX` files are markdown content used for the static pages like `/faq`,
+`/about`, and `/privacy`.
+
+The JSON files contain strings that are used for titles and texts used
+throughout the napari hub. Using this framework, it's also possible to add
+support for different languages and take advantage of the interpolation
+functionality for i18n.
+
+
 
 ### Hooks
 
@@ -347,6 +384,8 @@ export function Example({ prop1, prop2 }: Props) {
   )
 }
 ```
+
+## Internationalization (i18n)
 
 ## Testing
 
