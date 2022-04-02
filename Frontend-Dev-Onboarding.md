@@ -100,6 +100,12 @@ API_URL=https://api.napari-hub.org yarn start
 
 ## Project File Structure
 
+### Constants
+
+The `src/constants` directory is used for shared constants. If the module is
+used for a specific feature or component, you can colocate the module with the
+feature / component.
+
 ### Components
 
 Components are stored in `src/components`. Each component should be named using `PascalCase`, and should have the following file structure:
@@ -114,6 +120,8 @@ src/components/
 ```
 
 ### Copy Strings (i18n)
+
+- [Internationalization (i18n)](#internationalization-i18n)
 
 Copy strings are stored in the `i18n` directory. The file structure should look like:
 
@@ -139,13 +147,69 @@ throughout the napari hub. Using this framework, it's also possible to add
 support for different languages and take advantage of the interpolation
 functionality for i18n.
 
-
+Each language directory should include the same files with the same names.
 
 ### Hooks
 
+Any shared custom hooks can be stored in `src/hooks`. Each file should have
+start with `use` and be named in camel case. For example, we could use the
+following name for a login hook:
+
+```sh
+touch src/hooks/useLogin.ts
+```
+
+### Pages
+
+- [Next.js Routing](https://nextjs.org/docs/routing/introduction)
+
+The `src/pages` directory is used to store pages on the napari hub. Every
+possible URL at `https://napari-hub.org` has a corresponding page component
+located in `src/pages`.
+
+Check out the Next.js Routing docs to get a better understanding of how the file structure works.
+
+#### MDX Pages
+
+MDX Pages are special because instead of creating a file in `src/pages`, you
+need to instead create a file in `i18n/<lang>`. For example, if you wanted to
+add a new page `/example`, you would run:
+
+```sh
+# Use asterisk to create MDX file for all supported locales.
+touch i18n/*/example.mdx
+```
+
+### Store
+
+- [UI State](#ui-state)
+
+The `src/store` directory contains code for shared UI state. This is used for
+sharing data across multiple components.
+
+### Types
+
+The `src/types` directory is used for shared types. If the module is used for a
+specific feature or component, you can colocate the module with the feature /
+component.
+
 ### Utilities
 
+The `src/utils` directory is used for shared utilities. If the module are used
+for a specific feature or component, you can colocate the module with the
+feature / component.
+
 ### Tests
+
+Unit / Integration tests are usually stored next to the file they're testing, and ends with the `.test.ts` or `.test.tsx`. For example:
+
+```
+src/components/Example
+  Example.tsx
+  Example.test.tsx
+  utils.ts
+  utils.test.ts
+```
 
 ## Components
 
@@ -301,6 +365,8 @@ export function NewComponent() {
   return <div className={styles.newComponent}>...</div>
 }
 ```
+
+### UI State
 
 ### Component Best Practices
 
