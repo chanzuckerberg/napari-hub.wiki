@@ -447,13 +447,13 @@ When writing SCSS in an SCSS Module, you don't have to worry about polluting the
 global CSS scope. The names are automatically generated into a hash that is
 unique for the component. For example, `.newComponent` may become `.AJifajia`.
 
+To use SCSS modules, you'll need to import it into your component and pass it into the `className` prop:
+
 ```scss
 .newComponent {
   background: red;
 }
 ```
-
-To use SCSS modules, you'll need to import it into your component and pass it into the `className` prop:
 
 ```tsx
 import styles from './NewComponent.module.scss'
