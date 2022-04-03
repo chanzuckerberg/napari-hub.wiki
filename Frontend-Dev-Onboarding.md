@@ -407,7 +407,7 @@ also helps with reducing the amount of CSS we send to the user's browser.
 
 - [SCSS](https://sass-lang.com/)
 
-If Tailwind CSS does not solve a particular use case, we can use SCSS Modules for styling. SCSS is a syntax extension built on top of CSS, adding things like variables, if-statements, for-loops, dictionaries, and more.
+If Tailwind CSS does not solve a particular use case, we can use SCSS for styling. SCSS is a syntax extension built on top of CSS, adding things like variables, if-statements, for-loops, dictionaries, and more.
 
 New SCSS files can be created using the `.scss` extension:
 
@@ -422,6 +422,9 @@ To use this SCSS file, you'll need to add it to the `_app.tsx` file:
 
 import '@/styles.scss'
 ```
+
+Plain SCSS is still scoped globally, so we recommend using SCSS modules at a
+per-component level whenever possible.
 
 #### SCSS Modules
 
