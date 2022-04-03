@@ -682,7 +682,7 @@ bottleneck at the rendering stage, meaning Time To First Byte (TTFB) may be
 reduced significantly if not careful. Because of this, it's important to only
 use SSR for critical data.
 
-#### Critical vs Lazy Data
+##### Critical vs Lazy Data
 
 The line between what is critical and lazy is not always clear, but can be determined in a systematic way:
 
@@ -704,7 +704,7 @@ at the rendering phase.
 In most cases though, the data you are fetching can probably be fetched
 dynamically with AJAX.
 
-#### How to use SSR?
+##### How to use SSR?
 
 Data can be pre-rendered in a page using the `getServerSideProps()` function:
 
@@ -724,7 +724,7 @@ export async function getServerSideProps() {
 }
 ```
 
-#### How to use AJAX?
+##### How to use AJAX?
 
 We use the [react-query](https://react-query.tanstack.com/) package for fetching
 data on the client:
