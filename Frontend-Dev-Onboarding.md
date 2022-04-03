@@ -363,7 +363,9 @@ Prefer Tailwind CSS whenever possible. If it's not possible in Tailwind, use SCS
 
 - [Tailwind CSS](https://tailwindcss.com/)
 
-Tailwind CSS is a set of utility classes that can be used for styling HTML elements. Each CSS class has represents a specific CSS property and value, and can be used to build complex styled components.
+Tailwind CSS is a set of utility classes that can be used for styling HTML
+elements. Each CSS class represents a specific CSS property and value, and can
+be used to build complex styled components.
 
 For example, the following component will render blue text in a red box:
 
