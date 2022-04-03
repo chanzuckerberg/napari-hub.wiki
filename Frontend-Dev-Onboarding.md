@@ -672,7 +672,7 @@ particular component may cause unnecessary rerenders for unrelated components.
 State management libraries like `valtio` help with reducing these wasted
 rerenders.
 
-However, context does is still beneficial in some **contexts** 🤣. Prop drilling is a pattern of passing down props deep in the component tree. Let's say we have calendar component that's implemented using 4 different components, and they all need access to the same `date` prop. Prop drilling would look like:
+However, context is still beneficial in some **contexts** 🤣. Prop drilling is a pattern of passing down props deep in the component tree. Let's say we have calendar component that's implemented using 4 different components, and they all need access to the same `date` prop. Prop drilling would look like:
 
 **src/components/Calendar/Calendar.tsx**
 
