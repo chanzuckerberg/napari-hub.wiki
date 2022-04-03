@@ -491,7 +491,7 @@ export function Example({ prop1, prop2, prop3 }: Props) {
 
 If you're creating a new component from scratch, create a new directory in the `src/components` directory with the following file structure described in [Project File Structure](#project-file-structure).
 
-### Use `clsx` for conditional styling
+#### Use `clsx` for conditional styling
 
 Sometimes you may want to conditionally add styles to a component. For example,
 in response to a prop. You can conditionally add styles using the `clsx`
