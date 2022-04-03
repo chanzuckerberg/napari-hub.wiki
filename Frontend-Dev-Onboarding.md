@@ -522,6 +522,10 @@ Try to keep state local whenever possible to keep things simple. However, if you
 find yourself needing to share and modify state from multiple components, then
 it's time to move it to global state.
 
+There is, however, a gray area between global and local state called context.
+It's primarily useful for [prop drilling](#use-context-for-prop-drilling), can
+be mistaken as a global state solution.
+
 #### Local State
 
 For local state, you can use React's [useState()](https://reactjs.org/docs/hooks-state.html) hook:
@@ -661,6 +665,177 @@ export function Example({ prop1, prop2 }: Props) {
       ...
     </div>
   )
+}
+```
+
+#### Use context to reduce prop drilling
+
+Context is a React feature that allows us to pass data down an entire component
+tree. Technically, that means we could implement global state using context +
+`useState()`, but it's not recommended because context forces the entire
+component tree to rerender on state change, meaning state changes for a
+particular component may cause unnecessary rerenders for unrelated components.
+State management libraries like `valtio` help with reducing these wasted
+rerenders.
+
+However, context does is still beneficial in some contexts. Prop drilling is a pattern of passing down props deep in the component tree. Let's say we have calendar component that's implemented using 4 different components, and they all need access to the same `date` prop. Prop drilling would look like:
+
+**src/components/Calendar/Calendar.tsx**
+
+```tsx
+import { CalendarMonthView } from './CalendarMonthView'
+import { CalendarWeekView } from './CalendarWeekView'
+import { CalendarToolbar } from './CalendarToolbar'
+
+interface Props {
+  date: Date
+  type?: 'month' | 'week'
+}
+
+export function Calendar({ date, type = 'month' }: Props) {
+  return (
+    <div>
+      <CalendarToolbar date={date} />
+      {type === 'month' && <CalendarMonthView date={date} />}
+      {type === 'week' && <CalendarWeekView date={date} />}
+    </div>
+  )
+}
+```
+
+**src/components/Calendar/CalendarMonthView.tsx**
+
+```tsx
+interface Props {
+  date: Date
+}
+
+export function CalendarMonthView({ date }: Props) {
+  // render calendar month view
+}
+```
+
+**src/components/Calendar/CalendarToolbar.tsx**
+
+```tsx
+interface Props {
+  date: Date
+}
+
+export function CalendarToolbar({ date }: Props) {
+  // render calendar toolbar
+}
+```
+
+**src/components/Calendar/CalendarWeekView.tsx**
+
+```tsx
+interface Props {
+  date: Date
+}
+
+export function CalendarWeekView({ date }: Props) {
+  // render calendar week view
+}
+```
+
+Do you see the pattern here? Every component is declaring the same prop `date` each time, requiring us to pass the prop to every component that needs it. This is not very scalable because it means whenever we want to add new data, we'll need to add a new prop type and pass it to the component.
+
+While the example above is simple, the overhead and complexity increases greatly
+when you add more components, more shared data, and when some of them only need
+a subset of the shared data.
+
+To reduce prop drilling, we can use React's [Context API](https://reactjs.org/docs/context.html) to share data:
+
+**src/components/Calendar/context.tsx**
+
+```tsx
+import { ReactNode, createContext, useContext } from 'react'
+
+interface CalendarData {
+  date: Date
+}
+
+const CalendarContext = createContext<CalendarData>({ date: new Date() })
+
+interface Props extends CalendarData {
+  children: ReactNode
+}
+
+export function CalendarProvider({ children, date }): CalendarData {
+  return <CalendarContext value={{ date }}>{children}</CalendarContext>
+}
+
+export function useCalendar() {
+  const data = useContext(CalendarContext)
+
+  if (!data) {
+    throw new Error('useCalendar must be used in CalendarProvider')
+  }
+
+  return data
+}
+```
+
+**src/components/Calendar/Calendar.tsx**
+
+```tsx
+import { CalendarProvider } from './context'
+import { CalendarMonthView } from './CalendarMonthView'
+import { CalendarWeekView } from './CalendarWeekView'
+import { CalendarToolbar } from './CalendarToolbar'
+
+interface Props {
+  date: Date
+  type?: 'month' | 'week'
+}
+
+export function Calendar({ date, type = 'month' }: Props) {
+  return (
+    <CalendarProvider date={date}>
+      <div>
+        <CalendarToolbar />
+        {type === 'month' && <CalendarMonthView />}
+        {type === 'week' && <CalendarWeekView />}
+      </div>
+    </CalendarProvider>
+  )
+}
+```
+
+**src/components/Calendar/CalendarMonthView.tsx**
+
+```tsx
+import { useCalendar } from './context'
+
+export function CalendarMonthView() {
+  const { date } = useCalendar()
+
+  // render calendar month view
+}
+```
+
+**src/components/Calendar/CalendarToolbar.tsx**
+
+```tsx
+import { useCalendar } from './context'
+
+export function CalendarToolbar() {
+  const { date } = useCalendar()
+
+  // render calendar toolbar
+}
+```
+
+**src/components/Calendar/CalendarWeekView.tsx**
+
+```tsx
+import { useCalendar } from './context'
+
+export function CalendarWeekView() {
+  const { date } = useCalendar()
+
+  // render calendar week view
 }
 ```
 
