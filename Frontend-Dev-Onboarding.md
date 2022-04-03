@@ -531,9 +531,7 @@ works by fetching data on the web server and rendering it as part of the HTML
 response. Think of it like rendering HTML with PHP, but in JavaScript.
 
 For most web applications, the frontend will request data from a web server
-dynamically at runtime and update the HTML with the response data.
-
-The benefit of using SSR is that any data that needs to be rendered on the page
+dynamically at runtime and update the HTML with the response data. The benefit of using SSR is that any data that needs to be rendered on the page
 will be included in the HTML response from the server. For mobile users on slow internet speeds, the web server can fetch and process API data on a faster connection and send the rendered response to the user. For search engine indexers, it's faster to parse static HTML and improve SEO performance.
 
 However, the major drawback of SSR is that data fetching and processing become a
