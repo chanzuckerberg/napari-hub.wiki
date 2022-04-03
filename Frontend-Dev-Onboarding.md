@@ -382,7 +382,7 @@ export function Auth() {
   const { isLoggedIn } = useLogin()
 
   if (!isLoggedIn) {
-    return <p>Pls Login in</p>
+    return <p>Pls login</p>
   }
 
   return <p>You are logged in :)</p>
