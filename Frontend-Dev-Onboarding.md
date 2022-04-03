@@ -361,7 +361,11 @@ current visitor is authenticated:
 ```ts
 import { useQuery } from 'react-query'
 
-function fetchAuth(token: string) {
+interface AuthResponseData {
+  loggedIn: boolean
+}
+
+function fetchAuth(token: string): Promise<AuthResponseData> {
   // fetch auth data using token
 }
 
