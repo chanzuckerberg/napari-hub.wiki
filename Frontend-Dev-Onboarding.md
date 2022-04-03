@@ -1,12 +1,11 @@
-The napari hub frontend is React based web application written in primarily
+The napari hub frontend is a React based web application written in primarily
 TypeScript. This guide will provide all the information you'll need to
-contribute to the napari hub frontend effectively without diving too much into
-the details.
+contribute to the napari hub frontend.
 
 ## Learning Material
 
 The frontend is built with a lot of different technologies. Below you'll find a
-list of links you can check out to get familiar with our tech stack:
+list of links you can check out to get familiar with our tech stack and general web development:
 
 - [MDN Getting Started with the Web](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web)
 - [web.dev Learn CSS!](https://web.dev/learn/css/)
@@ -111,13 +110,27 @@ feature / component.
 Components are stored in `src/components`. Each component should be named using `PascalCase`, and should have the following file structure:
 
 ```
-src/components/
-  NewComponent/
-    index.ts
-    NewComponent.ts
-    NewComponent.test.ts // [Optional] Unit tests
-    NewComponent.module.scss // [Optiona] SCSS styles
+src/components/NewComponent
+├── index.ts                 // File for declaring exports
+├── NewComponent.tsx         // Main component
+├── NewComponent.module.scss // [Optional] Styling
+├── NewComponent.test.tsx    // [Optional] Testing
+├── NestedComponent.tsx      // [Optional] Used by main component
+├── types.ts                 // [Optional] Colocated types file
+└── utils.ts                 // [Optional] Colocated utils file
 ```
+
+Every component module directory should at least include the main component and an `index.ts` file that exports it:
+
+```ts
+export * from './NewComponent'
+```
+
+If a component is used by only the main component, it might make more sense to
+colocate it in the same module directory. However, if you find yourself using it
+in other places, it should be moved to `src/components`. The same reasoning can
+be applied fo `utils.ts` and `types.ts` and their respective shared directories
+`src/utils` and `src/types`.
 
 ### Copy Strings (i18n)
 
@@ -127,16 +140,18 @@ Copy strings are stored in the `i18n` directory. The file structure should look 
 
 ```
 i18n/
-  en/
-    about.mdx
-    common.json
-    contact.mdx
-    footer.json
-    ...
-  es/
-    ...
-  jp/
-    ...
+└── en
+    ├── about.mdx
+    ├── common.json
+    ├── contact.mdx
+    ├── faq.mdx
+    ├── footer.json
+    ├── homePage.json
+    ├── pageTitles.json
+    ├── pluginData.json
+    ├── pluginPage.json
+    ├── preview.json
+    └── privacy.mdx
 ```
 
 The `MDX` files are markdown content used for the static pages like `/faq`,
@@ -169,6 +184,24 @@ located in `src/pages`.
 
 Check out the Next.js Routing docs to get a better understanding of how the file structure works.
 
+```
+src/pages
+├── 404.tsx
+├── 500.tsx
+├── [...parts].tsx
+├── _app.tsx
+├── _document.tsx
+├── api
+│   └── health.ts
+├── derp.tsx
+├── index.tsx
+├── plugins
+│   └── [name].tsx
+├── preview.tsx
+├── robots.txt.ts
+└── sitemap.xml.ts
+```
+
 #### MDX Pages
 
 MDX Pages are special because instead of creating a file in `src/pages`, you
@@ -187,11 +220,36 @@ touch i18n/*/example.mdx
 The `src/store` directory contains code for shared UI state. This is used for
 sharing data across multiple components.
 
+```
+src/store
+├── loading.ts
+├── preview.ts
+└── search
+    ├── constants.ts
+    ├── context.tsx
+    ├── engines.ts
+    ├── filter.store.test.ts
+    ├── filter.store.ts
+    ├── queryParameters.ts
+    ├── results.store.ts
+    ├── search.store.ts
+    ├── search.types.ts
+    ├── sorters.test.ts
+    ├── sorters.ts
+    ├── types.ts
+    └── usePlausibleSearchEvents.ts
+```
+
 ### Types
 
 The `src/types` directory is used for shared types. If the module is used for a
 specific feature or component, you can colocate the module with the feature /
 component.
+
+```
+src/types
+└── i18n.ts
+```
 
 ### Utilities
 
@@ -199,16 +257,50 @@ The `src/utils` directory is used for shared utilities. If the module are used
 for a specific feature or component, you can colocate the module with the
 feature / component.
 
+```
+src/utils
+├── featureFlags.ts
+├── format.test.ts
+├── format.ts
+├── index.ts
+├── logger.ts
+├── next.test.ts
+├── next.ts
+├── page.ts
+├── performance.ts
+├── react.test.tsx
+├── react.ts
+├── repo.ts
+├── search.ts
+├── styles.scss
+└── url.ts
+```
+
 ### Tests
 
 Unit / Integration tests are usually stored next to the file they're testing, and ends with the `.test.ts` or `.test.tsx`. For example:
 
 ```
 src/components/Example
-  Example.tsx
-  Example.test.tsx
-  utils.ts
-  utils.test.ts
+├── Example.test.tsx
+├── Example.tsx
+├── utils.test.ts
+└── utils.ts
+```
+
+E2E tests are stored in the `tests/` directory, and also use the `.test.ts` extension:
+
+```
+tests/
+├── pages
+│   ├── home
+│   │   ├── filter.test.ts
+│   │   ├── pagination.test.ts
+│   │   ├── search.test.ts
+│   │   ├── sort.test.ts
+│   │   └── utils.ts
+│   └── plugin.test.ts
+└── tsconfig.json
 ```
 
 ## Components
@@ -392,34 +484,7 @@ export function Example({ prop1, prop2, prop3 }: Props) {
 
 #### Use component file structure for new components
 
-If you're creating a new component from scratch, create a new directory in the `src/components` directory with the following file structure:
-
-```
-src/components/
-  NewComponent/
-    index.ts
-    NewComponent.ts
-    NewComponent.test.ts // [Optional] Unit tests
-    NewComponent.module.scss // [Optiona] SCSS styles
-```
-
-The `index.ts` file should re-export everything in the `NewComponent.ts` file:
-
-```ts
-export * from './NewComponent'
-```
-
-The component should include an interface `Props` for the props it'll accept, and export a function with the same name as the file:
-
-```tsx
-interface Props {
-  ...
-}
-
-export function NewComponent(props: Props) {
-  ...
-}
-```
+If you're creating a new component from scratch, create a new directory in the `src/components` directory with the following file structure described in [Project File Structure](#project-file-structure).
 
 ### Use `clsx` for conditional styling
 
@@ -448,6 +513,96 @@ export function Example({ prop1, prop2 }: Props) {
       ...
     </div>
   )
+}
+```
+
+#### Use SSR for critical data and AJAX for lazy data
+
+[Server Side Rendering
+(SSR)](https://nextjs.org/docs/basic-features/pages#server-side-rendering) is a
+form of
+[pre-rendering](https://nextjs.org/docs/basic-features/pages#pre-rendering) that
+works by fetching data on the web server and rendering it as part of the HTML
+response. Think of it like rendering HTML with PHP, but in JavaScript.
+
+For most web applications, the frontend will request data from a web server
+dynamically at runtime and update the HTML with the response data.
+
+The benefit of using SSR is that any data that needs to be rendered on the page
+will be included in the HTML response from the server. For mobile users on slow internet speeds, the web server can fetch and process API data on a faster connection and send the rendered response to the user. For search engine indexers, it's faster to parse static HTML and improve SEO performance.
+
+However, the major drawback of SSR is that data fetching and processing become a
+bottleneck at the rendering stage, meaning Time To First Byte (TTFB) may be
+reduced significantly if not careful. Because of this, it's important to only
+use SSR for critical data.
+
+#### Critical vs Lazy Data
+
+The line between what is critical and lazy is not always clear, but can be determined in a systematic way:
+
+1. Is the data content that needs to show up in a search engine?
+1. Does the HTML need to be available on initial render for some service?
+
+The plugin description and metadata is a good example. People may want to search
+for a plugin by certain keywords that are present in the description or
+metadata. If we loaded this data using AJAX, then the search engine indexers
+would have a harder time loading the data because it's not available in the
+initial HTML. And while it's possible for Google to render and index JavaScript,
+it's a very slow process because it gets pushed to a queue with no indication of when it'll finish.
+
+We also use SSR for social media tags so that we can generate page previews
+dynamically on a per-plugin level. Most social media websites will not parse
+JavaScript when looking for these tags, so it's critical that we add this data
+at the rendering phase.
+
+In most cases though, the data you are fetching can probably be fetched
+dynamically with AJAX.
+
+#### How to use SSR?
+
+Data can be pre-rendered in a page using the `getServerSideProps()` function:
+
+```tsx
+export default function Page({ data }) {
+  // Render data...
+}
+
+// This gets called on every request
+export async function getServerSideProps() {
+  // Fetch data from external API
+  const res = await fetch(`https://.../data`)
+  const data = await res.json()
+
+  // Pass data to the page via props
+  return { props: { data } }
+}
+```
+
+#### How to use AJAX?
+
+We use the [react-query](https://react-query.tanstack.com/) package for fetching
+data on the client:
+
+```tsx
+import { useQuery } from 'react-query'
+
+function fetchData() {
+  const response = await fetch('https://api.io')
+  return response.json()
+}
+
+function Example() {
+  const { data, isLoading, isError, error } = useQuery('api', fetchData)
+
+  if (isLoading) {
+    return <p>Loading...</p>
+  }
+
+  if (isError) {
+    return <p>Error fetching data: {error}</p>
+  }
+
+  return <pre>{JSON.stringify(data, null,   2)}</pre>
 }
 ```
 
