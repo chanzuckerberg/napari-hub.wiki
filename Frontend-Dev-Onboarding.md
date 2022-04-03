@@ -353,6 +353,44 @@ Rendering `hello` to the DOM will result in the following HTML:
 
 Hooks are a way for us to create reusable functions of UI logic. The most common example is the `useState()` hook which is used for storing rendering state, but you can also build custom hooks for things like authentication or managing query parameters.
 
+For example, one custom hook we may want is an auth hook that checks if the
+current visitor is authenticated:
+
+**src/hooks/useAuth.ts**
+
+```ts
+import { useQuery } from 'react-query'
+
+function fetchAuth(token: string) {
+  // fetch auth data using token
+}
+
+function getUserToken(): string {
+  // get user token somehow
+}
+
+export function useAuth() {
+  const token = getUserToken()
+  const { data, ...rest } = useQuery(['auth', token], () => fetchAuth(token))
+
+  return { isLoggedIn: data.loggedIn, ...rest }
+}
+```
+
+**src/components/Auth/Auth.tsx**
+
+```tsx
+export function Auth() {
+  const { isLoggedIn } = useLogin()
+
+  if (!isLoggedIn) {
+    return <p>Pls Login in</p>
+  }
+
+  return <p>You are logged in :)</p>
+}
+```
+
 ### Styling
 
 Components can be styled in two ways: Tailwind CSS or SCSS.
