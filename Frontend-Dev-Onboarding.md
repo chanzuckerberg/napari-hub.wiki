@@ -589,7 +589,7 @@ export function CountLabel() {
 }
 ```
 
-##### src/components/Count/Count.tsx
+**src/components/Count/Count.tsx**
 
 ```tsx
 import { CountIncrementButton } from './CountIncrementButton'
