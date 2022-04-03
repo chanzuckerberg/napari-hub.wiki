@@ -517,7 +517,7 @@ find yourself needing to share and modify state from multiple components, then
 it's time to move it to global state.
 
 There is, however, a gray area between global and local state called context.
-It's primarily useful for [prop drilling](#use-context-for-prop-drilling), can
+It's primarily useful for [prop drilling](#use-context-for-prop-drilling), but can
 be mistaken as a global state solution.
 
 #### Local State
