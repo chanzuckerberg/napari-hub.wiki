@@ -417,9 +417,9 @@ touch src/styles.scss
 
 To use this SCSS file, you'll need to add it to the `_app.tsx` file:
 
-```ts
-// src/pages/_app.tsx
+**src/pages/\_app.tsx**
 
+```ts
 import '@/styles.scss'
 ```
 
@@ -449,11 +449,15 @@ unique for the component. For example, `.newComponent` may become `.AJifajia`.
 
 To use SCSS modules, you'll need to import it into your component and pass it into the `className` prop:
 
+**src/components/NewComponent/NewComponent.module.scss**
+
 ```scss
 .newComponent {
   background: red;
 }
 ```
+
+**src/components/NewComponent/NewComponent.tsx**
 
 ```tsx
 import styles from './NewComponent.module.scss'
@@ -464,6 +468,102 @@ export function NewComponent() {
 ```
 
 ### UI State
+
+UI state is data that changes over time and affects the HTML being rendered to
+the page. Examples include whether a popup is open or closed, the active tab in
+a group of 3 tabs, or the current search results visible given the current state
+of plugin filters.
+
+There are two types of state: local and global state. Local state is data that is used by a specific component or hook, while global state is data that is shared between multiple components.
+
+Try to keep state local whenever possible to keep things simple. However, if you
+find yourself needing to share and modify state from multiple components, then
+it's time to move it to global state.
+
+#### Local State
+
+For local state, you can use React's [useState()](https://reactjs.org/docs/hooks-state.html) hook:
+
+```tsx
+import { useState } from 'react'
+
+function Example() {
+  const [count, setCount] = useState(0)
+
+  function increment() {
+    setCount(prev => prev + 1)
+  }
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={increment}>Increment</button>
+    </div>
+  )
+}
+```
+
+#### Global State
+
+For global state, we use the [Valtio](https://github.com/pmndrs/valtio) package. You can declare state using the `proxy` function and read state using the `useSnapshot()` function:
+
+**src/store/count**
+
+```tsx
+import { proxy } from 'valtio'
+
+export const countStore = proxy({
+  count: 0,
+})
+```
+
+**src/components/Count/CountIncrementButton.tsx**
+
+```tsx
+import { countStore } from '@/store/count'
+
+export function CountIncrementButton() {
+  const snap = useSnapshot(countStore)
+
+  function increment() {
+    countStore.count++
+  }
+
+  return <button onClick={increment}>Count: {snap.count}</button>
+}
+```
+
+**src/components/Count/CountLabel.tsx**
+
+```tsx
+import { useSnapshot } from 'valtio'
+
+import { countStore } from '@/store/count'
+
+export function CountLabel() {
+  const snap = useSnapshot(countStore)
+
+  return <p>Count: {snap.count}</p>
+}
+```
+
+##### src/components/Count/Count.tsx
+
+```tsx
+import { CountIncrementButton } from './CountIncrementButton'
+import { CountLabel } from './CountLabel'
+
+export function Count() {
+  const snap = useSnapshot(countStore)
+
+  return (
+    <div>
+      <CountIncrementButton />
+      <CountLabel />
+    </div>
+  )
+}
+```
 
 ### Component Best Practices
 
@@ -499,6 +599,7 @@ library:
 
 ```tsx
 import clsx from 'clsx'
+
 import styles from './Example.module.scss'
 
 interface Props {
@@ -605,7 +706,7 @@ function Example() {
     return <p>Error fetching data: {error}</p>
   }
 
-  return <pre>{JSON.stringify(data, null,   2)}</pre>
+  return <pre>{JSON.stringify(data, null, 2)}</pre>
 }
 ```
 
