@@ -205,13 +205,7 @@ src/pages
 #### MDX Pages
 
 MDX Pages are special because instead of creating a file in `src/pages`, you
-need to instead create a file in `i18n/<lang>`. For example, if you wanted to
-add a new page `/example`, you would run:
-
-```sh
-# Use asterisk to create MDX file for all supported locales.
-touch i18n/*/example.mdx
-```
+need to instead create a file in `i18n/<lang>`.
 
 ### Store
 
@@ -928,6 +922,183 @@ function Example() {
 ```
 
 ## Internationalization (i18n)
+
+Internationalization is a framework for creating applications that can adapt to
+different locales. Currently, we use [i18next](https://www.i18next.com/) for
+i18n on the frontend. i18n files are stored in the `i18n` directory and include both `json` and `mdx` files.
+
+The `json` files are for storing copy strings that are used throughout the hub,
+while `mdx` files are used for rendering static, markdown pages.
+
+### JSON i18n
+
+Each i18n `json` file represents an [i18next
+namespace](https://www.i18next.com/principles/namespaces). This allows us to
+load only the required i18n files on a per-page level, reducing the amount of
+data we send per page.
+
+#### `useTranslation` hook
+
+The `useTranslation` hook can be used to access translation strings:
+
+**i18n/en/namespace.json**
+
+```json
+{
+  "count": "The count is {{count}}"
+}
+```
+
+**src/components/Count/Count.tsx**
+
+```ts
+import { useTranslation } from 'next-i18next'
+import { useState } from 'react'
+
+function Count() {
+  const { t } = useTranslation(['namespace'])
+  const [count, setCount] = useState(0)
+
+  function increment() {
+    setCount(prev => prev + 1)
+  }
+
+  return (
+    <div>
+      <p>
+        {t('namespace:count', {
+          replace: { count },
+        })}
+      </p>
+
+      <button onClick={increment}>Increment</button>
+    </div>
+  )
+}
+```
+
+#### `I18n` componnet
+
+The `useTranslation` hook is preferred when you only need access to the strings. However, if you need to render a React node within the translation, you can use the `I18n` component.
+
+**i18n/en/namespace.json**
+
+```json
+{
+  "count": "The count is {{count}}, <learnMoreLink>Learn More!</learnMoreLink>",
+  "learnMoreLink": "http://napari-hub.org/about"
+}
+```
+
+**src/components/Count/Count.tsx**
+
+```ts
+import Link from 'next/link'
+import { useTranslation } from 'next-i18next'
+import { useState } from 'react'
+
+import { I18n } from '@/components/components/I18n'
+
+function Count() {
+  const { t } = useTranslation(['namespace'])
+  const [count, setCount] = useState(0)
+
+  function increment() {
+    setCount(prev => prev + 1)
+  }
+
+  return (
+    <div>
+      <p>
+        <I18n
+          values={{ count }}
+          i18nKey="namespace:count"
+          components={{
+            learnMoreLink: (
+              <Link
+                className="underline"
+                href={t('namespace:learnMoreLink')}
+                newTab
+              />
+            ),
+          }}
+        />
+      </p>
+
+      <button onClick={increment}>Increment</button>
+    </div>
+  )
+}
+```
+
+### MDX i18n
+
+MDX pages follow the same rules for routing as [pages](#pages), so creating a new `mdx` file will also create a new page with the same file name.
+
+### Adding New Files
+
+For `mdx` files, you can simply create a new file.
+
+For `json` files, you will also need to declare the file in several places in order for the frontend to detect it.
+
+1. Create a new file for each language:
+
+   ```sh
+   touch i18n/en/namespace.json
+   touch i18n/es/namespace.json # For Spanish
+   touch i18n/jp/namespace.json # For Japanese
+   ```
+
+1. Add the strings to the `I18nResources` object:
+
+   ```diff
+   diff --git a/frontend/src/constants/i18n.ts b/frontend/src/constants/i18n.ts
+   index bad5750..92a1755 100644
+   --- a/frontend/src/constants/i18n.ts
+   +++ b/frontend/src/constants/i18n.ts
+   @@ -1,6 +1,7 @@
+    import common from '@/i18n/en/common.json';
+    import footer from '@/i18n/en/footer.json';
+    import homePage from '@/i18n/en/homePage.json';
+   +import namespace from '@/i18n/en/namespace.json';
+    import pageTitles from '@/i18n/en/pageTitles.json';
+    import pluginData from '@/i18n/en/pluginData.json';
+    import pluginPage from '@/i18n/en/pluginPage.json';
+   @@ -14,6 +15,7 @@ export const I18nResources = {
+      common,
+      footer,
+      homePage,
+   +  namespace,
+      pageTitles,
+      pluginData,
+      pluginPage,
+
+   ```
+
+1. Add namespace in `serverSideTranslations`:
+   ```diff
+   diff --git a/frontend/src/pages/index.tsx b/frontend/src/pages/index.tsx
+   index 9904eda..7d3cae6 100644
+   --- a/frontend/src/pages/index.tsx
+   +++ b/frontend/src/pages/index.tsx
+   @@ -29,6 +29,7 @@ export async function getServerSideProps({
+        'homePage',
+        'pageTitles',
+        'pluginData',
+   +    'namespace',
+      ] as I18nNamespace[]);
+      const props: Props = { ...translationProps };
+   ```
+
+When creating new files
+
+#### Adding New Languages
+
+Right now, we only have i18n for English. To add a new language, you can copy the the `i18n/en` directory and rename it to the the language code. For example, if we wanted to create a Spanish locale:
+
+```sh
+cp -R i18n/en i18n/es
+```
 
 ## Testing
 
