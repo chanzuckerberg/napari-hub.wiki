@@ -1094,7 +1094,9 @@ When creating new files
 
 #### Adding New Languages
 
-Right now, we only have i18n for English. To add a new language, you can copy the the `i18n/en` directory and rename it to the the language code. For example, if we wanted to create a Spanish locale:
+Right now, we only have i18n for English. To add a new language, you can copy
+the the `i18n/en` directory and rename it to the the language code. For example,
+if you want to create a Spanish locale:
 
 ```sh
 cp -R i18n/en i18n/es
@@ -1102,11 +1104,114 @@ cp -R i18n/en i18n/es
 
 ## Testing
 
+We use [Jest](https://jestjs.io/) for instrumenting all of our tests in the
+frontend. Every test file ends with the `.test.ts` extension, but the kind of
+test it is depends on where the test is located.
+
 ### Unit / Integration Tests
 
-### Snapshot Tests
+Unit tests are used to test functions or components in isolation with their
+dependencies mocked. Integration tests are a step up where only some of the
+dependencies may be mocked, meaning we'd be testing the integration of multiple
+components or functions as part of a whole.
+
+Right now, we don't have a clear separation of unit / integration tests, so
+they're treated similarly and up to the developer to decide what to mock.
+
+Unit / Integration tests are located next to the module they're testing. They're
+usually named the same, with the exception of having `.test.ts` or `.test.tsx`
+as the extension:
+
+```
+src/components/common/Markdown/
+├── Markdown.test.tsx
+├── Markdown.tsx
+├── Markdown.utils.test.ts
+├── Markdown.utils.ts
+```
+
+To run all tests:
+
+```sh
+yarn test
+```
+
+To run a specific test, you can specify a pattern for the file name:
+
+```sh
+# Will test Markdown.test.ts and Markdown.utils.test.ts
+yarn test Markdown
+```
+
+If you're modifying a specific test, it's better to run it in watch mode so that
+Jest can re-run the test faster:
+
+```sh
+yarn test:watch Markdown
+```
+
+#### Snapshot Tests
+
+Snapshot tests are UI tests that write an HTML string representation of the
+component to a file, and then uses that file to compare against the latest
+snapshot to see if anything changed unexpectedly.
+
+Since snapshot testing is part of the unit / integration tests, running `yarn
+test` should be enough to also run the snapshot tests.
+
+When you change a component, you may need to update the snapshots. You can do
+that by running:
+
+```sh
+yarn test:update
+
+# For specific component test  by pattern
+yarn test:update Markdown
+```
 
 ### E2E Tests
+
+End-To-End (E2E) tests are used for testing the actual frontend of the napari
+hub. This works by automating a headless browser to test various workflows
+and features.
+
+E2E tests are located in the `tests/` directory, and they all end with the
+extension `.test.ts`.
+
+To run the E2E tests:
+
+```sh
+yarn e2e
+```
+
+Similar to unit / integration tests, you can run a specific test by using a file
+pattern:
+
+```sh
+# Plugin page E2E tests
+yarn e2e plugin
+```
+
+There is also a watch command you can use to re-run tests when updating the test
+code:
+
+```sh
+yarn e2e:watch plugin
+```
+
+When running the E2E tests, we test for multiple screens since the UI is
+different depending on the screen size. To run a test at a specific screen size,
+you can use the `SCREEN` environment variable:
+
+```sh
+SCREEN=300 yarn e2e:watch plugin
+```
+
+If you want to be able to see the browser when running E2E tests, you can use the `PWDEBUG` variable:
+
+```sh
+PWDEBUG=1 SCREEN=300 yarn e2e:watch plugin
+```
 
 ## Creating a Pull Request (PR)
 
@@ -1119,5 +1224,3 @@ cp -R i18n/en i18n/es
 ### How is my code deployed?
 
 ### When is my code released to production?
-
-### Feature Flagging
