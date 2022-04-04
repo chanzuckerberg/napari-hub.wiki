@@ -1213,11 +1213,13 @@ If you want to be able to see the browser when running E2E tests, you can use th
 PWDEBUG=1 SCREEN=300 yarn e2e:watch plugin
 ```
 
-## Creating a Pull Request (PR)
+## Pull Request Best Practices
 
-### How do I create a PR?
+### Who do I ask for review?
 
-### PR Best Practices
+### Add a description of what you're doing
+
+### Use screenshots / videos for visual changes
 
 ## Deployment and Releases
 
