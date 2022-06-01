@@ -217,6 +217,7 @@ We source this from the [GitHub Licenses API](https://docs.github.com/en/rest/re
 > If you specify a license here which is not an SPDX Identifier, we will display "Other".
 > You can find the full list of SPDX Identifiers at https://spdx.org/licenses/
 
+Need help choosing a license? Check out https://choosealicense.com/
 
 ``` INI
 # setup.cfg
