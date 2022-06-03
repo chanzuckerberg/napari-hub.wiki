@@ -115,7 +115,7 @@ We display this on the detailed plugin page and the plugin listings.
 
 We index this field for searching.
 
-We source this from the `summary` value defined in your napari configuration file.
+We source this from the `summary` value defined in your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -168,7 +168,7 @@ We display this on the detailed plugin page and the plugin listings.
 
 We index this field for searching.
 
-You can set this field by adding authors, along with an optional [ORCID ID](https://orcid.org/) for each author, to your napari configuration file at `.napari-hub/config.yml`.
+You can set this field by adding authors, along with an optional [ORCID ID](https://orcid.org/) for each author, to your napari hub configuration file at `.napari-hub/config.yml`.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -366,7 +366,7 @@ This is a link to the main project site for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Project Site` in the `project_urls` section of your napari configuration file.
+You can set this field by setting a value for `Project Site` in the `project_urls` section of your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -402,7 +402,7 @@ This is a link to further documentation for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Documentation` in the `project_urls` section of your napari configuration file.
+You can set this field by setting a value for `Documentation` in the `project_urls` section of your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -437,7 +437,7 @@ This is a link to user support for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `User Support` in the `project_urls` section of your napari configuration file.
+You can set this field by setting a value for `User Support` in the `project_urls` section of your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -473,7 +473,7 @@ This is a link to where users can report issues with your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Report Issues` in the `project_urls` section of your napari configuration file.
+You can set this field by setting a value for `Report Issues` in the `project_urls` section of your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -508,7 +508,7 @@ This is a link to the Twitter feed for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Twitter` in the `project_urls` section of your napari configuration file.
+You can set this field by setting a value for `Twitter` in the `project_urls` section of your napari hub configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
