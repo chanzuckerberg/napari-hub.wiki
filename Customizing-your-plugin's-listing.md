@@ -1,4 +1,3 @@
-
 napari plugin developers can customize their plugin's listing on the napari hub by updating the metadata associated with their Python package or adding napari-specific configuration files to their GitHub repository.
 
 
@@ -62,6 +61,8 @@ Fields that can be defined through the napari config include...
 Fields that come from the GitHub API
 - [License](#license)
 
+If a `CITATION.cff` file is included in the repository, we will attempt to get author names from it. This will override data in the Authors field taken from pypi, but will NOT override Authors data from `.napari-hub/config.yml`.
+
 ## Fields
 
 For each of the fields in a plugin's listing, we outline below how the field is used and where we source the data.
@@ -115,7 +116,7 @@ We display this on the detailed plugin page and the plugin listings.
 
 We index this field for searching.
 
-We source this from the `summary` value defined in your napari hub configuration file.
+We source this from the `summary` value defined in your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -168,7 +169,7 @@ We display this on the detailed plugin page and the plugin listings.
 
 We index this field for searching.
 
-You can set this field by adding authors, along with an optional [ORCID ID](https://orcid.org/) for each author, to your napari hub configuration file at `.napari-hub/config.yml`.
+You can set this field by adding authors, along with an optional [ORCID ID](https://orcid.org/) for each author, to your napari configuration file at `.napari-hub/config.yml`.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -192,7 +193,7 @@ authors:
 # ...
 ```
 
-If you have not set this in `.napari-hub/config.yml`, we will source this from the `["info"]["author"]` field of the JSON returned by the PyPI API, which can set by setting the `author` value in your package metadata.
+If you have not set this in `.napari-hub/config.yml`, we will source this from the `["info"]["author"]` field of the JSON returned by the PyPI API, which can set by setting the `author` value in your package metadata. 
 
 ``` INI
 # setup.cfg
@@ -202,6 +203,9 @@ author=Deep Ganguli
 # ...
 ```
 
+We currently use regex to split up the `author` string into individual authors on these characters: `',', '&', ' and '`. For example, if the `author` value was originally `'author 1, author 2'`, we will split that up into a list containing `'author 1'` and `'author 2'`, similar to the result of setting authors in `.napari-hub/config.yml`. Any empty strings or strings containing only whitespace existing before and after the splitting process will be removed.
+
+Alternatively, if you have a `CITATION.cff` file, we will get author names from the `given-names` and `family-names` fields or just the `name` field if `given-names` and `family-names` fields don't exist, and override pypi data with that information. `given-names` and `family-names` take priority over `names`. Information gathered from `config.yml` will override data from `CITATION.cff`.
 
 ### License
 
@@ -217,6 +221,7 @@ We source this from the [GitHub Licenses API](https://docs.github.com/en/rest/re
 > If you specify a license here which is not an SPDX Identifier, we will display "Other".
 > You can find the full list of SPDX Identifiers at https://spdx.org/licenses/
 
+
 ``` INI
 # setup.cfg
 [metadata]
@@ -224,8 +229,6 @@ We source this from the [GitHub Licenses API](https://docs.github.com/en/rest/re
 license = MIT
 # ...
 ```
-
-Need help choosing a license? Check out https://choosealicense.com/
 
 ### Version
 
@@ -366,7 +369,7 @@ This is a link to the main project site for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Project Site` in the `project_urls` section of your napari hub configuration file.
+You can set this field by setting a value for `Project Site` in the `project_urls` section of your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -402,7 +405,7 @@ This is a link to further documentation for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Documentation` in the `project_urls` section of your napari hub configuration file.
+You can set this field by setting a value for `Documentation` in the `project_urls` section of your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -437,7 +440,7 @@ This is a link to user support for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `User Support` in the `project_urls` section of your napari hub configuration file.
+You can set this field by setting a value for `User Support` in the `project_urls` section of your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -473,7 +476,7 @@ This is a link to where users can report issues with your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Report Issues` in the `project_urls` section of your napari hub configuration file.
+You can set this field by setting a value for `Report Issues` in the `project_urls` section of your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -508,7 +511,7 @@ This is a link to the Twitter feed for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Twitter` in the `project_urls` section of your napari hub configuration file.
+You can set this field by setting a value for `Twitter` in the `project_urls` section of your napari configuration file.
 
 ``` YAML
 # .napari-hub/config.yml
