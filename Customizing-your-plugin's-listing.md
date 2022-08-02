@@ -46,7 +46,7 @@ We currently support two configuration files:
 
 > NOTE: We currently support loading these metadata from `.napari/` but to prevent confusion with the plugin manifest file (canonically, `napari.yml`), `.napari-hub/` is the preferred location for hub-specific configuration, metadata, and plugin documentation. We will deprecate support for `.napari/` at some point in the future.
 
-Fields that can be defined through the napari config include...
+Fields that can be defined through the napari hub config folder include...
 
 - [Summary](#summary)
 - [Description](#description)
@@ -56,12 +56,14 @@ Fields that can be defined through the napari config include...
 - [Support](#support)
 - [Report Issues](#report-issues)
 - [Twitter](#twitter)
+- [Conda](#conda)
 - [Visibility](#visibility)
 
 Fields that come from the GitHub API
 - [License](#license)
 
-If a `CITATION.cff` file is included in the repository, we will attempt to get author names from it. This will override data in the Authors field taken from pypi, but will NOT override Authors data from `.napari-hub/config.yml`.
+Fields that come from other Github sources
+- [Citation](#citation)
 
 ## Fields
 
@@ -170,6 +172,8 @@ We display this on the detailed plugin page and the plugin listings.
 We index this field for searching.
 
 You can set this field by adding authors, along with an optional [ORCID ID](https://orcid.org/) for each author, to your napari configuration file at `.napari-hub/config.yml`.
+
+If a `CITATION.cff` file is included in the repository, we will attempt to get author names from it. This will override data in the Authors field taken from PyPI, but will NOT override Authors data from `.napari-hub/config.yml`.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -557,6 +561,30 @@ project_urls =
     Source Code = https://github.com/spacetx/starfish
     User Support = https://forum.image.sc/tag/starfish
 # ...
+```
+
+### Citation
+
+The napari hub supports display and downloading of citation information in a variety of formats for plugins which have specified citation information in a `CITATION.cff` file using the Citation File Format.
+
+Learn more about the Citation File Format at https://citation-file-format.github.io/
+
+### Conda
+
+This field is currently only available via the API.
+
+If your plugin is available on `conda-forge` AND the name of the conda-forge package matches the PyPI name, we will find the match automatically and you can safely ignore this field.
+
+However, if your conda-forge package has a different name from your PyPI package or your plugin is available in other conda channels, you can explicitly state channel and package information.
+
+``` YAML
+# .napari-hub/config.yml
+# ...
+conda:
+  - channel: conda-forge
+    package: my-napari-plugin
+  - channel: my-channel
+    package: my-napari-plugin-with-a-different-name
 ```
 
 ### Visibility
