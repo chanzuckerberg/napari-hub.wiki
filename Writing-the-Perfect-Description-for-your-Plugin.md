@@ -74,5 +74,5 @@ Unless your plugin has advanced installation requirements or pre-requisites, the
 
 For examples of strong descriptions, check out the following plugins:
 
-- [affinder](https://github.com/jni/affinder/blob/master/.napari-hub/DESCRIPTION.md)
-- [ome-zarr](https://github.com/ome/napari-ome-zarr/blob/main/.napari-hub/DESCRIPTION.md)
+- [affinder](https://github.com/jni/affinder/blob/master/.napari/DESCRIPTION.md)
+- [ome-zarr](https://github.com/ome/napari-ome-zarr/blob/main/.napari/DESCRIPTION.md)
