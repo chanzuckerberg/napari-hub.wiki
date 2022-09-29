@@ -1,4 +1,4 @@
-# High-level tech documentation: Preview Page
+# Preview Page
 
 ![](https://github.com/chanzuckerberg/napari-hub/raw/main/docs/images/plugin_preview_demo.png)
 
