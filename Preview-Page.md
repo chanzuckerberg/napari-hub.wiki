@@ -1,5 +1,3 @@
-# Preview Page
-
 ![](https://github.com/chanzuckerberg/napari-hub/raw/main/docs/images/plugin_preview_demo.png)
 
 The plugin preview page is a feature that allows plugin developers to view a preview of their plugin page on the napari hub within a pull request. This allows developers to adjust and preview their metadata on the fly, and also to gain insights on the what metadata is missing from their plugin page. This is beneficial because PyPI data is immutable, so the only way to update the metadata is by creating a new version.
