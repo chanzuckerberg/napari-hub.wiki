@@ -10,18 +10,18 @@ page every time you open a new pull request, or update an existing one.
 First, you will need to install the napari Hub Plugin Preview GitHub app to the plugin's repository. 
 Follow [this link](https://github.com/apps/napari-hub) and click the green `Install` button on the right.
 
-![napari hub plugin preview app page with large green install button on the right](./images/app_page.png)
+![napari hub plugin preview app page with large green install button on the right](https://raw.githubusercontent.com/chanzuckerberg/napari-hub/main/docs/images/app_page.png)
 
 Select the account or organization where the plugin repository is hosted.
 
-![GitHub app "choose your location" page with a user account and an organization](./images/choose_install_org.png)
+![GitHub app "choose your location" page with a user account and an organization](https://raw.githubusercontent.com/chanzuckerberg/napari-hub/main/docs/images/choose_install_org.png)
 
 Finally, choose to install to "Only select repositories" by clicking on the text and selecting
 the plugin repository from the dropdown menu. If you have multiple plugins, you can select
 them all. Note that you'll still need to add the workflow to each repository individually,
 [as below](#2-set-up-the-github-workflow). Once you've selected your repository, click `Install` in the bottom left.
 
-![GitHub app "select your repository" page with "Only select repositories" checked and user_account/my_napari_plugin repository selected](./images/choose_install_repository.png)
+![GitHub app "select your repository" page with "Only select repositories" checked and user_account/my_napari_plugin repository selected](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images/choose_install_repository.png)
 
 ### 2. Set up the GitHub workflow
 Now that we've got the GitHub app installed, we need to add a workflow to your repository
@@ -63,7 +63,7 @@ the app will post a comment to your pull request with a link to the preview page
 can take up to 5 minutes for the preview action to complete, and on completion the
 comment is posted almost instantly.
 
-![napari-hub-plugin-preview GitHub app posts comment on open pull request with link to plugin preview](./images/plugin_preview_comment.png)
+![napari-hub-plugin-preview GitHub app posts comment on open pull request with link to plugin preview](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images/plugin_preview_comment.png)
 
 Updates to your pull request will automatically trigger a rebuild of your preview page.
 
@@ -71,14 +71,14 @@ Updates to your pull request will automatically trigger a rebuild of your previe
 
 If you click on the link posted by our GitHub app, you might see something that looks like this:
 
-![plugin preview page with preview banner at the top displaying the different fields the user can fill in. All fields are blue, except for the missing "Report issues site" field, which is orange](./images/plugin_preview_demo.png)
+![plugin preview page with preview banner at the top displaying the different fields the user can fill in. All fields are blue, except for the missing "Report issues site" field, which is orange](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images/plugin_preview_demo.png)
 
 Each of the fields you can edit is listed in the banner at the top of the preview page. 
 Blue fields mean you have provided this value, while orange fields mean you haven't provided it yet. 
 You can click on each orange field to be taken to its location in your plugin page and open a tooltip highlighting what the field is for. 
 The tooltip will also link you to our [Customizing your plugin listing](./customizing-plugin-listing) guide to find out how each field can be edited.
 
-![my-napari-plugin preview page showing tooltip for missing "Report Issues" information](./images/tooltip.png)
+![my-napari-plugin preview page showing tooltip for missing "Report Issues" information](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images/tooltip.png)
 
 If you update your pull request to provide missing information, the relevant fields will be updated to blue - note you can use
 the same URL to preview your latest changes, but it may take up to 5 minutes for the preview to be updated.
@@ -86,14 +86,14 @@ Your friendly GitHub bot will let you know once it's ready.
 
 Once all your fields are complete, the banner will collapse and there will be no further highlights on your preview page.
 
-![my-napari-plugin preview page with collapsed banner showing "All fields complete"](./images/all_fields_complete.png)
+![my-napari-plugin preview page with collapsed banner showing "All fields complete"](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images//all_fields_complete.png)
 
 ### Seeing a warning message?
 You may see a message at the top of the preview page telling you 
 "This preview of `<your-plugin>` was generated from `<some-other-account>/<your-plugin>`, *but your metadata points to
 `<your-account>/<your-plugin>` as the source code*. Learn more."
 
-![plugin preview page showing warning message at the bottom of the top banner](./images/warning_message.png)
+![plugin preview page showing warning message at the bottom of the top banner](https://github.com/chanzuckerberg/napari-hub/blob/main/docs/images//warning_message.png)
 
 Typically, this message would appear if you're working in a fork of the main repository and haven't edited the source
 code URL to point to your own fork. In these cases you can likely disregard this message - once your changes are 
