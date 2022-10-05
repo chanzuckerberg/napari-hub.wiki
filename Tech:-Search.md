@@ -1,4 +1,3 @@
-* * *
 The search functionality for the napari hub is built using a three stage process: search, filter, and sort. This all happens on the browser-side in-memory since our dataset of plugins is not huge and doing it on the frontend in-memory would be way faster and more reliable than backend search. However, we do have plans to move search to the backend in the future so that we may integrate it with napari or napari.org.
 
 ### Search
