@@ -46,12 +46,12 @@ The following are fields included in GitHub Metadata
 * `license`
 * `authors`, `visibility`, `conda`, `category`` are fetched from `.napari-hub/config.yml.`
 * `description` is fetched from `.napari-hub/DESCRIPTION.md`
-
-#### **_Note_**
-
 * `project_urls` will be deprecated soon.
-* We only look in `napari-hub` if we already do not have the metadata from `PyPI` metadata; we additionally check `.napari/config.yml` and `.napari/DESCRIPTION.md` 
-* `.napari` is also going to be deprecated
+
+
+We only look in `napari-hub` if we already do not have the metadata from `PyPI` metadata; we additionally check `.napari/config.yml` and `.napari/DESCRIPTION.md` 
+
+`.napari` is also going to be deprecated
 
 ## npe2-enabled Metadata & Manifest Files
 
@@ -94,3 +94,4 @@ cache/{plugin}/{version}-manifest.json
 * `napari-hub-dev,` `napari-hub-staging`, and `napari-hub-prod` are our existing `S3` buckets used by application. Check out https://s3.console.aws.amazon.com/s3/home?region=us-west-2 for more information.
 * `S3` buckets napari-hub-{env} are used to hold the files specified in the above section, and are the ground truth data sources that populate the napari hub website: https://www.napari-hub.org/.
 * In `napari-hub-dev`, each dev-branch has its own subfolder at the top level, which contains the cache.
+
