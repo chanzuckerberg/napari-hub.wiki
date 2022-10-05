@@ -1,5 +1,3 @@
-# High-level tech documentation: CDN
-
 The napari hub uses a Content Delivery Network (CDN) to cache HTML responses from the frontend server so that the content is highly available and performant across different geographies. This enables us to serve the hub from different countries around the world so that users in or near those countries can access the content faster than if it was served from only the US.
 
 ## AWS CloudFront
