@@ -1,5 +1,3 @@
-# Deployment Environments
-
 The hub team uses several deployment environments to help with development, testing, and hosting the napari hub. 
 
 ## Release Process
