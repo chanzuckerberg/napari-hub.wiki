@@ -199,8 +199,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 
 Open a web browser and go to `http://127.0.0.1:12345`
 
-You should see the below content at the above url:
-[Image: Screen Shot 2022-09-30 at 3.12.43 PM.png]For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs, or they simply fail due to the flakiness of the current infrastructure system for development branches. 
+You should be able to see the napari hub interface now. For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs, or they simply fail due to the flakiness of the current infrastructure system for development branches. 
 
 As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.  
 
