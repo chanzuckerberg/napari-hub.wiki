@@ -153,7 +153,7 @@ cd [directory for virtual environment]
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
-pip install [any package you want to install in your virtual environment]
+pip install -r backend/requirements.txt
 ```
 
 You should be able to configure your Python interpreter in the IDE to this directory for virtual environment now.
@@ -163,7 +163,6 @@ You should be able to configure your Python interpreter in the IDE to this direc
 * It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
 * A general suggestion is to install only the necessary packages in a particular virtual environment for a particular feature, as it may be easier for the engineer to pinpoint the errors, as often times there are cases in which the installed packages have dependency issues. Moreover, the version of Python that the engineer uses can also be the source of errors in some cases.
 * `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
-* It may be worthwhile to check out https://github.com/cfpb/consumerfinance.gov/blob/main/.env_SAMPLE for more information on how to store environment variables in a file locally.
 
 #### **Step 3**
 
@@ -176,45 +175,17 @@ brew upgrade awscli      # make sure the latest version of awscli is installed:
 aws --version            # if you are not sure of the current version
 ```
 
-Run the following command to install prerequisites:
-
-```
-pip install -r .happy/requirements.txt
-```
 
 ### Local Development
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Development Setup -Step 2** for more information on how to set up your virtual environment in the IDE).
 
-When you run the command:
+Run the command:
 
 ```
 python -m api.app
 ```
 
-You may encounter `ModuleNotFoundError: No module named [module]`. 
-
-Run the command for each instance of `ModuleNotFoundError`:
-
-```
-pip install [module]
-```
-
-#### **_Note_**
-
-When you encounter `ModuleNotFoundError: No module named 'yaml'`, run the command:
-
-```
-pip install pyyaml
-```
-
-instead of 
-
-```
-pip install yaml
-```
-
-After resolving all instances of `ModuleNotFoundError,` run the command `python -m api.app` again.
 
 When you see the following output, that means you are all set up for local development!
 
@@ -226,7 +197,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:12345 (http://127.0.0.1:12345/)
 ```
 
-Open `Google Chome` and go to `http://127.0.0.1:12345`
+Open a web browser and go to `http://127.0.0.1:12345`
 
 You should see the below content at the above url:
 [Image: Screen Shot 2022-09-30 at 3.12.43 PM.png]For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs, or they simply fail due to the flakiness of the current infrastructure system for development branches. 
