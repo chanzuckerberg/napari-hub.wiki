@@ -132,7 +132,7 @@ PWDEBUG=1 yarn e2e
 
 ### Development Setup
 
-#### **Step 1**
+#### **Step 1 - Install `chamber` and `happy`**
 
 The first step is to ensure `brew` is installed on your laptop: https://docs.brew.sh/Installation.
 
@@ -143,20 +143,30 @@ brew install chamber     # [install chamber](*https://github.com/segmentio/chamb
 brew install happy       # [install happy](*https://github.com/chanzuckerberg/happy*)
 ```
 
-#### **Step 2**
+#### **Step 2 - Set up Python environment**
 
-The second step is to ensure the IDE is using a virtual environment:
+The second step is to ensure you have a Python virtual environment set up with the required dependencies installed:
 
 ```
 mkdir [directory for virtual environment]
 cd [directory for virtual environment]
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv napari-hub-env
+source napari-hub-env/bin/activate
+```
+
+When your virtual environment is activated, your shell prompt should be updated with the environment's name on the left e.g.:
+
+```
+(napari-hub-env) user@computer napari-hub % 
+```
+
+Now that your environment is activated, navigate to your `napari-hub` folder and install the Python dependencies.
+```
 pip install --upgrade pip
 pip install -r backend/requirements.txt
 ```
 
-You should be able to configure your Python interpreter in the IDE to this directory for virtual environment now.
+If you use an IDE, you should be able to configure the Python interpreter for your `napari-hub` project to use this virtual environment now.
 
 #### **_Note_**
 
@@ -164,7 +174,7 @@ You should be able to configure your Python interpreter in the IDE to this direc
 * A general suggestion is to install only the necessary packages in a particular virtual environment for a particular feature, as it may be easier for the engineer to pinpoint the errors, as often times there are cases in which the installed packages have dependency issues. Moreover, the version of Python that the engineer uses can also be the source of errors in some cases.
 * `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
-#### **Step 3**
+#### **Step 3 - Configure `awscli`**
 
 The third step is to ensure `awscli` is configured and set up properly:
 
@@ -205,7 +215,7 @@ As a result, engineers can iterate on features more quickly by following the loc
 
 ### Tests
 
-Prior to running unit tests, you should install `pytest` by running the below command into your napari hub environment. As a general note, all of the packages that are installed should be in the virtual environment of your IDE:
+Prior to running unit tests, you should install `pytest` by running the below command into your napari hub environment. As a general note, all of the packages that are installed should be in the virtual environment you created for the napari hub:
 
 ```
 pip install pytest
