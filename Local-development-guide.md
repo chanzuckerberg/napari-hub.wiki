@@ -116,7 +116,7 @@ PWDEBUG=1 yarn e2e
 
 ### Development Setup
 
-#### **Step 1 - Set up `awscli` profile **
+#### **Step 1 - Set up `awscli` profile**
 
 The first step is to ensure `brew` is installed on your laptop: https://docs.brew.sh/Installation.
 
