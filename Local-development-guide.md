@@ -163,6 +163,7 @@ Make sure that you are in the `napari-hub/backend` directory and in a virtual en
 
 Set the necessary environment variables:
 ```
+export BUCKET=napari-hub-staging
 export AWS_PROFILE=sci-imaging
 ```
 
