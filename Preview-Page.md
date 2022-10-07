@@ -49,7 +49,69 @@ yarn preview:dev:build
 
 ## Generating plugin metadata
 
-TBD (Draga / Kevin)
+In production, most of the package metadata for a plugin is retrieved from PyPI. This metadata is not available
+in pull requests, as package distributions (mainly, wheels) are only created on release. To get around this
+issue and show updated metadata in the preview page, we clone the GitHub repository of the plugin (from the PR branch) and build the wheel ourselves before extracting the metadata.
+
+### Detailed description
+
+The code for cloning the repository, generating the wheel and inspecting metadata is in `napari-hub/backend/preview/preview.py`.
+
+We use [GitPython](https://gitpython.readthedocs.io/en/stable/) to clone down the plugin's repository
+into a destination directory. GitPython also allows us to check out a branch in the repository, and this ensures
+we're using the correct updated code as per the pull request. Note that the preview page can also be built for an already checked out repository that exists locally, in which case the cloning step is skipped.
+
+The wheel for the plugin is built using [build](https://pypa-build.readthedocs.io/en/latest/). Note that not all 
+plugins *must* support a wheel distribution, so this step may fail for some plugins. Initial tests on all plugins
+did not find any for which a wheel couldn't be built, and we have yet to have any reports of the preview page
+failing for a plugin. If source distributions become popular on the napari hub, we may have to consider supporting
+them for the preview page.
+
+The package metadata is extracted from the wheel using [pkginfo](https://pythonhosted.org/pkginfo/) and relies on 
+inspecting the `METADATA` file inside the generated wheel file. GitHub metadata such as the citation file and plugin categories are inspected using the same functions as the production backend.
+
+### Running preview script locally
+
+The preview page functionality is exposed for command-line usage via `napari-hub/backend/get-preview.py`. The
+scripts inspects the plugin's metadata and writes it to `preview_meta.json`, ready for ingestion by the frontend.
+
+To run the script for a plugin you have already locally cloned, run the following command from the `napari-hub/backend` directory, with your napari hub virtual environment activated:
+ 
+```
+python get_preview.py /path/to/plugin/napari-demo /path/to/destination/napari-demo-meta --local
+```
+
+The built wheel and extracted metadata will be placed in the given destination directory.
+
+You can also pass in the GitHub URL for a plugin. Note the repository will be cloned locally from GitHub into
+the destination directory.
+
+```
+python get_preview.py https://github.com/chanzuckerberg/napari-demo /path/to/destination/napari-demo-meta
+```
+
+Finally, to fully support running for a Pull Request, you can specify a branch for the preview script. Note
+the branch must be present locally (or in the GitHub repository for a remote plugin).
+
+```
+python get_preview.py /path/to/plugin/napari-demo /path/to/destination/napari-demo-meta --local --branch feature-branch
+```
+
+### Generating preview in GitHub action
+
+The `get_preview.py` script is executed in our [preview page GitHub action](https://github.com/chanzuckerberg/napari-hub-preview-action/blob/main/action.yml#L29) using the `--branch` option to checkout the Pull Request code.
+
+You can set up a full preview workflow for a demo plugin by following the [instructions on the wiki](https://github.com/chanzuckerberg/napari-hub/wiki/Setting-up-the-napari-hub-Plugin-Preview-Page-for-your-PRs). In general, you can always use pull requests to [napari-demo](https://github.com/chanzuckerberg/napari-demo) to test your changes.
+
+Note that you can also point to a development branch on the `napari-hub` to see changes that are yet to be released. To do so, update the `hub-ref` option of the preview page step in your GitHub actions workflow file e.g.
+
+```
+- name: napari hub Preview Page Builder
+uses: chanzuckerberg/napari-hub-preview-action@v0.1
+with:
+    hub-ref: feature-branch
+```
+
 
 ## GitHub integration
 
