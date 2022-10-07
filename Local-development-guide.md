@@ -118,16 +118,16 @@ PWDEBUG=1 yarn e2e
 
 #### **Step 1 - Set up `awscli` profile**
 
-The first step is to ensure `brew` is installed on your laptop: https://docs.brew.sh/Installation.
+- Install `brew` if not already installed: https://docs.brew.sh/Installation.
 
-After ensuring that `brew` has been installed successfully, set up and configure `awscli` using [these instructions](https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS).
+- Set up and configure `awscli` using [these instructions](https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS).
 
-If the above steps have been completed successfully, you should have a ~/.aws/config file with an profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
+If the above steps have been completed successfully, you should have a ~/.aws/config file with a profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
 
 
 #### **Step 2 - Set up Python environment**
 
-The second step is to ensure you have a Python virtual environment set up with the required dependencies installed:
+Set up a Python virtual environment with the required dependencies:
 
 ```
 mkdir [directory for virtual environment]
@@ -211,3 +211,5 @@ To connect the frontend to the local backend, you can use the `API_URL` to point
 ```
 MOCK_SERVER=false API_URL=http://localhost:12345 yarn dev
 ```
+
+You can then navigate to http://localhost:8080/ and should see real plugin data loaded.
