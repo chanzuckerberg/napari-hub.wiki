@@ -132,7 +132,7 @@ Set up a Python virtual environment with the required dependencies:
 ```
 mkdir [directory for virtual environment]
 cd [directory for virtual environment]
-python -m venv napari-hub-env
+python3 -m venv napari-hub-env
 source napari-hub-env/bin/activate
 ```
 
