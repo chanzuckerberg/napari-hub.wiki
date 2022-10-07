@@ -13,3 +13,5 @@ We currently cache the following URL patterns for the hub:
 |/_next/data/*	|5 min	|
 |/	|5 min	|
 |/plugins/*	|5 min	|
+
+See https://github.com/chanzuckerberg/sci-imaging-infra/blob/main/terraform/envs/prod/happy-napari-hub/cloudfront.tf to access the link to CloudFront configuration.
