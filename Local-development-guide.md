@@ -28,23 +28,6 @@ npm -g install yarn
 yarn install
 ```
 
-### Setup Secrets
-
-#### GitHub Token
-
-The frontend authenticates as a GitHub OAuth app to allow an increase of the API rate limit. For development, you'll need to create an OAuth app on your personal account:
-
-1. [Create a new OAuth app](https://github.com/settings/applications/new)
-
-* a) **Application name**: Can be whatever you want (example: `napari hub dev`)
-* b) **Homepage URL**: [http://localhost:8080](http://localhost:8080/)
-* c) **Application description**: Leave empty
-* d) **Authorization callback URL**: [http://localhost:8080](http://localhost:8080/)
-
-1. Copy `.env.example` to `.env`.
-2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
-3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
-
 ### Start Development Mode
 
 To start the frontend in [development mode](./docs/tooling#development-mode),
@@ -53,8 +36,9 @@ run the following command:
 ```
 yarn dev
 ```
+This will load the frontend with fixture data. To run the frontend connected to backend data, follow the steps to set up the backend (https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#backend) and run the frontend as instructed in https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
-Any changes to the code will [fast refersh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI. When running this command 
+Any changes to the code will [fast refresh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI. 
 
 ### Tests
 
@@ -132,16 +116,14 @@ PWDEBUG=1 yarn e2e
 
 ### Development Setup
 
-#### **Step 1 - Install `chamber` and `happy`**
+#### **Step 1 - Set up `awscli` profile **
 
 The first step is to ensure `brew` is installed on your laptop: https://docs.brew.sh/Installation.
 
-After ensuring that `brew` has been installed successfully, run the below commands to set up napari hub environment:
+After ensuring that `brew` has been installed successfully, set up and configure `awscli` using [these instructions](https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS).
 
-```
-brew install chamber     # [install chamber](*https://github.com/segmentio/chamber*)
-brew install happy       # [install happy](*https://github.com/chanzuckerberg/happy*)
-```
+If the above steps have been completed successfully, you should have a ~/.aws/config file with an profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
+
 
 #### **Step 2 - Set up Python environment**
 
@@ -150,7 +132,7 @@ The second step is to ensure you have a Python virtual environment set up with t
 ```
 mkdir [directory for virtual environment]
 cd [directory for virtual environment]
-python3 -m venv napari-hub-env
+python -m venv napari-hub-env
 source napari-hub-env/bin/activate
 ```
 
@@ -174,21 +156,15 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 * A general suggestion is to install only the necessary packages in a particular virtual environment for a particular feature, as it may be easier for the engineer to pinpoint the errors, as often times there are cases in which the installed packages have dependency issues. Moreover, the version of Python that the engineer uses can also be the source of errors in some cases.
 * `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
-#### **Step 3 - Configure `awscli`**
-
-The third step is to ensure `awscli` is configured and set up properly:
-
-Configure `awscli` for `sci-imaging` profile: https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS
-
-```
-brew upgrade awscli      # make sure the latest version of awscli is installed:
-aws --version            # if you are not sure of the current version
-```
-
 
 ### Local Development
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Development Setup -Step 2** for more information on how to set up your virtual environment in the IDE).
+
+Set the necessary environment variables:
+```
+export AWS_PROFILE=sci-imaging
+```
 
 Run the command:
 
@@ -197,7 +173,7 @@ python -m api.app
 ```
 
 
-When you see the following output, that means you are all set up for local development!
+You should see the following output:
 
 ```
  * Serving Flask app 'app'
@@ -207,7 +183,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:12345 (http://127.0.0.1:12345/)
 ```
 
-Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub interface now.
+Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub API interface. To run the frontend connected to the backend, follow one more step outlined at https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
 For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs, or they simply fail due to the flakiness of the current infrastructure system for development branches. 
 
