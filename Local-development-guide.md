@@ -28,9 +28,9 @@ npm -g install yarn
 yarn install
 ```
 
-### Setup Secrets
+### Setup Secrets (optional)
 
-#### GitHub Token (optional)
+#### GitHub Token
 
 The frontend authenticates as a GitHub OAuth app to allow an increase of the API rate limit. If you encounter API rate limits locally, you may need to create an OAuth app on your personal account:
 
