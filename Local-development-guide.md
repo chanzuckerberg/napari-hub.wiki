@@ -130,9 +130,7 @@ PWDEBUG=1 yarn e2e
 
 ## Backend
 
-### Development Setup
-
-#### **Step 1 - Set up `awscli` profile**
+### Set up `awscli` profile
 
 - Install `brew` if not already installed: https://docs.brew.sh/Installation.
 
@@ -141,7 +139,7 @@ PWDEBUG=1 yarn e2e
 If the above steps have been completed successfully, you should have a ~/.aws/config file with a profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
 
 
-#### **Step 2 - Set up Python environment**
+### Set up Python environment
 
 Set up a Python virtual environment with the required dependencies:
 
@@ -175,7 +173,7 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 
 ### Run backend server
 
-Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Development Setup -Step 2** for more information on how to set up your virtual environment in the IDE).
+Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
 
 Set the necessary environment variables:
 ```
