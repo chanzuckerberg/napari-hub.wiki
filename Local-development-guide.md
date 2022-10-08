@@ -45,10 +45,9 @@ The frontend authenticates as a GitHub OAuth app to allow an increase of the API
 2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
 3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
 
-### Start Development Mode
+### Run frontend server
 
-To start the frontend in [development mode](./docs/tooling#development-mode),
-run the following command:
+To start the frontend in development mode, run the following command:
 
 ```
 yarn dev
@@ -174,7 +173,7 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 * `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 
-### Local Development
+### Run backend server
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Development Setup -Step 2** for more information on how to set up your virtual environment in the IDE).
 
