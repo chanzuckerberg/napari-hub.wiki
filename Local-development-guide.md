@@ -167,7 +167,6 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 #### **_Note_**
 
 * It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
-* A general suggestion is to install only the necessary packages in a particular virtual environment for a particular feature, as it may be easier for the engineer to pinpoint the errors, as often times there are cases in which the installed packages have dependency issues. Moreover, the version of Python that the engineer uses can also be the source of errors in some cases.
 * `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 
