@@ -28,6 +28,23 @@ npm -g install yarn
 yarn install
 ```
 
+### Setup Secrets
+
+#### GitHub Token (optional)
+
+The frontend authenticates as a GitHub OAuth app to allow an increase of the API rate limit. If you encounter API rate limits locally, you may need to create an OAuth app on your personal account:
+
+1. [Create a new OAuth app](https://github.com/settings/applications/new)
+
+* a) **Application name**: Can be whatever you want (example: `napari hub dev`)
+* b) **Homepage URL**: [http://localhost:8080](http://localhost:8080/)
+* c) **Application description**: Leave empty
+* d) **Authorization callback URL**: [http://localhost:8080](http://localhost:8080/)
+
+1. Copy `.env.example` to `.env`.
+2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
+3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
+
 ### Start Development Mode
 
 To start the frontend in [development mode](./docs/tooling#development-mode),
