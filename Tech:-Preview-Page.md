@@ -97,11 +97,13 @@ the branch must be present locally (or in the GitHub repository for a remote plu
 python get_preview.py /path/to/plugin/napari-demo /path/to/destination/napari-demo-meta --local --branch feature-branch
 ```
 
-#### **_Note_**
+### Generating preview in GitHub action
 
-* Reuse backend functions for parsing additional napari hub metadata. Parsed metadata is saved to JSON file in `dest_dir` alongside the repository itself (if cloned) and the built distribution.
-* `GitHub` metadata is still retrieved the same way as usual. Preview page does not have a different implementation.
-* If you want to test the full pipeline, you can do so using the [napari-demo](https://github.com/chanzuckerberg/napari-demo) plugin 
+The `get_preview.py` script is executed in our [preview page GitHub action](https://github.com/chanzuckerberg/napari-hub-preview-action/blob/main/action.yml#L29) using the `--branch` option to checkout the Pull Request code.
+
+You can set up a full preview workflow for a demo plugin by following the [instructions on the wiki](https://github.com/chanzuckerberg/napari-hub/wiki/Setting-up-the-napari-hub-Plugin-Preview-Page-for-your-PRs). In general, you can always use pull requests to [napari-demo](https://github.com/chanzuckerberg/napari-demo) to test your changes.
+
+Note that you can also point to a development branch on the `napari-hub` to see changes that are yet to be released. To do so, update the `hub-ref` option of the preview page step in your GitHub actions workflow file e.g.
 
 ## GitHub integration
 
