@@ -6,7 +6,7 @@ You can learn more by exploring:
 - [product](https://github.com/chanzuckerberg/napari-hub/wiki#product) strategy documents that inform how we'll make the napari hub a reality
 - [user experience research](https://github.com/chanzuckerberg/napari-hub/wiki#uxr) findings that help us understand the community's challenges and how the napari hub can help
 - [design](https://github.com/chanzuckerberg/napari-hub/wiki#design) sketches and prototypes that bring napari hub features to life
-- [engineering](https://github.com/chanzuckerberg/napari-hub/wiki#engineering) specs and diagrams that help us understand how the napari hub works behind the scenes
+- [engineering](https://github.com/chanzuckerberg/napari-hub/wiki/Our-team-and-how-we-work#engineering) specs and diagrams that help us understand how the napari hub works behind the scenes
 
 ## Product
 
