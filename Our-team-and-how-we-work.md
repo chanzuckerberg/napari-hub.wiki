@@ -89,4 +89,4 @@ _Final designs are subject to slight updates, and also are only considered final
 
 ### Infrastructure diagram
 [lucidchart](https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/view)
-
+### [Technical docs](https://github.com/chanzuckerberg/napari-hub/wiki#technical-documentation)
