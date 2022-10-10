@@ -51,8 +51,8 @@ yarn preview:dev:build
 
 In production, most of the package metadata for a plugin is retrieved from PyPI. This metadata is not available in pull requests, as package distributions (mainly, wheels) are only created on release. To get around this issue and show updated metadata in the preview page, we clone the GitHub repository of the plugin (from the PR branch) and build the wheel ourselves before extracting the metadata.
 
-Detailed description
-The code for cloning the repository, generating the wheel and inspecting metadata is in napari-hub/backend/preview/preview.py.
+### Detailed description
+The code for cloning the repository, generating the wheel and inspecting metadata is in `napari-hub/backend/preview/preview.py`.
 
 We use GitPython to clone down the plugin's repository into a destination directory. GitPython also allows us to check out a branch in the repository, and this ensures we're using the correct updated code as per the pull request. Note that the preview page can also be built for an already checked out repository that exists locally, in which case the cloning step is skipped.
 
