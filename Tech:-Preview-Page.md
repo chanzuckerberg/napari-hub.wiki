@@ -105,6 +105,14 @@ You can set up a full preview workflow for a demo plugin by following the [instr
 
 Note that you can also point to a development branch on the `napari-hub` to see changes that are yet to be released. To do so, update the `hub-ref` option of the preview page step in your GitHub actions workflow file e.g.
 
+```
+- name: napari hub Preview Page Builder
+uses: chanzuckerberg/napari-hub-preview-action@v0.1
+with:
+    hub-ref: feature-branch
+```
+
+
 ## GitHub integration
 
 The GitHub integration consists of a GitHub App and Action to complete the preview page workflow. While many applications are fine with using one of either, we decided to use an App and an Action to leverage benefits for both processes to overcome limitations in using only one of them.
