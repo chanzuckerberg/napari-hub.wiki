@@ -4,3 +4,19 @@ Welcome to the napari hub wiki!
 
 * [Our team and how we work](Our-team-and-how-we-work) for more information on the napari hub team and how we work
 
+## Technical Documentation
+* See our [local development guide](https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide) for information on how to get the napari hub development environment running locally on your machine.
+
+* See our documentation on [deployment environments](https://github.com/chanzuckerberg/napari-hub/wiki/Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
+
+* See below for high-level technical documentation on how the napari hub works and its features.
+	* [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Search)
+	* [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-CDN) 
+	* [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Frontend-State-Management)
+	* [Preview page](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Preview-Page)
+	* [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Plugin-Metadata)
+* We also plan to document the following topics in the future:
+	* [Internationalization](https://github.com/chanzuckerberg/napari-hub/issues/676)
+	* [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
+	* [Search Engine Optimization](https://github.com/chanzuckerberg/napari-hub/issues/678)
+	* [Feature Flags](https://github.com/chanzuckerberg/napari-hub/issues/686)
