@@ -47,12 +47,12 @@ The frontend authenticates as a GitHub OAuth app to allow an increase of the API
 
 ### Run frontend server
 
-To start the frontend in development mode, run the following command:
+Make sure that you are in the `napari-hub/frontend` directory, and run the following command:
 
 ```
 yarn dev
 ```
-This will load the frontend with fixture data. To run the frontend connected to backend data, follow the steps to set up the backend (https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#backend) and run the frontend as instructed in https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
+This will load the frontend with fixture data. To run the frontend connected to backend data, follow the steps to set up the backend (https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#backend) in a separate tab, and run the frontend as instructed in https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
 Any changes to the code will [fast refresh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI. 
 
@@ -199,7 +199,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 
 Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub API interface. To run the frontend connected to the backend, follow one more step outlined at https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
-For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs, or they simply fail due to the flakiness of the current infrastructure system for development branches. 
+For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs.
 
 As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.  
 
@@ -220,7 +220,9 @@ python -m pytest [plugins/file_path]
 
 ## Running frontend + backend E2E
 
-To connect the frontend to the local backend, you can use the `API_URL` to point to the localhost URL of the backend:
+Run the backend according to the instructions above.
+
+In a separate tab, make sure you are in the `napari-hub/frontend` directory and have followed the instructions for setting up the frontend above. To connect the frontend to the local backend, run the frontend with an `API_URL` pointing to the localhost URL of the backend, like so:
 
 ```
 MOCK_SERVER=false API_URL=http://localhost:12345 yarn dev
