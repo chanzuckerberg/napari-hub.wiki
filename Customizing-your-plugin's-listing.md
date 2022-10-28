@@ -68,26 +68,25 @@ Fields that come from other Github sources
 
 For each of the fields in a plugin's listing, we outline below how the field is used and where we source the data.
 
-| Metadata             | Full view   |  List view  | Filterable  | Sortable      | Searched  | Source (Backup)  |
-|----------------------|:-----------:|:-----------:|:-----------:|:-------------:|:---------:|:---------:|
-| Name                 |     ✅      |     ✅      |     ⛔      |      ✅       |    ✅    |    <img src="PyPI-logo.svg" height="20"> |
-| Summary              |     ✅      |     ✅      |     ⛔      |      ⛔       |    ✅    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Description          |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ✅    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Authors              |     ✅      |     ✅      |     ⛔      |      ⛔       |    ✅    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| License              |     ✅      |     ✅      |     ✅      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Version              |     ✅      |     ✅      |     ⛔      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Development Status   |     ✅      |     ⛔      |     ✅      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Python Version       |     ✅      |     ⛔      |     ✅      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Operating System     |     ✅      |     ⛔      |     ✅      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Requirements         |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Project Site         |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Documentation        |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Support              |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Report Issues        |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Twitter              |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="https://github.com/favicon.ico" height="20"> (<img src="PyPI-logo.svg" height="20">) |
-| Source Code          |     ✅      |     ⛔      |     ⛔      |      ⛔       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Release Date         |     ✅      |     ✅      |     ⛔      |      ✅       |    ⛔    |    <img src="PyPI-logo.svg" height="20"> |
-| Visibility       |           |            |            |              |         |    <img src="https://github.com/favicon.ico" height="20"> |
+|     Metadata     | Full view | List view | Filterable | Sortable | Searched | Source | Override |
+|:----------------:|-----------|-----------|------------|----------|----------|--------|----------|
+| Name             | ✅         | ✅         | ⛔          | ✅        | ✅        | PyPI   | --       |
+| Summary          | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
+| Description      | ✅         | ⛔         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
+| Authors          | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
+| License          | ✅         | ✅         | ✅          | ⛔        | ⛔        | PyPI   | Github   |
+| Version          | ✅         | ✅         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Python Version   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
+| Operating System | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
+| Requirements     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Project Site     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
+| Documentation    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
+| Support          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
+| Report Issues    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
+| Twitter          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Source Code      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Release Date     | ✅         | ✅         | ⛔          | ✅        | ⛔        | PyPI   | --       |
+| Visibility       | --        | --        | --         | --       | --       | Github | --       |
 
 ### Name
 
