@@ -56,7 +56,6 @@ Fields that can be defined through the napari hub config folder include...
 - [Support](#support)
 - [Report Issues](#report-issues)
 - [Twitter](#twitter)
-- [Conda](#conda)
 - [Visibility](#visibility)
 
 Fields that come from the GitHub API
@@ -568,24 +567,6 @@ project_urls =
 The napari hub supports display and downloading of citation information in a variety of formats for plugins which have specified citation information in a `CITATION.cff` file using the Citation File Format.
 
 Learn more about the Citation File Format at https://citation-file-format.github.io/
-
-### Conda
-
-This field is currently only available via the API.
-
-If your plugin is available on `conda-forge` AND the name of the conda-forge package matches the PyPI name, we will find the match automatically and you can safely ignore this field.
-
-However, if your conda-forge package has a different name from your PyPI package or your plugin is available in other conda channels, you can explicitly state channel and package information.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-conda:
-  - channel: conda-forge
-    package: my-napari-plugin
-  - channel: my-channel
-    package: my-napari-plugin-with-a-different-name
-```
 
 ### Visibility
 
