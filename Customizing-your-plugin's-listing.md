@@ -3,35 +3,20 @@ napari plugin developers can customize their plugin's listing on the napari hub 
 
 ## Data sources
 
-We have two sources of plugin information for the napari hub: PyPI and GitHub.
+We have three sources of plugin information for the napari hub: 
+
+- PyPI (modifiable through Python Package Configuration files, such as setup.cfg)
+- npe2 (modifiable through the npe2 manifest file)
+- GitHub (modifiable through `.napari-hub` configuration folder)
 
 ### PyPI
 
-napari and the napari hub support discovery of plugins on PyPI that are tagged with the `"Framework :: Napari"` trove classifier (we do not currently support discovery of plugins on Anaconda cloud).
+napari and the napari hub support discovery of plugins on PyPI that are tagged with the `"Framework :: Napari"` trove classifier (we do not currently support discovery of plugins on conda-forge or Anaconda cloud).
 Most of the information about a napari plugin is specified in the [Python package metadata](https://packaging.python.org/specifications/core-metadata/) & PyPI is our primary source of plugin metadata.
 The [PyPI API](https://warehouse.pypa.io/api-reference/json.html) provides information about Python packages through a simple JSON structure.
 We use PyPI to source information such as the Python versions that a plugin supports, its dependencies, etc.
 
 Plugin developers can modify these fields when they package their plugin by setting values in the [Python package metadata](https://packaging.python.org/specifications/core-metadata/).
-
-Fields that can be defined through the Python package configuration include the following:
-
-- [Name](#name)
-- [Summary](#summary)
-- [Description](#description)
-- [Authors](#authors)
-- [License](#license)
-- [Version](#version)
-- [Python versions](#python-versions)
-- [Operating System](#operating-system)
-- [Requirements](#requirements)
-- [Development Status](#development-status)
-- [Project Site](#project-site)
-- [Documentation](#documentation)
-- [Support](#support)
-- [Report issues](#report-issues)
-- [Twitter](#twitter)
-- [Code repository](#code-repository)
 
 ### GitHub
 
@@ -46,48 +31,58 @@ We currently support two configuration files:
 
 > NOTE: We currently support loading these metadata from `.napari/` but to prevent confusion with the plugin manifest file (canonically, `napari.yml`), `.napari-hub/` is the preferred location for hub-specific configuration, metadata, and plugin documentation. We will deprecate support for `.napari/` at some point in the future.
 
-Fields that can be defined through the napari hub config folder include...
+### npe2 manifest
 
-- [Summary](#summary)
-- [Description](#description)
-- [Authors](#authors)
-- [Project Site](#project-site)
-- [Documentation](#documentation)
-- [Support](#support)
-- [Report Issues](#report-issues)
-- [Twitter](#twitter)
-- [Visibility](#visibility)
+For some napari-specific fields, we leverage metadata that is defined in the npe2 manifest.
+We access these fields by downloading the Python package and inspecting the manifest directly.
 
-Fields that come from the GitHub API
-- [License](#license)
-
-Fields that come from other Github sources
-- [Citation](#citation)
+See the [npe2 manifest reference](https://napari.org/stable/plugins/manifest.html) for more details.
 
 ## Fields
 
 For each of the fields in a plugin's listing, we outline below how the field is used and where we source the data.
 
-|     Metadata     | Full view | List view | Filterable | Sortable | Searched | Source | Override |
+|     Metadata     | Full view | List view | Filterable | Sortable | Searched | Primary Source | Alternate Source |
 |:----------------:|-----------|-----------|------------|----------|----------|--------|----------|
-| Name             | ✅         | ✅         | ⛔          | ✅        | ✅        | PyPI   | --       |
-| Summary          | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
-| Description      | ✅         | ⛔         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
-| Authors          | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | Github   |
-| License          | ✅         | ✅         | ✅          | ⛔        | ⛔        | PyPI   | Github   |
+| Display Name     | ✅         | ✅         | ⛔          | ✅        | ✅        | npe2   | --       |
+| Name             | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | --       |
 | Version          | ✅         | ✅         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Summary          | ✅         | ✅         | ⛔          | ⛔        | ✅        | Github   | PyPI   |
+| Description      | ✅         | ⛔         | ⛔          | ⛔        | ✅        | Github   | PyPI   |
+| Workflow Step    | ✅         | ✅         | ✅          | ⛔        | ⛔        | Github   | --     |
+| Image Modality   | ✅         | ✅         | ✅          | ⛔        | ⛔        | Github   | --     |
+| Supported Data   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | Github   | --     |
+| Plugin Type      | ✅         | ✅         | ✅          | ⛔        | ⛔        | npe2   | --       |
+| Save Extension   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | npe2   | --       |
+| Save Layers      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | npe2   | --       |
+| Open Extension   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | npe2   | --       |
+| Authors          | ✅         | ✅         | ✅          | ⛔        | ✅        | PyPI   | Github   |
+| License          | ✅         | ⛔         | ✅          | ⛔        | ⛔        | Github   | PyPI   |
 | Python Version   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
 | Operating System | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
 | Requirements     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
-| Project Site     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
-| Documentation    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
-| Support          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
-| Report Issues    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | Github   |
+| Documentation    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Project Site     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Support          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
+| Report Issues    | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Twitter          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Source Code      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Release Date     | ✅         | ✅         | ⛔          | ✅        | ⛔        | PyPI   | --       |
 | Visibility       | --        | --        | --         | --       | --       | Github | --       |
 
+### Display Name
+
+This is the display name of the plugin in napari.
+
+We display this on the detailed plugin page and the plugin listings.
+
+We index this field for searching.
+
+We source this from the npe2 metadata.
+
+You can set this by setting the `display_name` value in your npe2 manifest.
+
+See the [npe2 manifest reference](https://napari.org/stable/plugins/manifest.html) for more details.
 ### Name
 
 This is the name of the Python package that implements the plugin.
@@ -116,7 +111,7 @@ We display this on the detailed plugin page and the plugin listings.
 
 We index this field for searching.
 
-We source this from the `summary` value defined in your napari configuration file.
+We source this from the `summary` value defined in your napari hub configuration file, `.napari-hub/config.yml`.
 
 ``` YAML
 # .napari-hub/config.yml
@@ -143,7 +138,7 @@ We display this on the detailed plugin page only.
 
 We index this field for searching.
 
-You can also set this field by adding a Markdown file to your GitHub repository at `.napari-hub/DESCRIPTION.md`.
+We source this field from your GitHub repository at `.napari-hub/DESCRIPTION.md`.
 
 If we do not find a napari-specific description at `.napari-hub/DESCRIPTION.md`, we will source this from the `["info"]["description"]` field of the JSON returned by the PyPI API, which can be set by setting the `long_description` and `long_description_content_type` values in your package metadata.
 
@@ -159,6 +154,58 @@ long_description_content_type = text/markdown
 You can denote sections your plugin description by adding Level 2 Headings (e.g. `## Summary`).
 We will automatically generate sidebar navigation for your plugin from the Level 2 Headings present in your plugin description.
 If your `description` begins with a Level 1 Heading, we will assume that this is a title (e.g. for your README) and drop it from the description.
+
+## Workflow Step
+
+This is a list of workflow steps that your plugin supports.
+
+We display this on the detailed plugin page and the plugin listings.
+
+We index this field for searching.
+
+We let users filter plugins based on this field.
+
+You can set this field by defining labels in your napari hub configuration file, `.napari-hub/config.yml`.
+
+See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
+
+## Image Modality
+
+This is a list of Image Modalities that your plugin supports.
+
+We display this on the detailed plugin page and the plugin listings.
+
+We index this field for searching.
+
+We let users filter plugins based on this field.
+
+You can set this field by defining labels in your napari hub configuration file, `.napari-hub/config.yml`.
+
+See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
+
+
+## Supported Data
+
+This is a list of data types that your plugin supports.
+
+We display this on the detailed plugin page.
+
+We let users filter plugins based on this field.
+
+You can set this field by defining labels in your napari hub configuration file, `.napari-hub/config.yml`.
+
+See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
+
+## Plugin Type
+
+
+## Save Extension
+
+
+## Save Layers
+
+
+## Open Extension
 
 
 ### Authors
@@ -244,37 +291,6 @@ You can set this by setting the `version` of your Python package.
 See the [Python Packaging User Guide](https://packaging.python.org/guides/distributing-packages-using-setuptools/#version) for more info.
 
 > **_NOTE:_**  We strongly encourage plugin developers to use Semantic Versioning, along with Python conventions for pre-releases (see [PEP 440](https://www.python.org/dev/peps/pep-0440/)).
-
-### Development Status
-
-This is the development status of your plugin.
-
-We support the 7 levels of ["Development Status"](https://pypi.org/classifiers/) supported by PyPI:
-
-- `1 - Planning`
-- `2 - Pre-Alpha`
-- `3 - Alpha`
-- `4 - Beta`
-- `5 - Production/Stable`
-- `6 - Mature`
-- `7 - Inactive`
-
-We display this on the detailed plugin page and the plugin listings.
-
-We source this from the list of classifiers in the `["info"]["classifiers"]` field of the JSON returned by the PyPI API.
-If multiple "Development Status" classifiers are listed, we will use the one with the highest value.
-
-You can set this by setting a ["Development Status" classifier](https://pypi.org/classifiers/) for your Python package in your package metadata.
-
-
-``` INI
-# setup.cfg
-[metadata]
-# ...
-classifier =
-  Development Status :: 5 - Production/Stable
-# ...
-```
 
 ### Python Versions
 
@@ -371,21 +387,7 @@ This is a link to the main project site for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Project Site` in the `project_urls` section of your napari configuration file.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-project_urls:
-    Project Site: https://spacetx-starfish.readthedocs.io/en/latest/
-    Report Issues: https://github.com/spacetx/starfish/issues
-    Documentation: https://spacetx-starfish.readthedocs.io/en/latest/
-    User Support: https://forum.image.sc/tag/starfish
-    Twitter: https://twitter.com/cziscience
-# ...
-```
-
-If we cannot find a value for this in `.napari-hub/config.yml`, we source this from `["info"]["home_page"]` field of the JSON returned by the PyPI API, which can be set by setting the `url` value for your Python package in your package metadata.
+We source this from `["info"]["home_page"]` field of the JSON returned by the PyPI API, which can be set by setting the `url` value for your Python package in your package metadata.
 
 ``` INI
 # setup.cfg
@@ -407,21 +409,7 @@ This is a link to further documentation for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Documentation` in the `project_urls` section of your napari configuration file.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-project_urls:
-    Project Site: https://spacetx-starfish.readthedocs.io/en/latest/
-    Report Issues: https://github.com/spacetx/starfish/issues
-    Documentation: https://spacetx-starfish.readthedocs.io/en/latest/
-    User Support: https://forum.image.sc/tag/starfish
-    Twitter: https://twitter.com/cziscience
-# ...
-```
-
-If we do not find this field in `.napari-hub/config.yml`, we source this from `["info"]["project_urls"]["Documentation"]` field of the JSON returned by the PyPI API, which can be set by adding a `Documentation` link to the `project_urls` value for your Python package in your package metadata.
+We source this from `["info"]["project_urls"]["Documentation"]` field of the JSON returned by the PyPI API, which can be set by adding a `Documentation` link to the `project_urls` value for your Python package in your package metadata.
 
 ``` INI
 # setup.cfg
@@ -442,21 +430,7 @@ This is a link to user support for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `User Support` in the `project_urls` section of your napari configuration file.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-project_urls:
-    Project Site: https://spacetx-starfish.readthedocs.io/en/latest/
-    Report Issues: https://github.com/spacetx/starfish/issues
-    Documentation: https://spacetx-starfish.readthedocs.io/en/latest/
-    User Support: https://forum.image.sc/tag/starfish
-    Twitter: https://twitter.com/cziscience
-# ...
-```
-
-If we do not find this field in `.napari-hub/config.yml`, we source this from `["info"]["project_urls"]["User Support"]` field of the JSON returned by the PyPI API, which can be set by adding a `User Support` link to the `project_urls` value for your Python package in your package metadata.
+We source this from `["info"]["project_urls"]["User Support"]` field of the JSON returned by the PyPI API, which can be set by adding a `User Support` link to the `project_urls` value for your Python package in your package metadata.
 
 ``` INI
 # setup.cfg
@@ -478,21 +452,7 @@ This is a link to where users can report issues with your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Report Issues` in the `project_urls` section of your napari configuration file.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-project_urls:
-    Project Site: https://spacetx-starfish.readthedocs.io/en/latest/
-    Report Issues: https://github.com/spacetx/starfish/issues
-    Documentation: https://spacetx-starfish.readthedocs.io/en/latest/
-    User Support: https://forum.image.sc/tag/starfish
-    Twitter: https://twitter.com/cziscience
-# ...
-```
-
-If we do not find this field in `.napari-hub/config.yml`, we source this from `["info"]["project_urls"]["Bug Tracker"]` field of the JSON returned by the PyPI API, which can be set by adding a `Bug Tracker` link to the `project_urls` value for your Python package in your package metadata.
+We source this from `["info"]["project_urls"]["Bug Tracker"]` field of the JSON returned by the PyPI API, which can be set by adding a `Bug Tracker` link to the `project_urls` value for your Python package in your package metadata.
 
 ``` INI
 # setup.cfg
@@ -513,21 +473,7 @@ This is a link to the Twitter feed for your plugin.
 
 We display this on the detailed plugin page.
 
-You can set this field by setting a value for `Twitter` in the `project_urls` section of your napari configuration file.
-
-``` YAML
-# .napari-hub/config.yml
-# ...
-project_urls:
-    Project Site: https://spacetx-starfish.readthedocs.io/en/latest/
-    Report Issues: https://github.com/spacetx/starfish/issues
-    Documentation: https://spacetx-starfish.readthedocs.io/en/latest/
-    User Support: https://forum.image.sc/tag/starfish
-    Twitter: https://twitter.com/cziscience
-# ...
-```
-
-If we do not find this field in `.napari-hub/config.yml`, we source this from `["info"]["project_urls"]["Twitter"]` field of the JSON returned by the PyPI API, which you can set by adding a `Twitter` link to the `project_urls` value for your Python package in your package metadata.
+We source this from `["info"]["project_urls"]["Twitter"]` field of the JSON returned by the PyPI API, which you can set by adding a `Twitter` link to the `project_urls` value for your Python package in your package metadata.
 
 ``` INI
 # setup.cfg
