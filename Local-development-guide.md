@@ -180,6 +180,13 @@ export BUCKET=napari-hub-staging
 export AWS_PROFILE=sci-imaging
 ```
 
+To run the workflows involving querying the snowflake, you would also need access to the snowflake credentials in your environment variables. You can reach out to the team to get the credentials.
+
+```
+export SNOWFLAKE_USER=<snowflake_user>
+export SNOWFLAKE_PASSWORD=<snowflake_password>
+```
+
 Run the command:
 
 ```
