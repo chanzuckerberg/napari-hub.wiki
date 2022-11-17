@@ -6,12 +6,13 @@ We use [AWS CloudFront](https://aws.amazon.com/cloudfront/) for serving content 
 
 We currently cache the following URL patterns for the hub:
 
-|URL Pattern	|Duration	|
-|---	|---	|
-|/_next/static/*	|1 day	|
-|*.png	|1 day	|
-|/_next/data/*	|5 min	|
-|/	|5 min	|
-|/plugins/*	|5 min	|
+| URL Pattern       | Duration |
+| ----------------- | -------- |
+| /\_next/static/\* | 1 day    |
+| \*.png            | 1 day    |
+| /\_next/data/\*   | 5 min    |
+| /                 | 5 min    |
+| /plugins/\*       | 5 min    |
+| /collections/\*   | 5 min    |
 
 See [this link](https://github.com/chanzuckerberg/sci-imaging-infra/blob/main/terraform/envs/prod/happy-napari-hub/cloudfront.tf) for CloudFront configuration.
