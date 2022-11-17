@@ -5,9 +5,9 @@ Welcome to the napari hub wiki!
 * [Our team and how we work](Our-team-and-how-we-work) for more information on the napari hub team and how we work
 
 ## Technical Documentation
-* See our [local development guide](https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide) for information on how to get the napari hub development environment running locally on your machine.
+* See our [local development guide](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Local-development-guide) for information on how to get the napari hub development environment running locally on your machine.
 
-* See our documentation on [deployment environments](https://github.com/chanzuckerberg/napari-hub/wiki/Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
+* See our documentation on [deployment environments](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
 
 * See below for high-level technical documentation on how the napari hub works and its features.
 	* [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Search)
