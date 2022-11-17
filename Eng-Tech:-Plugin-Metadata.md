@@ -1,6 +1,3 @@
-# High-level tech documentation: Plugin Metadata
-
-* * *
 Summary: This feature details how we fetch metadata for plugins from various data sources. After aggregating all the metadata we need for plugins in the backend codebase, we display this information on the plugin detail page, e.g. [https://www.napari-hub.org/plugins/{plugin}](https://www.napari-hub.org/plugins/%7Bplugin). See below for more details on type of metadata, the specific fields we pull, and how often this runs.
 
 Check out the napari hub tech diagram for high-level architecture of our system: https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/edit?page=0_0&invitationId=inv_045b5080-5a15-4d03-90dd-f6c285fa7c66
