@@ -10,11 +10,11 @@ Welcome to the napari hub wiki!
 * See our documentation on [deployment environments](https://github.com/chanzuckerberg/napari-hub/wiki/Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
 
 * See below for high-level technical documentation on how the napari hub works and its features.
-	* [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Search)
-	* [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-CDN) 
-	* [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Frontend-State-Management)
-	* [Preview page](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Preview-Page)
-	* [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Tech:-Plugin-Metadata)
+	* [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Search)
+	* [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-CDN) 
+	* [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Frontend-State-Management)
+	* [Preview page](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Preview-Page)
+	* [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Plugin-Metadata)
 * We also plan to document the following topics in the future:
 	* [Internationalization](https://github.com/chanzuckerberg/napari-hub/issues/676)
 	* [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
