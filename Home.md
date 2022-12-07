@@ -20,3 +20,4 @@ Welcome to the napari hub wiki!
 	* [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
 	* [Search Engine Optimization](https://github.com/chanzuckerberg/napari-hub/issues/678)
 	* [Feature Flags](https://github.com/chanzuckerberg/napari-hub/issues/686)
+        * [Release Process](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Release-Process)
