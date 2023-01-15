@@ -131,9 +131,11 @@ export function Banner() {
 
 Split.io is disabled for the hub by default for local development with all
 features enabled, but you can enable it by setting the `ENV` variable to `dev`.
+
 However, this requires an API token and so only CZI employees and contractors
-would have access. You can set this by opening the `.env` file and setting the
-token and environment:
+would have access. The API tokens for Split.io should be available in 1Password
+under `Split.io Keys`. The env for the API key is set using the
+`SPLIT_IO_SERVER_KEY` variable. You can set these values in the `.env` file:
 
 ```
 ENV=dev
