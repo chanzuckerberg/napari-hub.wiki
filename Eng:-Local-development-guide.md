@@ -1,19 +1,15 @@
-
-## Frontend
-
-### Setup Node.js
+## Setup Node.js
 
 We use Node.js and various packages on NPM for building napari hub. For
 package management, we use [yarn](https://classic.yarnpkg.com/en/).
 
 It's recommended you use NVM so you don't have to manage multiple Node.js versions yourself:
 
-* Bash: [nvm](https://github.com/nvm-sh/nvm)
-* Fish: [nvm.fish](https://github.com/jorgebucaran/nvm.fish)
-* Zsh: [zsh-nvm](https://github.com/lukechilds/zsh-nvm)
+- Bash: [nvm](https://github.com/nvm-sh/nvm)
+- Fish: [nvm.fish](https://github.com/jorgebucaran/nvm.fish)
+- Zsh: [zsh-nvm](https://github.com/lukechilds/zsh-nvm)
 
 When you have NVM setup, run the following commands:
-
 
 ```
 # Installs Node.js version defined in `.nvmrc`
@@ -29,24 +25,24 @@ npm -g install yarn
 yarn install
 ```
 
-### Setup Secrets (optional)
+## Setup Secrets (optional)
 
-#### GitHub Token
+### GitHub Token
 
 The frontend authenticates as a GitHub OAuth app to allow an increase of the API rate limit. If you encounter API rate limits locally, you may need to create an OAuth app on your personal account:
 
 1. [Create a new OAuth app](https://github.com/settings/applications/new)
 
-* a) **Application name**: Can be whatever you want (example: `napari hub dev`)
-* b) **Homepage URL**: [http://localhost:8080](http://localhost:8080/)
-* c) **Application description**: Leave empty
-* d) **Authorization callback URL**: [http://localhost:8080](http://localhost:8080/)
+- a) **Application name**: Can be whatever you want (example: `napari hub dev`)
+- b) **Homepage URL**: [http://localhost:8080](http://localhost:8080/)
+- c) **Application description**: Leave empty
+- d) **Authorization callback URL**: [http://localhost:8080](http://localhost:8080/)
 
 1. Copy `.env.example` to `.env`.
 2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
 3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
 
-#### Split.io API token
+### Split.io API token
 
 [Eng: Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
 
@@ -59,18 +55,19 @@ ENV=dev
 SPLIT_IO_SERVER_KEY=<token>
 ```
 
-### Run frontend server
+## Run frontend server
 
 Make sure that you are in the `napari-hub/frontend` directory, and run the following command:
 
 ```
 yarn dev
 ```
+
 This will load the frontend with fixture data. To run the frontend connected to backend data, follow the steps to set up the backend (https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#backend) in a separate tab, and run the frontend as instructed in https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
-Any changes to the code will [fast refresh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI. 
+Any changes to the code will [fast refresh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI.
 
-### Tests
+## Tests
 
 The frontend currently has 4 types of testing:
 
@@ -79,7 +76,7 @@ The frontend currently has 4 types of testing:
 3. Snapshot tests
 4. E2E tests
 
-#### Unit Tests / Integration Tests
+### Unit Tests / Integration Tests
 
 Unit and integration tests are treated the same, the only difference is the semantics of the test. Unit tests test individual units of code in isolation, while integration tests test multiple units working together. To run unit / integration tests, use the command:
 
@@ -87,7 +84,7 @@ Unit and integration tests are treated the same, the only difference is the sema
 yarn test
 ```
 
-Watch mode is a subcommand that re-runs tests that are updated so that you only 
+Watch mode is a subcommand that re-runs tests that are updated so that you only
 
 ```
 yarn test:watch
@@ -101,7 +98,7 @@ yarn test src/components # Test all components
 yarn test:watch utils/   # Test all utils in watch mode
 ```
 
-#### Snapshot Tests
+### Snapshot Tests
 
 Snapshot tests are used for comparing the HTML structure of a component to a prior snapshot. Snapshot tests are automatically run when running unit / integration tests, so running `yarn test` should be sufficient.
 
@@ -111,13 +108,13 @@ If you create a new component or update the UI, you’ll need to update the old 
 yarn test:update
 ```
 
-#### E2E Tests
+### E2E Tests
 
 E2E tests are used for testing the UI against a mock server with fixture data. This allows us to test the UI in a browser environment similar to what we would see in production. To run the E2E tests, use the `yarn e2e` command. This is similar to `yarn test`, so all the same variations of the command above also work for E2E tests:
 
 ```
 yarn e2e # Run E2E tests
-yarn 
+yarn
 ```
 
 E2E tests will run for multiple screens since features may behave differently depending on the screen size. Sometimes you want to check the results of a test for a specific screen, so you can target testing a screen using the `SCREEN` environment variable:
@@ -128,19 +125,17 @@ SCREEN=300 yarn e2e
 
 Right now we only test on a subset of screens to speed up E2E testing. Specifically, we focus on screen sizes that represent mobile, table, and desktop devices:
 
-* 300px
-* 600px
-* 875px
-* 1150px
-* 1425px
+- 300px
+- 600px
+- 875px
+- 1150px
+- 1425px
 
 Sometimes you may want to debug the code running an E2E test. To do this, you can use the [PWDEBUG](https://playwright.dev/docs/debug) environment variable to open up the Playwright inspector so you can place breakpoints and inspect variables:
 
 ```
 PWDEBUG=1 yarn e2e
 ```
-
-
 
 ## Backend
 
@@ -150,8 +145,7 @@ PWDEBUG=1 yarn e2e
 
 - Set up and configure `awscli` using [these instructions](https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS).
 
-If the above steps have been completed successfully, you should have a ~/.aws/config file with a profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
-
+If the above steps have been completed successfully, you should have a ~/.aws/config file with a profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`. We will be referencing this profile later in order to load particular AWS credentials into our local environment.
 
 ### Set up Python environment
 
@@ -167,10 +161,11 @@ source napari-hub-env/bin/activate
 When your virtual environment is activated, your shell prompt should be updated with the environment's name on the left e.g.:
 
 ```
-(napari-hub-env) user@computer napari-hub % 
+(napari-hub-env) user@computer napari-hub %
 ```
 
 Now that your environment is activated, navigate to your `napari-hub` folder and install the Python dependencies.
+
 ```
 pip install --upgrade pip
 pip install -r backend/requirements.txt
@@ -180,15 +175,15 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 
 #### **_Note_**
 
-* It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
-* `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
-
+- It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
+- `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 ### Run backend server
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
 
 Set the necessary environment variables:
+
 ```
 export BUCKET=napari-hub-staging
 export AWS_PROFILE=sci-imaging
@@ -207,13 +202,12 @@ Run the command:
 python -m api.app
 ```
 
-
 You should see the following output:
 
 ```
  * Serving Flask app 'app'
  * Debug mode: off
-WARNING: This is a development server. Do not use it in a production deployment. 
+WARNING: This is a development server. Do not use it in a production deployment.
  Use a production WSGI server instead.
  * Running on http://127.0.0.1:12345 (http://127.0.0.1:12345/)
 ```
@@ -222,7 +216,7 @@ Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to
 
 For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs.
 
-As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.  
+As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.
 
 ### Tests
 
@@ -232,7 +226,7 @@ Prior to running unit tests, you should install `pytest` by running the below co
 pip install pytest
 ```
 
-The `backend` and `plugins` directories both contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies. 
+The `backend` and `plugins` directories both contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies.
 
 ```
 python -m pytest [backend/file_path]
