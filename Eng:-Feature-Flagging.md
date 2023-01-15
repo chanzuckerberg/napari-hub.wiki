@@ -1,166 +1,251 @@
-Feature flagging is a practice of hiding in-progress features in production,
-allowing us to toggle features on or off at runtime without deploying new code.
+## Frontend
 
-Feature flagging code decouples feature release from the deployment process,
-making it possible to release features any time outside of the deployment
-window. Additionally, it allows us to easily rollback features in
-production when critical bugs are found.
+### Setup Node.js
 
-Feature flags also allow us to dynamically configure features at runtime. For
-example, the napari hub banner is a feature flag where the message is a
-configuration value we can change.
+We use Node.js and various packages on NPM for building napari hub. For
+package management, we use [yarn](https://classic.yarnpkg.com/en/).
 
-## Split.io
+It's recommended you use NVM so you don't have to manage multiple Node.js versions yourself:
 
-[Split.io](https://split.io) is the feature flagging service that the napari
-hub uses for features.
+* Bash: [nvm](https://github.com/nvm-sh/nvm)
+* Fish: [nvm.fish](https://github.com/jorgebucaran/nvm.fish)
+* Zsh: [zsh-nvm](https://github.com/lukechilds/zsh-nvm)
 
-### Flags
+When you have NVM setup, run the following commands:
 
-Flags in Split.io are called
-splits, and can be created in the UI using the `Create Split` button.
 
-<img width="433" alt="image" src="https://user-images.githubusercontent.com/2176050/212530399-255a39ae-6c79-45c4-a124-e25ac69c1ae8.png">
+```
+# Installs Node.js version defined in `.nvmrc`
+nvm install
 
-<img width="796" alt="image" src="https://user-images.githubusercontent.com/2176050/212530367-6ff92f53-3f6f-4551-8cd1-b1a39bdfa8a6.png">
+# Uses project defined Node.js version
+nvm use
 
-### Environments
+# Install yarn globally
+npm -g install yarn
 
-There are 3 environments for each deployment environment of the hub:
-
-<img width="337" alt="image" src="https://user-images.githubusercontent.com/2176050/212530668-b4240c5f-58ef-46b4-9eb0-fa0ad8d315d3.png">
-
-### Enabling a feature
-
-To enable a feature flag, you can set the targeting rule to `on`:
-
-<img width="456" alt="image" src="https://user-images.githubusercontent.com/2176050/212530967-9618ee10-b99e-425c-b5dd-829c61f01ef9.png">
-
-### Flag Configuration
-
-To add configuration to a flag, you can set a custom JSON in the treatment for
-when the flag is `on`:
-
-<img width="991" alt="image" src="https://user-images.githubusercontent.com/2176050/212531082-be91ad59-8242-4d3a-a629-542d0ceb9271.png">
-
-## Server Side Rendering (SSR)
-
-In order for the frontend to render properly, we need to integrate it with the
-hub's SSR framework. This works by fetching the feature flags on the server,
-rendering the UI via SSR, and hydrating the browser UI using the feature flags
-from the server.
-
-This is important because if we only fetched the feature flags on the browser,
-the Next.js server would throw error due to a UI mismatch between the client and
-server. When rendering the UI, the resulting HTML needs to match for hydration
-to work. Otherwise, we'd be rendering the old UI on the server and then
-rendering the new UI on the browser, negating the performance benefits of
-hydration in SSR.
-
-This is also beneficial to us from a security perspective because accessing the
-feature flags requires a Split.io API token. While it is is possible to use a
-browser token for Split.io that is more secure than a normal API token, it is
-still a lot more secure fetching it on the hub server so the API token is not
-exposed in the frontend.
-
-## How to use in React?
-
-The following hooks can be used for accessing the value or config of a feature flag:
-
-```ts
-/**
- * Hook to check if a feature flag is enabled.
- */
-export function useIsFeatureFlagEnabled(key: FeatureFlagKey): boolean
-
-/**
- * Hook to check if a feature flag is enabled.
- */
-export function useFeatureFlagConfig<T = Record<string, unknown>>;
+# Install project dependencies
+yarn install
 ```
 
-The `useIsFeatureFlagEnabled()` hook can be used for conditionally rendering code. It can be used within
-custom hooks or for rendering different UIs:
+### Setup Secrets (optional)
 
-```ts
-// useAppBarLinks.ts
-const isCollectionsEnabled = useIsFeatureFlagEnabled('collections')
+#### GitHub Token
 
-if (isCollectionsEnabled) {
-  return [links.PLUGINS, links.COLLECTIONS]
-}
+The frontend authenticates as a GitHub OAuth app to allow an increase of the API rate limit. If you encounter API rate limits locally, you may need to create an OAuth app on your personal account:
 
-return [links.ABOUT, links.FAQ]
-```
+1. [Create a new OAuth app](https://github.com/settings/applications/new)
 
-```tsx
-// PluginPage.tsx
-const isActivityDashboardEnabled = useIsFeatureFlagEnabled('activityDashboard')
+* a) **Application name**: Can be whatever you want (example: `napari hub dev`)
+* b) **Homepage URL**: [http://localhost:8080](http://localhost:8080/)
+* c) **Application description**: Leave empty
+* d) **Authorization callback URL**: [http://localhost:8080](http://localhost:8080/)
 
-isActivityDashboardEnabled ? <PluginTabs /> : <PluginPageContent />
-```
+1. Copy `.env.example` to `.env`.
+2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
+3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
 
-The `useFeatureFlagConfig()` hook can be used for changing the runtime value within a hook or component:
+#### Split.io API token
 
-```tsx
-interface BannerConfig {
-  message?: string
-}
+[Eng: Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
 
-export function Banner() {
-  const banner = useFeatureFlagConfig<BannerConfig>('banner')
-
-  if (!banner?.message) {
-    return <></>
-  }
-
-  return (
-    <div
-      className={clsx(
-        'flex items-center justify-center w-full p-4',
-        'bg-hub-primary-200 text-center'
-      )}
-    >
-      <Markdown>{banner?.message}</Markdown>
-    </div>
-  )
-}
-```
-
-## Local Development
-
-Split.io is disabled for the hub by default for local development with all
-features enabled, but you can enable it by setting the `ENV` variable to `dev`.
-
-However, this requires an API token and so only CZI employees and contractors
-would have access. The API tokens for Split.io should be available in 1Password
-under `Split.io Keys`. The env for the API key is set using the
-`SPLIT_IO_SERVER_KEY` variable. You can set these values in the `.env` file:
+To use Split.io locally, you can set the `ENV` and `SPLIT_IO_SERVER_KEY`
+environment variables in the `.env` file. The `ENV` variable can be set to `dev`
+value for `SPLIT_IO_SERVER_KEY` can be found in 1Password.
 
 ```
 ENV=dev
-SPLIT_IO_SERVER_KEY=<token>
+SPLIT_IO_SERVER_KEY=<token></token>
 ```
 
-## Cleanup
+### Run frontend server
 
-Feature flags should eventually be cleaned up so that we can remove unused code.
-Having too many flags adds a lot of overhead for the developer because
-contributors will end up either not knowing where to implement a new feature, or
-having to duplicate the effort in multiple places.
+Make sure that you are in the `napari-hub/frontend` directory, and run the following command:
 
-## Query Parameter Overrides
+```
+yarn dev
+```
+This will load the frontend with fixture data. To run the frontend connected to backend data, follow the steps to set up the backend (https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#backend) in a separate tab, and run the frontend as instructed in https://github.com/chanzuckerberg/napari-hub/wiki/Local-development-guide#running-frontend--backend-e2e.
 
-The value of the feature flag can be overridden by setting a query parameter. To
-enable a feature flag, use the `--enable-feature=<flag-key>` parameter. To
-disable a flag, use the `--disable-feature=<flag-key>` parameter.
+Any changes to the code will [fast refresh](https://nextjs.org/docs/basic-features/fast-refresh) the browser UI. 
 
-For example, the following URL enables collections:
+### Tests
 
-https://www.napari-hub.org/?enable-feature=collections
+The frontend currently has 4 types of testing:
 
-And the following URL enables the activity dashboard but disables npe2:
+1. Unit tests
+2. Integration tests:
+3. Snapshot tests
+4. E2E tests
 
-https://www.napari-hub.org/plugins/napari-spreadsheet?disable-feature=npe2&enable-feature=activityDashboard
+#### Unit Tests / Integration Tests
 
-Parameters can be stacked, so you can enable and disable any combination of feature flags.
+Unit and integration tests are treated the same, the only difference is the semantics of the test. Unit tests test individual units of code in isolation, while integration tests test multiple units working together. To run unit / integration tests, use the command:
+
+```
+yarn test
+```
+
+Watch mode is a subcommand that re-runs tests that are updated so that you only 
+
+```
+yarn test:watch
+```
+
+It’s also possible to target specific tests by specifying a pattern to match the filename:
+
+```
+yarn test Accordion      # Test any components that start with Accordion
+yarn test src/components # Test all components
+yarn test:watch utils/   # Test all utils in watch mode
+```
+
+#### Snapshot Tests
+
+Snapshot tests are used for comparing the HTML structure of a component to a prior snapshot. Snapshot tests are automatically run when running unit / integration tests, so running `yarn test` should be sufficient.
+
+If you create a new component or update the UI, you’ll need to update the old snapshots. Otherwise, the tests will never pass because the snapshots are always different:
+
+```
+yarn test:update
+```
+
+#### E2E Tests
+
+E2E tests are used for testing the UI against a mock server with fixture data. This allows us to test the UI in a browser environment similar to what we would see in production. To run the E2E tests, use the `yarn e2e` command. This is similar to `yarn test`, so all the same variations of the command above also work for E2E tests:
+
+```
+yarn e2e # Run E2E tests
+yarn 
+```
+
+E2E tests will run for multiple screens since features may behave differently depending on the screen size. Sometimes you want to check the results of a test for a specific screen, so you can target testing a screen using the `SCREEN` environment variable:
+
+```
+SCREEN=300 yarn e2e
+```
+
+Right now we only test on a subset of screens to speed up E2E testing. Specifically, we focus on screen sizes that represent mobile, table, and desktop devices:
+
+* 300px
+* 600px
+* 875px
+* 1150px
+* 1425px
+
+Sometimes you may want to debug the code running an E2E test. To do this, you can use the [PWDEBUG](https://playwright.dev/docs/debug) environment variable to open up the Playwright inspector so you can place breakpoints and inspect variables:
+
+```
+PWDEBUG=1 yarn e2e
+```
+
+
+
+## Backend
+
+### Set up `awscli` profile
+
+- Install `brew` if not already installed: https://docs.brew.sh/Installation.
+
+- Set up and configure `awscli` using [these instructions](https://czi.atlassian.net/wiki/spaces/DC/pages/343474541/Accessing+AWS).
+
+If the above steps have been completed successfully, you should have a ~/.aws/config file with a profile for `sci-imaging`. That entry should start out with `[profile sci-imaging]`.  We will be referencing this profile later in order to load particular AWS credentials into our local environment.
+
+
+### Set up Python environment
+
+Set up a Python virtual environment with the required dependencies:
+
+```
+mkdir [directory for virtual environment]
+cd [directory for virtual environment]
+python3 -m venv napari-hub-env
+source napari-hub-env/bin/activate
+```
+
+When your virtual environment is activated, your shell prompt should be updated with the environment's name on the left e.g.:
+
+```
+(napari-hub-env) user@computer napari-hub % 
+```
+
+Now that your environment is activated, navigate to your `napari-hub` folder and install the Python dependencies.
+```
+pip install --upgrade pip
+pip install -r backend/requirements.txt
+```
+
+If you use an IDE, you should be able to configure the Python interpreter for your `napari-hub` project to use this virtual environment now.
+
+#### **_Note_**
+
+* It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
+* `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
+
+
+### Run backend server
+
+Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
+
+Set the necessary environment variables:
+```
+export BUCKET=napari-hub-staging
+export AWS_PROFILE=sci-imaging
+```
+
+To run the workflows involving querying the snowflake, you would also need access to the snowflake credentials in your environment variables. You can reach out to the team to get the credentials.
+
+```
+export SNOWFLAKE_USER=<snowflake_user>
+export SNOWFLAKE_PASSWORD=<snowflake_password>
+```
+
+Run the command:
+
+```
+python -m api.app
+```
+
+
+You should see the following output:
+
+```
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. 
+ Use a production WSGI server instead.
+ * Running on http://127.0.0.1:12345 (http://127.0.0.1:12345/)
+```
+
+Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub API interface. To run the frontend connected to the backend, follow one more step outlined at https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Local-development-guide#running-frontend--backend-e2e.
+
+For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs.
+
+As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.  
+
+### Tests
+
+Prior to running unit tests, you should install `pytest` by running the below command into your napari hub environment. As a general note, all of the packages that are installed should be in the virtual environment you created for the napari hub:
+
+```
+pip install pytest
+```
+
+The `backend` and `plugins` directories both contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies. 
+
+```
+python -m pytest [backend/file_path]
+python -m pytest [plugins/file_path]
+```
+
+## Running frontend + backend E2E
+
+Run the backend according to the instructions above.
+
+In a separate tab, make sure you are in the `napari-hub/frontend` directory and have followed the instructions for setting up the frontend above. To connect the frontend to the local backend, run the frontend with an `API_URL` pointing to the localhost URL of the backend, like so:
+
+```
+MOCK_SERVER=false API_URL=http://localhost:12345 yarn dev
+```
+
+You can then navigate to http://localhost:8080/ and should see real plugin data loaded.
