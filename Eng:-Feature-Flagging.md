@@ -129,21 +129,15 @@ export function Banner() {
 
 ## Local Development
 
-For local development, you can use the dev environment for accessing feature
-flags. However, this requires an API token and so only CZI employees and
-contractors would have access. You can set this by opening the `.env` file and
-setting the token:
+Split.io is disabled for the hub by default for local development with all
+features enabled, but you can enable it by setting the `ENV` variable to `dev`.
+However, this requires an API token and so only CZI employees and contractors
+would have access. You can set this by opening the `.env` file and setting the
+token and environment:
 
 ```
+ENV=dev
 SPLIT_IO_SERVER_KEY=<token>
-```
-
-To run the hub locally without Split.io, you can use the `SPLIT_IO_ENABLED` flag
-to disable it. When it's disabled, all flags will be enabled by default. You can
-disable specific features by using query parameter overrides.
-
-```
-SPLIT_IO_ENABLED=false yarn dev
 ```
 
 ## Cleanup
