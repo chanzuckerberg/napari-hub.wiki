@@ -1,3 +1,4 @@
+
 ## Frontend
 
 ### Setup Node.js
@@ -44,6 +45,19 @@ The frontend authenticates as a GitHub OAuth app to allow an increase of the API
 1. Copy `.env.example` to `.env`.
 2. Change `GITHUB_CLIENT_ID` to the actual GitHub client ID.
 3. Change `GITHUB_CLIENT_SECRET` to the actual GitHub client secret.
+
+#### Split.io API token
+
+[Eng: Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
+
+To use Split.io locally, you can set the `ENV` and `SPLIT_IO_SERVER_KEY`
+environment variables in the `.env` file. The `ENV` variable can be set to `dev`
+value for `SPLIT_IO_SERVER_KEY` can be found in 1Password.
+
+```
+ENV=dev
+SPLIT_IO_SERVER_KEY=<token>
+```
 
 ### Run frontend server
 
