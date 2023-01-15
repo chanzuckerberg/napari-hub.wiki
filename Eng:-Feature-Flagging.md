@@ -55,7 +55,7 @@ value for `SPLIT_IO_SERVER_KEY` can be found in 1Password.
 
 ```
 ENV=dev
-SPLIT_IO_SERVER_KEY=<token></token>
+SPLIT_IO_SERVER_KEY=<token>
 ```
 
 ### Run frontend server
