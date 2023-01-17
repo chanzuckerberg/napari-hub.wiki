@@ -16,6 +16,7 @@ Welcome to the napari hub wiki!
   - [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Frontend-State-Management)
   - [Preview page](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Preview-Page)
   - [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Plugin-Metadata)
+  - [Feature flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
 - We also plan to document the following topics in the future:
   - [Internationalization](https://github.com/chanzuckerberg/napari-hub/issues/676)
   - [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
