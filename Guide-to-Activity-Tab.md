@@ -1,5 +1,3 @@
-# Guide to Activity Tab
-
 ## Draft for Review
 ## Overview
 The activity tab shows the installation statistics for a particular plugin, including: 
