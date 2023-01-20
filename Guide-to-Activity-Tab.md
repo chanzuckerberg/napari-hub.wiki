@@ -17,18 +17,21 @@ We select for installs made by plugin users and exclude as many developer instal
 ## Install data graphs 
 * We show the past 12 completed months from the previous month to the current month. So if it’s December 2022, we show December 2021 through November 2022 as in this example:  
 
-    `1220-installs image here`  
+    <img width="334" alt="1220-installs" src="https://user-images.githubusercontent.com/113559244/213817843-7cad013a-669e-4518-b88b-b4295db00e4d.png">
+
 
 * The dashed line indicating “Public release” aligns with the month it was publicly released, as shown in this example:
 
-   `74-installs image here`
+   <img width="335" alt="74-installs" src="https://user-images.githubusercontent.com/113559244/213818274-8137a3f0-37a8-460c-88d8-5e23946b05c9.png">
 
+   
 * The data for the first month of the plugin’s public existence may not be for a complete month if the plugin was released at any date after the first of the month. We still show what data we had for that month in aggregate once that month is complete and we are in the next month. In this example, the plugin was released more than one month ago but not two months ago. It shows one install in the past 30 days, which may not be all the installs for the current month.   
 
-  `7-installs image here`
+  <img width="348" alt="7-installs" src="https://user-images.githubusercontent.com/113559244/213818389-2d13b4ec-9f5a-4c27-b5d5-ede2af492c1d.png">
 
 * Graphs are not displayed if a plugin was released in the current month.  
-  `no-graph image here`
+  
+  <img width="350" alt="no-graph" src="https://user-images.githubusercontent.com/113559244/213818515-0ec6e18c-e7a1-4124-9266-f0182f1272d0.png">
 
 ## Terminology used to describe installs 
 * If a plugin was publicly released < 7 days ago, we say “**less than a week ago**”.
