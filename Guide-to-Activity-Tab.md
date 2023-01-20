@@ -1,4 +1,4 @@
-# Guide to the Activity Tab
+# Guide to Activity Tab
 
 ## Draft for Review
 ## Overview
