@@ -1,4 +1,3 @@
-## Draft for Review
 ## Overview
 The activity tab shows the installation statistics for a particular plugin, including: 
 * How many times the plugin has been installed since it was released
