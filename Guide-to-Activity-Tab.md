@@ -9,6 +9,10 @@ The activity tab shows the installation statistics for a particular plugin, incl
     * [Data graphs of installs](#data-graphs-of-installs)
     * [Terminology used to describe installs](#terminology-used-to-describe-installs) 
 * [Maintenance](#maintenance)
+    * [Commits since released](#commits-since-released)     
+    * [Commits since plugin repo was created](#Commits-since-plugin-repo-was-created)  
+    * [Time of the latest commit](#time-of-the-latest-commit)  
+    * [Monthly commits in past year](#monthly-commits-in-past-year)  
 
 ## Installs
 We aim to represent plugin installations from plugin users, excluding those done by plugin developers or for non-user purposes, but there are many caveats. For example, since the installation data we utilize is anonymous, we may show multiple installs from a single user. 
