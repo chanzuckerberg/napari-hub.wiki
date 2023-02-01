@@ -6,8 +6,8 @@ The activity tab shows the installation statistics for a particular plugin, incl
 
 ## Topics include: 
 * [Installs](#installs)
-* [Data graphs of installs](#data-graphs-of-installs)
-* [Terminology used to describe installs](#terminology-used-to-describe-installs) 
+    * [Data graphs of installs](#data-graphs-of-installs)
+    * [Terminology used to describe installs](#terminology-used-to-describe-installs) 
 
 ## Installs
 We aim to represent plugin installations from plugin users, excluding those done by plugin developers or for non-user purposes, but there are many caveats. For example, since the installation data we utilize is anonymous, we may show multiple installs from a single user. 
@@ -16,7 +16,7 @@ We use the [Linehaul project](https://github.com/pypa/linehaul-cloud-function/) 
 
 We select for installs made by plugin users and exclude as many developer installs as possible. We clean the install data from Linehaul by excluding CI installs such as those from AWS (Amazon Web Services), mirror installs, and release candidate installs. Our data may not match pypi stats due to this data exclusion. (e.g. napari-allencell-segmenter on [the hub](https://www.napari-hub.org/plugins/napari-allencell-segmenter) vs napari-allencell-segmenter [on pypi](https://pypistats.org/packages/napari-allencell-segmenter)).
 
-## Data graphs of installs 
+### Data graphs of installs 
 * We show the past 12 completed months from the previous month to the current month. So if it’s December 2022, we show December 2021 through November 2022 as in this example:  
 
     <img width="334" alt="1220-installs" src="https://user-images.githubusercontent.com/113559244/213817843-7cad013a-669e-4518-b88b-b4295db00e4d.png">
@@ -35,11 +35,14 @@ We select for installs made by plugin users and exclude as many developer instal
   
   <img width="350" alt="no-graph" src="https://user-images.githubusercontent.com/113559244/213818515-0ec6e18c-e7a1-4124-9266-f0182f1272d0.png">
 
-## Terminology used to describe installs 
+### Terminology used to describe installs 
 * If a plugin was publicly released < 7 days ago, we say “**less than a week ago**”.
 * If a plugin was publicly released >= 7 days, but < 14 days prior, we say "**a week ago**".
 * If a plugin was publicly released >= 14 days, but < 30 days prior, we say "**n weeks ago**". e.g., “3 weeks ago”
 * If a plugin was publicly released >=  30 days, but < 24 months prior, we say "**n months ago**". e.g., “7 months ago” or “19 months ago”
 * If a plugin was publicly released > 24 months prior, we say "**n years ago**". 
 e.g., "2 years ago" or “6 years ago”
+
+## Maintenance
+(Coming soon)
  
