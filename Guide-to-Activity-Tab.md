@@ -45,5 +45,15 @@ We select for installs made by plugin users and exclude as many developer instal
 e.g., "2 years ago" or “6 years ago”
 
 ## Maintenance
-(Coming soon)
+
+* [Commits since released](#commits-since-released)     
+* [Commits since plugin repo was created](#Commits-since-plugin-repo-was-created)  
+* [Time of the latest commit](#time-of-the-latest-commit)  
+* [Monthly commits in past year](#monthly-commits-in-past-year)  
+
+### Commits since released     
+### Commits since plugin repo was created  
+### Time of the latest commit  
+### Monthly commits in past year  
+
  
