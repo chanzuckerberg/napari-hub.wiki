@@ -4,6 +4,11 @@ The activity tab shows the installation statistics for a particular plugin, incl
 * How many times the plugin has been installed in the past 30 days  
 * Installs of the plugin in the past year are graphed
 
+## Topics include: 
+* [Installs](#installs)
+* [Data graphs of installs](#data-graphs-of-installs)
+* [Terminology used to describe installs](#terminology-used-to-describe-installs) 
+
 ## Installs
 We aim to represent plugin installations from plugin users, excluding those done by plugin developers or for non-user purposes, but there are many caveats. For example, since the installation data we utilize is anonymous, we may show multiple installs from a single user. 
 
@@ -11,7 +16,7 @@ We use the [Linehaul project](https://github.com/pypa/linehaul-cloud-function/) 
 
 We select for installs made by plugin users and exclude as many developer installs as possible. We clean the install data from Linehaul by excluding CI installs such as those from AWS (Amazon Web Services), mirror installs, and release candidate installs. Our data may not match pypi stats due to this data exclusion. (e.g. napari-allencell-segmenter on [the hub](https://www.napari-hub.org/plugins/napari-allencell-segmenter) vs napari-allencell-segmenter [on pypi](https://pypistats.org/packages/napari-allencell-segmenter)).
 
-## Install data graphs 
+## Data graphs of installs 
 * We show the past 12 completed months from the previous month to the current month. So if it’s December 2022, we show December 2021 through November 2022 as in this example:  
 
     <img width="334" alt="1220-installs" src="https://user-images.githubusercontent.com/113559244/213817843-7cad013a-669e-4518-b88b-b4295db00e4d.png">
