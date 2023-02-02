@@ -45,7 +45,7 @@ e.g., "2 years ago" or “6 years ago”
 
 ## Maintenance
  
-The following maintenance statistics will also be shown:
+If a plugin is on GitHub, the following maintenance statistics will also be shown:
 * Commits since released  
 * Commits since plugin repo was created  
 * Time of the latest commit  
@@ -53,7 +53,11 @@ The following maintenance statistics will also be shown:
 
 Here is an example:
   
- <img width="831" alt="Maintenance-napari-compressed-labels-io" src="https://user-images.githubusercontent.com/113559244/216464680-0ecce634-37e9-4aaa-b787-4b3b31cec025.png">
+ <img width="831" alt="Maintenance-napari-compressed-labels-io" src="https://user-images.githubusercontent.com/113559244/216464680-0ecce634-37e9-4aaa-b787-4b3b31cec025.png">  
+
+The statistics for plugins on GitHub are gathered using the [GitHub API](https://api.github.com/). 
+
+We do not have access to statistics for plugins on other platforms. 
 
 
  
