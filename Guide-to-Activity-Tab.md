@@ -29,7 +29,7 @@ We select for installs made by plugin users and exclude as many developer instal
 
 * The data for the first month of the plugin’s public existence may not be for a complete month if the plugin was released at any date after the first of the month. We still show what data we had for that month in aggregate once that month is complete and we are in the next month. In this example, the plugin was released more than one month ago but not two months ago. It shows 1 install in the past 30 days, which may not be all the installs for the current month.   
   
-  <img width="744" alt="2-installs-wsi-reader" src="https://user-images.githubusercontent.com/113559244/216460479-a5bd12a0-a963-4a85-ad35-cffc31990db4.png">
+  <img width="744" alt="2-installs-wsi-reader" src="https://user-images.githubusercontent.com/113559244/216461342-79886797-39a0-455a-9f14-38641524be5e.png">
 
 * Graphs are not displayed if a plugin was released in the current month.  
     
