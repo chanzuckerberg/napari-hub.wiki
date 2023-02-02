@@ -3,7 +3,7 @@ The activity tab shows installation and maintenance statistics for a particular 
 * How many times the plugin has been installed since it was released
 * How many times the plugin has been installed in the past 30 days  
 * Installs of the plugin in the past year are graphed
-* How many Commits since released, since created, the time of the last commit, and the number of monthly commits in the past year.    
+* How many commits since released, since created, the time of the last commit, and the number of monthly commits in the past year.    
 
 ## Topics include: 
 * [Installs](#installs)
