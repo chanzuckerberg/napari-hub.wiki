@@ -19,21 +19,21 @@ We use the [Linehaul project](https://github.com/pypa/linehaul-cloud-function/) 
 We select for installs made by plugin users and exclude as many developer installs as possible. We clean the install data from Linehaul by excluding CI installs such as those from AWS (Amazon Web Services), mirror installs, and release candidate installs. Our data may not match pypi stats due to this data exclusion. (e.g. napari-allencell-segmenter on [the hub](https://www.napari-hub.org/plugins/napari-allencell-segmenter) vs napari-allencell-segmenter [on pypi](https://pypistats.org/packages/napari-allencell-segmenter)).
 
 ### Data graphs of installs 
-* We show the past 12 completed months from the previous month to the current month. So if it’s December 2022, we show December 2021 through November 2022 as in this example:  
+* We show the past 12 completed months from the previous month to the current month. So if it’s January 2023, we show February 2022 through January 2023 as in this example:  
 
-  <img width="787" alt="1220-installs" src="https://user-images.githubusercontent.com/113559244/216436400-46d6d72e-6bb3-44ec-8a88-10b11f1a8d78.png">
+  <img width="738" alt="9208-installs-napari-skimage-regionprops" src="https://user-images.githubusercontent.com/113559244/216457737-0c7fc9b0-8ddc-4e87-8fa0-8aa0a46ff49b.png">
 
 * The dashed line indicating “Public release” aligns with the month it was publicly released, as shown in this example:
 
-  <img width="784" alt="74-installs" src="https://user-images.githubusercontent.com/113559244/216437274-46f8168c-3040-4240-b615-3271732f0ca9.png">
+  <img width="737" alt="78-installs-vollseg-napari-mtrack" src="https://user-images.githubusercontent.com/113559244/216456692-580c09e3-b35e-44fc-8dc0-874054cf634e.png">
 
-* The data for the first month of the plugin’s public existence may not be for a complete month if the plugin was released at any date after the first of the month. We still show what data we had for that month in aggregate once that month is complete and we are in the next month. In this example, the plugin was released more than one month ago but not two months ago. It shows one install in the past 30 days, which may not be all the installs for the current month.   
-
-  <img width="782" alt="7-installs" src="https://user-images.githubusercontent.com/113559244/216435716-af86628f-346f-4458-999c-93cf1b9dbcef.png">
+* The data for the first month of the plugin’s public existence may not be for a complete month if the plugin was released at any date after the first of the month. We still show what data we had for that month in aggregate once that month is complete and we are in the next month. In this example, the plugin was released more than one month ago but not two months ago. It shows 1 install in the past 30 days, which may not be all the installs for the current month.   
+  
+  <img width="744" alt="2-installs-wsi-reader" src="https://user-images.githubusercontent.com/113559244/216460479-a5bd12a0-a963-4a85-ad35-cffc31990db4.png">
 
 * Graphs are not displayed if a plugin was released in the current month.  
-  
-  <img width="350" alt="no-graph" src="https://user-images.githubusercontent.com/113559244/213818515-0ec6e18c-e7a1-4124-9266-f0182f1272d0.png">
+    
+  <img width="744" alt="5-installs" src="https://user-images.githubusercontent.com/113559244/216455322-d601731b-ec6d-437b-b387-97bcc2053901.png">
 
 ### Terminology used to describe installs 
 * If a plugin was publicly released < 7 days ago, we say “**less than a week ago**”.
