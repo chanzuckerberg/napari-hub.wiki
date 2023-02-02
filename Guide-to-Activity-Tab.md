@@ -55,7 +55,7 @@ Here is an example:
   
  <img width="831" alt="Maintenance-napari-compressed-labels-io" src="https://user-images.githubusercontent.com/113559244/216464680-0ecce634-37e9-4aaa-b787-4b3b31cec025.png">  
 
-The statistics for plugins on GitHub are gathered using the [GitHub API](https://api.github.com/). 
+The statistics for plugins on GitHub are gathered using the [GitHub API](https://api.github.com/). For more information on GitHub statistics refer to [Repository statistics](https://docs.github.com/en/rest/metrics/statistics?apiVersion=2022-11-28).
 
 We do not have access to statistics for plugins on other platforms. 
 
