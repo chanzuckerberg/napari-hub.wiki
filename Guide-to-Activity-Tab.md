@@ -45,7 +45,7 @@ e.g., "2 years ago" or “6 years ago”
 
 ## Maintenance
  
-If a plugin is on GitHub, the following maintenance statistics will also be shown:
+If a plugin is on GitHub, the following maintenance statistics are shown:
 * Commits since released  
 * Commits since plugin repo was created  
 * Time of the latest commit  
