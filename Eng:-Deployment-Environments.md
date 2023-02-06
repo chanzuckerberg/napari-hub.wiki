@@ -6,13 +6,20 @@ The napari hub has a 2 week [release cycle](https://github.com/chanzuckerberg/na
 
 Currently, the flow is:
 
-1. Any branches created with a `dev-` prefix are deployed to a dev environment.
+1. Any branches created with a `dev-` prefix are deployed to a dev environment. Currently, we are utilizing a single dev branch, `dev-shared`. The process for using this is as follows:
+    - Create non-dev branches for all new PRs, e.g. instead of `dev-new-feature` it would be `new-feature`
+    - Rebase `dev-shared` to your non-dev branch periodically for testing and/or demo-ing purposes.
+        - When rebasing, first also ensure your non-dev branch is up to date with `main`.
+        - Note: this is not a substitute for testing in your local development environment
+    - Resolve conflicts as you normally would and coordinate with colleagues as needed
+    - If necessary, creating an additional dev branch is still possible, but should not be our default
 2. Any branches merged to main (after undergoing code review as a PR) are deployed to the staging environment.
     1. If there are any incoming bug fixes that need to be verified, it’s checked by QA in staging
 3. Every 2 weeks, the hub team creates a new release which deploys to the production environment.
     1. The day before deployment, a code freeze is enforced to ensure stability in the next release to prod
     2. It also gives time for QA to do regression testing on staging without new changes coming in
     3. After deployment, QA will also do a regression test on production to verify there are no production specific issues
+
 
 ## Cron Jobs
 
