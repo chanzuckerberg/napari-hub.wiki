@@ -58,7 +58,7 @@ By having a quality assurance process in the staging environment, the napari hub
 
 ## Development
 
-The development environment for the napari hub represents what all developers see when visiting the hub at [https://dev-[pr-branch-name]-frontend.dev.imaging.cziscience.com](https://dev-adp-frontend.dev.imaging.cziscience.com/).  The API URL for the backend can be retrieved from the AWS API Gateway console: [https://[id].execute-api.us-west-2.amazonaws.com/[dev-branch-name]](https://6vwmwypt38.execute-api.us-west-2.amazonaws.com/dev-pypi-downloads).
+The development environment for the napari hub represents what all developers see when visiting the hub at [https://[dev-branch-name]-frontend.dev.imaging.cziscience.com](https://dev-adp-frontend.dev.imaging.cziscience.com/).  The API URL for the backend can be retrieved from the AWS API Gateway console: [https://[id].execute-api.us-west-2.amazonaws.com/[dev-branch-name]](https://6vwmwypt38.execute-api.us-west-2.amazonaws.com/dev-pypi-downloads).
 
 The infrastructure and architecture is also the same as production and staging, but we have caching disabled for the CDN and APIs so that we don’t use those resources.
 
