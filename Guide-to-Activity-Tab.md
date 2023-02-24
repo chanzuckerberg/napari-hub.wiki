@@ -3,13 +3,14 @@ The activity tab shows installation and maintenance statistics for a particular 
 * How many times the plugin has been installed since it was released
 * How many times the plugin has been installed in the past 30 days  
 * Installs of the plugin in the past year are graphed
-* How many commits since released, since created, the time of the last commit, and the number of monthly commits in the past year.    
+* How many commits since released, since created, time of last commit, and number of monthly commits in the past year    
 
 ## Topics include: 
 * [Installs](#installs)
     * [Data graphs of installs](#data-graphs-of-installs)
     * [Terminology used to describe installs](#terminology-used-to-describe-installs) 
 * [Maintenance](#maintenance)
+* [Plugin citations/mentions](#plugin-citations-mentions)
    
 ## Installs
 We aim to represent plugin installations from plugin users, excluding those done by plugin developers or for non-user purposes, but there are many caveats. For example, since the installation data we utilize is anonymous, we may show multiple installs from a single user. 
@@ -59,5 +60,5 @@ The statistics for plugins on GitHub are gathered using the [GitHub API](https:/
 
 We do not track statistics for plugins on other platforms. 
 
-
+## Plugin citations/mentions
  
