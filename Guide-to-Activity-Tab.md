@@ -10,7 +10,7 @@ The activity tab shows installation and maintenance statistics for a particular 
     * [Data graphs of installs](#data-graphs-of-installs)
     * [Terminology used to describe installs](#terminology-used-to-describe-installs) 
 * [Maintenance](#maintenance)
-* [Plugin citations/mentions](#plugin-citations-mentions)
+* [Plugin citations and mentions](#plugin-citations-and-mentions)
    
 ## Installs
 We aim to represent plugin installations from plugin users, excluding those done by plugin developers or for non-user purposes, but there are many caveats. For example, since the installation data we utilize is anonymous, we may show multiple installs from a single user. 
