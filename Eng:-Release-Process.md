@@ -2,7 +2,14 @@ This documents the steps for creating a new release for the napari hub.
 
 ## 1. Compile a change list of features
 
-You can use GitHub to get a list of commits between the most recent release and main. For example: https://github.com/chanzuckerberg/napari-hub/compare/v0.1.0...main (Replace the `v0.1.0` with the most recent version)
+Release notes can be generated using the release notes workflow. The workflow is still in a PR, but it can be used for generating the release notes by re-running the job whenever it's time to draft a new release. To draft new release notes:
+
+1. Open last workflow run: https://github.com/chanzuckerberg/napari-hub/actions/runs/4130618234
+1. Click on `Re-run all jobs`
+1. After the modal opens, click on `Re-run jobs`
+1. Draft release notes will be created here: https://github.com/chanzuckerberg/napari-hub/releases
+
+If you find any of the PRs are uncategorized, you can categorize them by adding release note labels to each PR and following the steps above to regenerate the release notes.
 
 ## 2. Pre-Deployment smoke test
 
