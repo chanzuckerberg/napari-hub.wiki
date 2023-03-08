@@ -61,4 +61,4 @@ The statistics for plugins on GitHub are gathered using the [GitHub API](https:/
 We do not track statistics for plugins on other platforms. 
 
 ## Plugin citations and mentions
- 
+There is a section on the Activity tab for how to cite plugins.  
