@@ -4,7 +4,7 @@ This documents the steps for creating a new release for the napari hub.
 
 Release notes can be generated using the release notes workflow. The workflow is still in a PR, but it can be used for generating the release notes by re-running the job whenever it's time to draft a new release. To draft new release notes:
 
-1. Open last workflow run: https://github.com/chanzuckerberg/napari-hub/actions/runs/4130618234
+1. Open last workflow run: https://github.com/chanzuckerberg/napari-hub/actions/runs/4377200133
 1. Click on `Re-run all jobs`
 1. After the modal opens, click on `Re-run jobs`
 1. Draft release notes will be created here: https://github.com/chanzuckerberg/napari-hub/releases
