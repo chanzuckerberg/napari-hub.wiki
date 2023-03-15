@@ -63,7 +63,7 @@ We do not track statistics for plugins on other platforms.
 ## Plugin citations and mentions
 There is also a new tab that gives information on citations. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We strongly recommend that you cite the plugin (and napari) in any published information that you produce. 
 
-_**The source of this data is Open Alex (https://openalex.org/).  We gather a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, and others.  These are translated to Open Alex ids**_
+The source of this data is Open Alex (https://openalex.org/).  We gather a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, and others.  These are translated to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search for the last 5 papers that cited a plugin, then the 5 most cited papers among those that cite ours. So we are looking at the papers that cited our plugins and then find out how many times _those_ papers are cited.  We retrieve the data for the 5 papers that cited us the most. 
 _**Here is a discussion of the various parts of that tab. **_
 
 Please note that three different formats for the citation are available: API, BibTex, and RIS. The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
