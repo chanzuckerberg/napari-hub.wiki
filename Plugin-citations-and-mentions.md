@@ -11,12 +11,10 @@ This is the simplified process:
 4. Which 5 of those papers were cited the most times by other publications?  
 
 ## Various parts of the citations tab
-
-Please note that different formats for the citation are available, including: APA, BibTex, and RIS. 
-
 ### Title section  
 The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
   <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/225395047-51931969-076f-4cbc-8486-9d0dc5fa7c9e.png">   
+The citation is presented in different formats, including APA, BibTex, and RIS. 
 
 ### How this plugin has been cited  
 The next section has three sub-sections: **Top citations**, **Most recent citations**, and **Top fields citing this plugin**. The **Top citations** section looks like this:   
