@@ -65,10 +65,11 @@ There is also a new tab that gives information on citations. To see the prototyp
 
 The source of this data is [OpenAlex](https://openalex.org/). Beginning with a _list(?) (Should we say vector? Is list ok here?)_ of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate the DOIs to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cited our plugins. We search the papers that cited our plugins for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers. So we are looking at the papers that cited our plugins and then find out how many times _those_ papers are cited. We retrieve the data for the 5 papers that cited us the most. 
 
-_1. Translate DOIs to OpenAlex ids.  
-2. Which papers in that list of OpenAlex ids cite us (our plugins?) (List of papers that cited our plugins.)  
+1. Translate DOIs to OpenAlex ids.  
+2. Which papers in that list of OpenAlex ids cite our plugins? This gives us a list of papers that cited our plugins.  
 3. Which 5 of those cited us most recently?  
-4. Which 5 of those papers cited us the most times?_  
+4. Which 5 of those papers were cited the most times?  
+
 _**Here is a discussion of the various parts of that tab.**_
 
 Please note that different formats for the citation are available, including: APA, BibTex, and RIS. The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
