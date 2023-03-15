@@ -61,4 +61,9 @@ The statistics for plugins on GitHub are gathered using the [GitHub API](https:/
 We do not track statistics for plugins on other platforms. 
 
 ## Plugin citations and mentions
-There is a section on the Activity tab that gives information on citations.   
+There is also a new tab that gives information on citations. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). Here is a discussion of the various parts of that tab. 
+
+The heading or title section of the tab contains the name and a brief overview of the plugin. 
+  <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/225395047-51931969-076f-4cbc-8486-9d0dc5fa7c9e.png">
+
+
