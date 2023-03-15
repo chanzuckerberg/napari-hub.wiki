@@ -63,13 +63,13 @@ We do not track statistics for plugins on other platforms.
 ## Plugin citations and mentions
 There is also a new tab that gives information on citations. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We strongly recommend that you cite the plugin (and napari) in any published information that you produce. 
 
-The source of this data is [OpenAlex](https://openalex.org/). Beginning with a _list(?) (Should we say vector? Is list ok here?)_ of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, and others we translate the DOIs to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search for the last 5 papers that cited a plugin, then the 5 most cited papers among those that cite our _plugins(?)_. So we are looking at the papers that cited our plugins and then find out how many times _those_ papers are cited.  We retrieve the data for the 5 papers that cited us the most. 
+The source of this data is [OpenAlex](https://openalex.org/). Beginning with a _list(?) (Should we say vector? Is list ok here?)_ of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate the DOIs to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cited our plugins. We search the papers that cited our plugins for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers. So we are looking at the papers that cited our plugins and then find out how many times _those_ papers are cited. We retrieve the data for the 5 papers that cited us the most. 
 
 _1. Translate DOIs to OpenAlex ids.  
 2. Which papers in that list of OpenAlex ids cite us (our plugins?) (List of papers that cited our plugins.)  
 3. Which 5 of those cited us most recently?  
 4. Which 5 of those papers cited us the most times?_  
-_**Here is a discussion of the various parts of that tab. **_
+_**Here is a discussion of the various parts of that tab.**_
 
 Please note that different formats for the citation are available, including: APA, BibTex, and RIS. The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
   <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/225395047-51931969-076f-4cbc-8486-9d0dc5fa7c9e.png">  
