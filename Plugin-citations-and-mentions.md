@@ -26,10 +26,10 @@ It displays a citation and abstract of the papers that have cited our plugins th
 
 ### Most recent citations
 This section looks like this:  
-  <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225401519-42206d82-2e5a-4702-a61b-c5b986a06c26.png">  
+  <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">  
 Notice that there is a link to all the citations at the bottom of this section. 
 The screen shot shows the papers that have cited napari plugins most recently, 3 weeks ago, 2 months ago, and 2 months ago.   
 
 ## Top fields citing this plugin
 This section looks like this:   
-  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">
+  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">
