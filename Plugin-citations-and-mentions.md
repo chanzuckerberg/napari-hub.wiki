@@ -27,8 +27,8 @@ The next section has three sub-sections: **Top citations**, **Most recent citati
 
 ### Top citations  
    
-  <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/225398499-fe3414cf-2b6d-4273-95a5-5222570f69f9.PNG">  
-It displays a citation and abstract of the papers that have cited our plugins the most.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  _(Where are the other 2 of the top 5 most cited papers?)_
+  <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/225398499-fe3414cf-2b6d-4273-95a5-5222570f69f9.PNG">     
+It displays a citation and abstract of the papers that have cited our plugins the most.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  <!-- Dannielle, Where are the other 2 of the top 5 most cited papers? -->
 
 ### Most recent citations  
   
