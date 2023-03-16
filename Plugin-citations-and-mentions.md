@@ -22,15 +22,15 @@ The citation is presented below the graphic in different formats, including APA,
 ## How this plugin has been cited  
 The next section has three sub-sections: **Top citations**, **Most recent citations**, and **Top fields citing this plugin**. 
 
-### Top citations
-The **Top citations** section looks like this:   
+### Top citations  
+   
   <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/225398499-fe3414cf-2b6d-4273-95a5-5222570f69f9.PNG">  
 It displays a citation and abstract of the papers that have cited our plugins the most.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  _(Where are the other 2 of the top 5 most cited papers?)_
 
-### Most recent citations
-This section looks like this:  
+### Most recent citations  
+  
   <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">  
-The screen shot shows the papers that have cited napari plugins most recently, 3 weeks ago, 2 months ago, and 2 months ago.   
+The screenshot shows the papers that have cited napari plugins most recently at 3 weeks ago, 2 months ago, and 2 months ago.   
 
 Notice that there is a link to access all the citations at the bottom of this section. 
 
