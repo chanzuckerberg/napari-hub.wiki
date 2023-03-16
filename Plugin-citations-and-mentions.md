@@ -27,18 +27,20 @@ The next section has three sub-sections: **Top citations**, **Most recent citati
 
 ### Top citations  
    
-  <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/225398499-fe3414cf-2b6d-4273-95a5-5222570f69f9.PNG">     
+  <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/225759523-7bd576f1-02c4-49ba-bec8-63ffaa7fd45d.png">     
+
 It displays a citation and abstract of the papers that have cited our plugins the most.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  <!-- Dannielle, Where are the other 2 of the top 5 most cited papers? -->
 
 ### Most recent citations  
   
-  <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">  
+  <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">   
+  
 The screenshot shows the papers that have cited napari plugins most recently at 3 weeks ago, 2 months ago, and 2 months ago.   
 
 Notice that there is a link to access all the citations at the bottom of this section. 
 
 ## Top fields citing this plugin
 This section looks like this:   
-  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">
-
+  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">  
+  
 Developers are urged to fill in the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed. 
