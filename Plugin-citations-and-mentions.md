@@ -1,8 +1,11 @@
-# Overview
-There is also a new tab that provides citation reference data for the plugin. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. Developers are urged to fill in the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed. 
+# Call to action
+Developers are strongly urged to complete the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) for their plugin. This will allow us to gather statistics about how often the plugin is cited and referenced. We pull a list of only those plugins that have this information completed. The list is used to gather citation statistics which are provided to plugin users, as explained below.    
 
-# Citation statistics
-These statistics are based on what we find in [OpenAlex](https://openalex.org/). Beginning with a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate that list to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cite the plugins. Now we have a list of papers that cited our plugins.  We search that list for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers. 
+# Overview
+The Citation tab is a new tab on the plugin page that provides citation reference data for the plugin. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
+
+# Citation statistics  
+Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). Beginning with a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate that list to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cite the plugins. Now we have a list of papers that cited our plugins.  We search that list for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers. 
 
 This is the simplified process:
 1. Translate the DOIs of the canonical publications to OpenAlex ids.  
@@ -34,3 +37,5 @@ Notice that there is a link to access all the citations at the bottom of this se
 ## Top fields citing this plugin
 This section looks like this:   
   <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">
+
+Developers are urged to fill in the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed. 
