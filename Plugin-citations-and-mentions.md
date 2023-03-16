@@ -32,4 +32,4 @@ The screen shot shows the papers that have cited napari plugins most recently, 3
 
 ## Top fields citing this plugin
 This section looks like this:   
-  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225403274-62a9e0ef-17ac-447b-8012-999346ebad04.png">  
+  <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">
