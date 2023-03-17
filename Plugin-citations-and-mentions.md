@@ -1,16 +1,25 @@
-# Call to action
-Developers are strongly urged to complete the `citation.cff` file for their plugin, even for existing plugins. You can find instructions on how to do this at [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are provided to plugin users on our _Citations_ tab, as explained below.    
+# Developers start here
+Developers are strongly urged to complete the `citation.cff` file for their plugin, even for existing plugins. To create this file: 
+1. Go to GitHub.com.
+2. Click the `Add file` button on the top right of the directory window. 
+3. Choose `Create new file` from the dropdown.
+4. On the next screen that appears, enter `citation.cff` where it says `Name your file ...`. 
+5. Click the `Insert example` button to get the template for the file. 
+6. Enter the correct data in the fields provided. You can find your Orcid_________________. 
+7. Scroll down add a description (optional) and save the file. 
+
+You can find instructions on how to do this at [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are provided to plugin users on our _Citations_ tab, as explained below.    
 
 # Overview
 The Citation tab is a new tab on the plugin page that provides citation reference data for the plugin. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
 
 # Citation statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
-* Retrieve a list of all plugins that have the `citation.cff` file completed on GitHub. 
-* Translate the DOIs of the canonical publications to OpenAlex ids.  
-* Which papers in that list of OpenAlex ids cite our plugins? We create a list of papers that cited our plugins. For the sake of illustration let's call it _Cited Plugins_. 
-* Which 5 of the papers in _Cited Plugins_ cited us most recently?  
-* Which 5 of the papers in _Cited Plugins_ were cited the most times by other publications?  
+* A list of all plugins that have the `citation.cff` file completed on GitHub is retrieved. 
+* The DOIs of the canonical publications are translated to OpenAlex ids.  
+* A list of papers that cited our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
+* Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
+* Locate the 5 of the papers in _Cited Plugins_ that were cited the most times by other publications.  
 
 Once we have this information, we present it on the Citations tab for each plugin. 
 
