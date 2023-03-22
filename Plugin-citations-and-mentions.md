@@ -9,15 +9,15 @@ Developers are strongly urged to complete the `citation.cff` file for their plug
 6. Enter the correct data in the fields provided.   
 7. Scroll down, add a description (optional), and save the file. 
 
-There is another example at [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are provided to plugin users on our _Citations_ tab, as explained below.    
+There is another example at [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
 
 # Overview
-The `Citation` tab is a new tab on the plugin page that provides citation reference data for the plugin. To see the prototype, look [here](https://www.figma.com/proto/d3t84J9Uzmj0GZnYROzdQX/Activity-Dashboard?page-id=2175%3A7860&node-id=2196%3A15342&viewport=-458%2C4607%2C0.25&scaling=scale-down&starting-point-node-id=2196%3A15129). We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
+The `Citation` tab is a new tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
 
 # Citation statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
 * A list of all plugins that have the `citation.cff` file completed on GitHub is retrieved. 
-* The [DOIs](https://www.doi.org/) (Digital Object Identifiers) of the canonical publications are translated to OpenAlex ids.  
+* The [DOIs](https://www.doi.org/) (Digital Object Identifiers) in the `citation.cff` are translated to OpenAlex ids.  
 * A list of papers that cited our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
 * Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
 * Locate the 5 papers in _Cited Plugins_ that were cited the most times by other publications.  
@@ -26,7 +26,7 @@ Once we have this information, we present it on the Citations tab for each plugi
 
 <!-- Dannielle, I just don't think we need this: "Beginning with a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate that list to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cite the plugins. Now we have a list of papers that cited our plugins.  We search that list for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers." -->
 
-# Various parts of the citations tab
+# Tour of the citations tab
 ## Heading or title section  
 The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
   <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/225395047-51931969-076f-4cbc-8486-9d0dc5fa7c9e.png">   
