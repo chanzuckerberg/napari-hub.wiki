@@ -57,4 +57,7 @@ Notice that there is a link to access all the citations at the bottom of this se
 This section looks like this:   
   <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">  
   
+The top fields citing this plugin are determined by ......
+
+## Reminder
 Developers are urged to fill in the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed. 
