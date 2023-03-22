@@ -5,7 +5,7 @@ Developers are strongly urged to complete the `citation.cff` file for their plug
 2. Click the `Add file` button on the top right of the directory window. 
 3. Choose `Create new file` from the dropdown.
 4. On the next screen that appears, enter `citation.cff` where it says `Name your file ...`. A blue bar appears across the top of the new file window.  
-5. Click the `Insert example` button to get the template for the file. 
+5. Click the `Insert example` button on the blue bar to get the template for the file. 
 6. Enter the correct data in the fields provided.   
 7. Scroll down, add a description (optional), and save the file. 
 
@@ -18,7 +18,7 @@ The `Citation` tab is a new tab on the plugin page that provides citation refere
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
 * A list of all plugins that have the `citation.cff` file completed on GitHub is retrieved. 
 * The [DOIs](https://www.doi.org/) (Digital Object Identifiers) in the `citation.cff` are translated to OpenAlex ids.  
-* A list of papers that cited our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
+* A list of papers that cited <!-- those OpenAlex ids? --> our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
 * Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
 * Locate the 5 papers in _Cited Plugins_ that were cited the most times by other publications.  
 
