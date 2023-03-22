@@ -12,7 +12,7 @@ Developers are strongly urged to complete the `citation.cff` file for their plug
 There is another example at [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
 
 # Overview
-The `Citation` tab is a new tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
+The `Citation` tab is a tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. 
 
 # Citation statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
