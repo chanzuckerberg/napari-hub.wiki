@@ -1,4 +1,4 @@
-# Developers start here
+# Plugin developers start here
 
 Developers are strongly urged to complete the `citation.cff` file for their plugin, even for existing plugins. You must have an [ORCID ID](https://orcid.org/) to create this file: 
 1. Go to GitHub.com.
