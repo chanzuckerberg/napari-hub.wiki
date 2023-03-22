@@ -29,7 +29,9 @@ Once we have this information, we present it on the Citations tab for each plugi
 # Tour of the citations tab
 ## Heading or title section  
 The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
-  <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/225395047-51931969-076f-4cbc-8486-9d0dc5fa7c9e.png">   
+  <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/227042733-0e98543c-b383-4b9d-bb55-5b5ab3763a47.png">  
+
+
 The citation is presented below the graphic in different formats, including APA, BibTex, and RIS. 
 
 ## How this plugin has been cited  
