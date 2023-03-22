@@ -40,7 +40,8 @@ The next section has three sub-sections: **Top citations**, **Most recent citati
 
   <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/227045422-e41085c8-386e-4fce-a918-d12ae7b5b2b4.png">     
 
-It displays a citation of the papers that have cited our plugins the most and a citation and abstract of the plugin.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  <!-- Dannielle, Where are the other 2 of the top 5 most cited papers? --> The plugin has been formally cited 23 times but the 3 papers were cited by other papers 140, 39, and 17 times.   
+It displays a citation of the papers that have cited our plugins the most and a citation and abstract of the plugin.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  <!-- Dannielle, Where are the other 2 of the top 5 most cited papers? --> The plugin has been formally cited 23 times but the 3 papers were cited by other papers 140, 39, and 17 times.  Here is an illustration: 
+   
 
 ### Most recent citations  
  
