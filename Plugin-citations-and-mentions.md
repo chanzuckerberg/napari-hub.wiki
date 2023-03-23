@@ -1,6 +1,6 @@
 # Plugin developers start here
 
-Developers are strongly urged to complete the `[citation.cff](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files)` file for their plugin, even for existing plugins. You must have an [ORCID ID](https://orcid.org/) to create this file: 
+Developers are strongly urged to complete the [citation.cff](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) file for their plugin, even for existing plugins. You must have an [ORCID ID](https://orcid.org/) to create this file: 
 1. Go to your plugin directory on GitHub.
 2. Click the `Add file` button on the top right of the directory window. 
 3. Choose `Create new file` from the dropdown.
@@ -9,13 +9,15 @@ Developers are strongly urged to complete the `[citation.cff](https://docs.githu
 6. Enter the correct data in the fields provided.   
 7. Scroll down, add a description (optional), and save the file. 
 
-Here is another example of the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use the `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
+Here is another example of [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
 
 # Overview
 The `Citation` tab is a tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. The napari citation looks like this:  
-napari contributors (2019). napari: a multi-dimensional image viewer for python. [doi:10.5281/zenodo.3555620](https://zenodo.org/record/3555620)
 
-Note this DOI will resolve to all versions of napari. To cite a specific version please find the DOI of that version on our [zenodo page](https://zenodo.org/record/3555620).
+napari contributors (2019). napari: a multi-dimensional image viewer for python.  
+[doi:10.5281/zenodo.3555620](https://zenodo.org/record/3555620)
+
+**Note:** This DOI will resolve to all versions of napari. To cite a specific version please find the DOI of that version on our [zenodo page](https://zenodo.org/record/3555620).
 
 
 # Citation statistics  
