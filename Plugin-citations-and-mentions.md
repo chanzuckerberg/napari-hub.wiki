@@ -1,7 +1,7 @@
 # Plugin developers start here
 
 Developers are strongly urged to complete the `citation.cff` file for their plugin, even for existing plugins. You must have an [ORCID ID](https://orcid.org/) to create this file: 
-1. Go to GitHub.com.
+1. Go to your plugin directory on GitHub.
 2. Click the `Add file` button on the top right of the directory window. 
 3. Choose `Create new file` from the dropdown.
 4. On the next screen that appears, enter `citation.cff` where it says `Name your file ...`. A blue bar appears across the top of the new file window.  
