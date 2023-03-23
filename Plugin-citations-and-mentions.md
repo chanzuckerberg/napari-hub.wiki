@@ -16,7 +16,7 @@ The `Citation` tab is a tab on the plugin page that provides citation reference 
 
 # Citation statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
-* A list of all plugins that have the `citation.cff` file completed on GitHub is retrieved. 
+* A list of all plugins that have the `citation.cff` file in their metadata on GitHub is retrieved. 
 * The [DOIs](https://www.doi.org/) (Digital Object Identifiers) in the `citation.cff` are translated to OpenAlex ids.  
 * A list of papers that cited <!-- those OpenAlex ids? --> our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
 * Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
