@@ -40,7 +40,7 @@ The next section has three sub-sections: **Top citations**, **Most recent citati
 
   <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/227045422-e41085c8-386e-4fce-a918-d12ae7b5b2b4.png">     
 
-It displays a citation of the papers that have cited our plugins the most and a citation and abstract of the plugin.  Notice that the graphic shows 3 papers that cited napari plugins 140, 39, and 17 times.  <!-- Dannielle, Where are the other 2 of the top 5 most cited papers? --> The plugin has been formally cited 23 times but the 3 papers were cited by other papers 140, 39, and 17 times.  Here is an illustration: 
+It displays up to three papers that have cited the plugin. There is a citation and abstract of the plugin. These papers are the ones that have the most citations from other papers. Notice that the graphic shows three papers that have been cited by other papers 140, 39, and 17 times respectively. The plugin has been formally cited 23 times but these three highlighted papers were cited by other papers 140, 39, and 17 times.  Here is an illustration: 
    
   <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/227055814-c75d2404-7677-49fb-bfc0-53f554524fb0.png">
 
@@ -49,7 +49,7 @@ It displays a citation of the papers that have cited our plugins the most and a 
  
   <img width="831" alt="most-recent-citations" src="https://user-images.githubusercontent.com/113559244/225704064-9b83bb02-8b91-42f9-97c6-1876ab093d01.png">   
   
-The screenshot shows the papers that have cited napari plugins most recently at 3 weeks ago, 2 months ago, and 2 months ago.   
+The screenshot shows the papers that have cited the napari plugin most recently at 3 weeks ago, 2 months ago, and 2 months ago.   
 
 Notice that there is a link to access all the citations at the bottom of this section. 
 
