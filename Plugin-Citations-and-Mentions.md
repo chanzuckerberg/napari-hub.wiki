@@ -40,7 +40,7 @@ The heading or title section of the tab contains the name of the plugin and a br
 The citation is available in different formats, including APA, BibTex, and RIS. 
 
 ## How This Plugin has been Cited  
-The next section has three sub-sections: **Top citations**, **Most recent citations**, and **Top fields citing this plugin**. 
+The next section has three sub-sections: **Top Citations**, **Most Recent Citations**, and **Top Fields Citing this Plugin**. 
 
 ### Top Citations  
 
@@ -49,7 +49,6 @@ The next section has three sub-sections: **Top citations**, **Most recent citati
 It displays up to three papers that have cited the plugin. There is a citation and abstract of the plugin. These papers are the ones that have the most citations from other papers. Notice that the graphic shows three papers that have been cited by other papers 140, 39, and 17 times respectively. The plugin has been formally cited 23 times but these three highlighted papers were cited by other papers 140, 39, and 17 times.  Here is an illustration: 
    
   <img width="831" alt="how-this-plugin-has-been-cited" src="https://user-images.githubusercontent.com/113559244/227055814-c75d2404-7677-49fb-bfc0-53f554524fb0.png">
-
 
 ### Most Recent Citations  
  
