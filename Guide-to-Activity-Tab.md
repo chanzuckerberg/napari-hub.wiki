@@ -5,7 +5,7 @@ The activity tab shows installation and maintenance statistics for a particular 
 * Installs of the plugin in the past year are graphed
 * How many commits since released, since created, time of last commit, and number of monthly commits in the past year    
 
-## Topics include: 
+## Topics Include: 
 * [Installs](#installs)
     * [Data graphs of installs](#data-graphs-of-installs)
     * [Terminology used to describe installs](#terminology-used-to-describe-installs) 
@@ -18,7 +18,7 @@ We use the [Linehaul project](https://github.com/pypa/linehaul-cloud-function/) 
 
 We select for installs made by plugin users and exclude as many developer installs as possible. We clean the install data from Linehaul by excluding CI installs such as those from AWS (Amazon Web Services), mirror installs, and release candidate installs. Our data may not match pypi stats due to this data exclusion. (e.g. napari-allencell-segmenter on [the hub](https://www.napari-hub.org/plugins/napari-allencell-segmenter) vs napari-allencell-segmenter [on pypi](https://pypistats.org/packages/napari-allencell-segmenter)).
 
-### Data graphs of installs 
+### Data Graphs of Installs 
 * We show the past 12 completed months from the previous month to the current month. So if it’s January 2023, we show February 2022 through January 2023 as in this example:  
 
   <img width="738" alt="9208-installs-napari-skimage-regionprops" src="https://user-images.githubusercontent.com/113559244/216457737-0c7fc9b0-8ddc-4e87-8fa0-8aa0a46ff49b.png">
