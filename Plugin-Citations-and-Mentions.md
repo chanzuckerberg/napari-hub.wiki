@@ -4,12 +4,12 @@ Developers are strongly urged to complete the [CITATION.cff](https://docs.github
 1. Go to your plugin directory on GitHub.
 2. Click the `Add file` button on the top right of the directory window. 
 3. Choose `Create new file` from the dropdown.
-4. On the next screen that appears, enter `citation.cff` where it says `Name your file ...`. A blue bar appears across the top of the new file window.  
+4. On the next screen that appears, enter `CITATION.cff` where it says `Name your file ...`. A blue bar appears across the top of the new file window.  
 5. Click the `Insert example` button on the blue bar to get the template for the file. 
 6. Enter the correct data in the fields provided.   
 7. Scroll down, add a description (optional), and save the file. 
 
-Here is another example of [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use `citation.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
+Here is another example of [CITATION.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use `CITATION.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
 
 # Overview
 The `Citation` tab is a tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. The napari citation looks like this:  
@@ -22,15 +22,13 @@ napari contributors (2019). napari: a multi-dimensional image viewer for python.
 
 # Citation Statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
-* A list of all plugins that have the `citation.cff` file in their metadata on GitHub is retrieved. 
-* The [DOIs](https://www.doi.org/) (Digital Object Identifiers) in the `citation.cff` are translated to OpenAlex ids.  
+* A list of all plugins that have the `CITATION.cff` file in their metadata on GitHub is retrieved. 
+* The [DOIs](https://www.doi.org/) (Digital Object Identifiers) in the `CITATION.cff` are translated to OpenAlex ids.  
 * A list of papers that cited <!-- those OpenAlex ids? --> our plugins is created. For the sake of illustration let's call it _Cited Plugins_. 
 * Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
 * Locate the 5 papers in _Cited Plugins_ that were cited the most times by other publications.  
 
 Once we have this information, we present it on the Citations tab for each plugin. 
-
-<!-- Dannielle, I just don't think we need this: "Beginning with a list of DOIs (Digital Object Identifiers) for the canonical or standard, authoritative works in the fields of microbiology, neuroscience, cell science, biology, thermodynamics, and others, we translate that list to OpenAlex ids. Those OpenAlex ids are used to retrieve the publications. We search the publications for papers that cite the plugins. Now we have a list of papers that cited our plugins.  We search that list for the 5 papers that cited a plugin most recently and retrieve their data. Then we search the papers that cited our plugins to find the 5 most cited papers." -->
 
 # Tour of the Citations Tab
 ## Heading or title section  
@@ -65,4 +63,4 @@ This section looks like this:
 The top fields citing this plugin are determined by ......
 
 ## Reminder
-Developers are urged to fill in the [citation.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed. 
+Developers are urged to fill in the [CITATION.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed to do our citation research. 
