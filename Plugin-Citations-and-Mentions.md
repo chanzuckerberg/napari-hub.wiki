@@ -1,6 +1,6 @@
 # Plugin Developers Start Here
 
-Developers are strongly urged to complete the [CITATION.cff](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) file for their plugin, even for existing plugins. You must have an [ORCID ID](https://orcid.org/) to create this file: 
+Developers are strongly urged to complete the [CITATION.cff](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) file for their plugin, even for existing plugins. An [ORCID ID](https://orcid.org/) is not required but it is highly recommended to complete this file: 
 1. Go to your plugin directory on GitHub.
 2. Click the `Add file` button on the top right of the directory window. 
 3. Choose `Create new file` from the dropdown.
