@@ -83,6 +83,7 @@ We source this from the npe2 metadata.
 You can set this by setting the `display_name` value in your npe2 manifest.
 
 See the [npe2 manifest reference](https://napari.org/stable/plugins/manifest.html) for more details.
+
 ### Name
 
 This is the name of the Python package that implements the plugin.
@@ -155,7 +156,7 @@ You can denote sections your plugin description by adding Level 2 Headings (e.g.
 We will automatically generate sidebar navigation for your plugin from the Level 2 Headings present in your plugin description.
 If your `description` begins with a Level 1 Heading, we will assume that this is a title (e.g. for your README) and drop it from the description.
 
-## Workflow Step
+### Workflow Step
 
 This is a list of workflow steps that your plugin supports.
 
@@ -169,7 +170,7 @@ You can set this field by defining labels in your napari hub configuration file,
 
 See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
 
-## Image Modality
+### Image Modality
 
 This is a list of Image Modalities that your plugin supports.
 
@@ -184,7 +185,7 @@ You can set this field by defining labels in your napari hub configuration file,
 See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
 
 
-## Supported Data
+### Supported Data
 
 This is a list of data types that your plugin supports.
 
@@ -196,16 +197,16 @@ You can set this field by defining labels in your napari hub configuration file,
 
 See our [Guide to Categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub) for more information. 
 
-## Plugin Type
+### Plugin Type
 
 
-## Save Extension
+### Save Extension
 
 
-## Save Layers
+### Save Layers
 
 
-## Open Extension
+### Open Extension
 
 
 ### Authors
