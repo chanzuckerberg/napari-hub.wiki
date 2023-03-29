@@ -528,3 +528,31 @@ visibility: public
 
 # ...
 ```
+
+## Removing your plugin from both napari and the napari hub
+As shown, the visibility of a plugin in the napari hub is determined by its level of visibility, which can be set to `public`, `hidden`, or `disabled`. However, regardless of its visibility level, any Python package on PyPI or conda with the `framework :: napari` trove classifier will appear in the napari plugin installation dialog. This means that even if a plugin is hidden or disabled in the napari hub, it can still be installed via the plugin installation dialog as long as it has the `framework :: napari` classifier. 
+
+Additionally, if a package with the `framework :: napari` classifier links to a private code repository, it will default to being public on the napari hub. This is because the hub cannot access the underlying configuration files in the repository.
+
+If you want to completely remove a plugin from the napari hub and the napari plugin installer, you need to remove the `framework :: napari` classifier from the project metadata. Once this classifier is removed, the Python package will be completely hidden from the napari hub and the plugin installer. However, it will still work as a plugin in napari when manually installed via `pip install <plugin>`.
+
+To remove the `framework :: napari` classifier, you can delete it from the project configuration file. Here's an example of how to do this in both a `setup.cfg` and `pyproject.toml` file:
+
+```cfg
+# setup.cfg file
+[metadata]
+classifiers = 
+    Framework :: napari # Remove this entry to hide your plugin
+    Programming Language :: Python
+    # And so on...
+```
+
+```toml
+# pyproject.toml
+[project]
+classifiers = [
+    "Framework :: napari", # Remove this entry to hide your plugin
+    "Programming Language :: Python",
+    # And so on...
+]
+```
