@@ -89,3 +89,12 @@ Currently the categories API uses S3 for fetching category data, but data can be
 - https://api.napari-hub.org/categories?use_dynamo_category=true
 - https://api.napari-hub.org/categories/Ablation?use_dynamo_category=true
 - https://api.napari-hub.org/categories/Ablation/versions/EDAM-BIOIMAGING:alpha06?use_dynamo_category=true
+
+### References
+
+- [EDAM Bioimaging ontology](https://bioportal.bioontology.org/ontologies/EDAM-BIOIMAGING)
+- [Category / tag system](https://docs.google.com/document/d/18NhiXHMQNItjyC8VvMFkK2o05_Lx5T679Ef9ucxt8AQ/edit#heading=h.t958x41jgp49)
+- [Categories PRD](https://docs.google.com/document/d/1JRpD3adHePFKUbOs7neNgxiI6sf8cSfDUo_3sITM0BU/edit#heading=h.7ueoyja6ijay)
+- [Categories Tech Spec](https://docs.google.com/document/d/1u6VeS0vvOQLaJtqtCj0uNcBLju8ApxzdMAMzflvVWi8/edit#heading=h.kb1qocvsc0ay)
+- [Categories launch](https://docs.google.com/document/d/1qAFklXaid6j7d1ie4WE0SgbJakOPmUVGDmCb5eFxWYI/edit)
+- [napari hub categories collaboration](https://docs.google.com/presentation/d/1AF37Oggs8h6fbm0CB-e5MkLqmszc70xI1JNUDhXVD5w/edit)
