@@ -178,6 +178,9 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 - It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
 - `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
+### Set up Local Dynamo
+Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Setting-up-local-dynamo
+
 ### Run backend server
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
@@ -223,14 +226,15 @@ As a result, engineers can iterate on features more quickly by following the loc
 Prior to running unit tests, you should install `pytest` by running the below command into your napari hub environment. As a general note, all of the packages that are installed should be in the virtual environment you created for the napari hub:
 
 ```
-pip install pytest
+pip install -r [<folder_name>/test-requirements.txt]
 ```
 
-The `backend` and `plugins` directories both contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies.
+The `backend`, `data-workflows` and `plugins` directories contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies.
 
 ```
 python -m pytest [backend/file_path]
 python -m pytest [plugins/file_path]
+python -m pytest [data-workflows/file_path]
 ```
 
 ## Running frontend + backend E2E
