@@ -12,13 +12,12 @@ Developers are strongly urged to complete the [CITATION.cff](https://docs.github
 Here is another example of [CITATION.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file). We use `CITATION.cff` to compile the list of plugins we gather statistics about. We pull a list of only those plugins that have this information completed. That list of plugins is used to gather citation statistics which are displayed on the plugin documentation page in the _Citations_ tab, as explained below.    
 
 # Overview
-The `Citation` tab is a tab on the plugin page that provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)) in any published information that you produce. The napari citation looks like this:  
+The `Citation` tab on the plugin page provides citation reference data for the plugin. We urge you to cite the plugin (and [napari](https://napari.org/stable/#citing-napari)!) in any published information that you produce. The napari citation looks like this:  
 
 napari contributors (2019). napari: a multi-dimensional image viewer for python.  
 [doi:10.5281/zenodo.3555620](https://zenodo.org/record/3555620)
 
 **Note:** This DOI will resolve to all versions of napari. To cite a specific version please find the DOI of that version on our [zenodo page](https://zenodo.org/record/3555620).
-
 
 # Citation Statistics  
 Citation statistics are based on what we find in [OpenAlex](https://openalex.org/). This is the simplified process:
@@ -28,14 +27,12 @@ Citation statistics are based on what we find in [OpenAlex](https://openalex.org
 * Locate the 5 papers in _Cited Plugins_ that cited the plugin most recently.
 * Locate the 5 papers in _Cited Plugins_ that were cited the most times by other publications.  
 
-Once we have this information, we present it on the Citations tab for each plugin. 
+Once we have this information, we present it on the `Citations` tab for each plugin. 
 
-# Tour of the Citations Tab
+# Tour of the `Citations` Tab
 ## Heading or title section  
-The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below:   
-  <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/227043180-88e0337f-565e-4726-a571-d3313ecf52fd.png">  
-
-The citation is available in different formats, including APA, BibTex, and RIS. 
+The heading or title section of the tab contains the name of the plugin and a brief overview, as shown below. The citation is available in different formats, including APA, BibTex, and RIS.   
+  <img width="831" alt="Citation-information-header" src="https://user-images.githubusercontent.com/113559244/227043180-88e0337f-565e-4726-a571-d3313ecf52fd.png">   
 
 ## How This Plugin has been Cited  
 The next section has three sub-sections: **Top Citations**, **Most Recent Citations**, and **Top Fields Citing this Plugin**. 
@@ -60,7 +57,7 @@ Notice that there is a link to access all the citations at the bottom of this se
 This section looks like this:   
   <img width="831" alt="top-fields-citing-this-plugin" src="https://user-images.githubusercontent.com/113559244/225704744-8488180d-dd21-4f3c-be70-c2e0ed10ac0c.png">  
   
-The top fields citing this plugin are determined by ......
+The top fields citing this plugin are determined by an algorithm that is still being developed. 
 
 ## Reminder
 Developers are urged to fill in the [CITATION.cff](https://citation-file-format.github.io/#/what-is-a-citation-cff-file) file on GitHub for their plugins. We pull a list of only those plugins that have this information completed to do our citation research. 
