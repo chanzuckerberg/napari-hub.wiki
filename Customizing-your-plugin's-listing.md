@@ -6,8 +6,8 @@ napari plugin developers can customize their plugin's listing on the napari hub 
 We have three sources of plugin information for the napari hub: 
 
 - PyPI (modifiable through Python Package Configuration files, such as setup.cfg)
-- npe2 (modifiable through the npe2 manifest file)
 - GitHub (modifiable through `.napari-hub` configuration folder)
+- npe2 (modifiable through the npe2 manifest file)
 
 ### PyPI
 
@@ -21,7 +21,7 @@ Plugin developers can modify these fields when they package their plugin by sett
 ### GitHub
 
 For some fields, we look to the plugin developer's GitHub repository instead of (or in addition to) PyPI.
-This is only supported, however, if the plugin developer has added a link to their GitHub repository in their PyPI metadata (see [Source Code](#code-repository)).
+This is only supported, however, if the plugin developer has added a link to their GitHub repository in their PyPI metadata (see [Source Code](#source-code)).
 
 Plugin developers can modify these fields by adding a `.napari-hub/` configuration folder to their repository, along with the relevant configuration files for a given field.
 We currently support two configuration files:
@@ -47,17 +47,17 @@ For each of the fields in a plugin's listing, we outline below how the field is 
 | Display Name     | ✅         | ✅         | ⛔          | ✅        | ✅        | npe2   | --       |
 | Name             | ✅         | ✅         | ⛔          | ⛔        | ✅        | PyPI   | --       |
 | Version          | ✅         | ✅         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
-| Summary          | ✅         | ✅         | ⛔          | ⛔        | ✅        | Github   | PyPI   |
-| Description      | ✅         | ⛔         | ⛔          | ⛔        | ✅        | Github   | PyPI   |
-| Workflow Step    | ✅         | ✅         | ✅          | ⛔        | ⛔        | Github   | --     |
-| Image Modality   | ✅         | ✅         | ✅          | ⛔        | ⛔        | Github   | --     |
-| Supported Data   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | Github   | --     |
+| Summary          | ✅         | ✅         | ⛔          | ⛔        | ✅        | GitHub   | PyPI   |
+| Description      | ✅         | ⛔         | ⛔          | ⛔        | ✅        | GitHub   | PyPI   |
+| Workflow Step    | ✅         | ✅         | ✅          | ⛔        | ⛔        | GitHub   | --     |
+| Image Modality   | ✅         | ✅         | ✅          | ⛔        | ⛔        | GitHub   | --     |
+| Supported Data   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | GitHub   | --     |
 | Plugin Type      | ✅         | ✅         | ✅          | ⛔        | ⛔        | npe2   | --       |
 | Save Extension   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | npe2   | --       |
 | Save Layers      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | npe2   | --       |
 | Open Extension   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | npe2   | --       |
-| Authors          | ✅         | ✅         | ✅          | ⛔        | ✅        | PyPI   | Github   |
-| License          | ✅         | ⛔         | ✅          | ⛔        | ⛔        | Github   | PyPI   |
+| Authors          | ✅         | ✅         | ✅          | ⛔        | ✅        | PyPI   | GitHub   |
+| License          | ✅         | ⛔         | ✅          | ⛔        | ⛔        | GitHub   | PyPI   |
 | Python Version   | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
 | Operating System | ✅         | ⛔         | ✅          | ⛔        | ⛔        | PyPI   | --       |
 | Requirements     | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
@@ -68,7 +68,7 @@ For each of the fields in a plugin's listing, we outline below how the field is 
 | Twitter          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Source Code      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Release Date     | ✅         | ✅         | ⛔          | ✅        | ⛔        | PyPI   | --       |
-| Visibility       | --        | --        | --         | --       | --       | Github | --       |
+| Visibility       | --        | --        | --         | --       | --       | GitHub | --       |
 
 ### Display Name
 
@@ -402,7 +402,7 @@ project_urls =
 # ...
 ```
 
-> **_NOTE:_**  If we detect that a Github repository is the target of the `url` value, we will assign this URL to the "[Source Code](#source-code)" field instead of the Project Site field.
+> **_NOTE:_**  If we detect that a GitHub repository is the target of the `url` value, we will assign this URL to the "[Source Code](#source-code)" field instead of the Project Site field.
 
 ### Documentation
 
