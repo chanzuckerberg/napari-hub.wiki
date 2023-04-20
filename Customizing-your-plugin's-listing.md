@@ -1,4 +1,4 @@
-napari plugin developers can customize their plugin's listing on the napari hub by updating the metadata associated with their Python package or adding napari-specific configuration files to their GitHub repository.
+napari plugin developers can customize their plugin's listing on the napari hub by updating the metadata associated with their Python package or adding napari hub-specific configuration files to their GitHub repository.
 
 
 ## Data sources
@@ -26,7 +26,7 @@ This is only supported, however, if the plugin developer has added a link to the
 Plugin developers can modify these fields by adding a `.napari-hub/` configuration folder to their repository, along with the relevant configuration files for a given field.
 We currently support two configuration files:
 
-- `.napari-hub/DESCRIPTION.md` for a napari-specific description (see [Description](#description))
+- `.napari-hub/DESCRIPTION.md` for a napari hub-specific description (see [Description](#description))
 - `.napari-hub/config.yml` for all other configurable fields
 
 > NOTE: We currently support loading these metadata from `.napari/` but to prevent confusion with the plugin manifest file (canonically, `napari.yml`), `.napari-hub/` is the preferred location for hub-specific configuration, metadata, and plugin documentation. We will deprecate support for `.napari/` at some point in the future.
@@ -141,7 +141,7 @@ We index this field for searching.
 
 We source this field from your GitHub repository at `.napari-hub/DESCRIPTION.md`.
 
-If we do not find a napari-specific description at `.napari-hub/DESCRIPTION.md`, we will source this from the `["info"]["description"]` field of the JSON returned by the PyPI API, which can be set by setting the `long_description` and `long_description_content_type` values in your package metadata.
+If we do not find a napari hub-specific description at `.napari-hub/DESCRIPTION.md`, we will source this from the `["info"]["description"]` field of the JSON returned by the PyPI API, which can be set by setting the `long_description` and `long_description_content_type` values in your package metadata.
 
 ``` INI
 # setup.cfg
