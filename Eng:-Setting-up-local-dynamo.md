@@ -69,3 +69,6 @@ $ export STACK_NAME="local"
 ```
 
 In the pynamo models, set up the host attribute of the metaclass to get the value assigned to `LOCAL_DYNAMO_HOST` environment variable.  As done [here](https://github.com/chanzuckerberg/napari-hub/blob/v23.04.0/data-workflows/activity/install_activity_model.py#L45).
+
+### Using the AWS CLI
+For more information on using the AWS CLI, please click [here](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tools.CLI.html#Tools.CLI.UsingWithDDB).
