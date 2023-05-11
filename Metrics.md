@@ -6,6 +6,8 @@ This captures plugin’s activity data, which includes Install Activity metrics 
 
 ## Architecture 
 
+<img width="1254" alt="Screenshot 2023-05-09 at 2 11 49 PM" src="https://github.com/chanzuckerberg/napari-hub/assets/70177777/94e09854-76db-4bd8-8209-b99709ec332f">
+
 The architecture consists of three major parts:
 
 1. The external datastore that holds the complete dataset.
