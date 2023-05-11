@@ -1,5 +1,3 @@
-# Metrics
-
 ## What is it?
 
 This captures plugin’s activity data, which includes Install Activity metrics and GitHub Activity metrics. 
