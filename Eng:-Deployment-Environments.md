@@ -2,7 +2,7 @@ The hub team uses several deployment environments to help with development, test
 
 ## Release Process
 
-The napari hub has a 2 week [release cycle](https://github.com/chanzuckerberg/napari-hub/wiki/Release-Process) that goes through different stages from development to production.  QA is heavily involved in the process and is vital for ensuring a smooth release.
+The napari hub has a 2 week [release cycle](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Release-Process) that goes through different stages from development to production.  QA is heavily involved in the process and is vital for ensuring a smooth release.
 
 Currently, the flow is:
 
