@@ -6,7 +6,7 @@ This captures plugin’s activity data, which includes Install Activity metrics 
 
 ## Architecture 
 
-[Image: Screenshot 2023-05-09 at 2.11.49 PM.png]The architecture consists of three major parts:
+The architecture consists of three major parts:
 
 1. The external datastore that holds the complete dataset.
 2. The data fetch workflow keeps the data fresh.
