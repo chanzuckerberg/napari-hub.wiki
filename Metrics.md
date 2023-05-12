@@ -112,11 +112,11 @@ Query for records from `github-activity` table with key condition expression `na
 ## Backfill
 
 Step 1: Launch `aws` and search for `Parameter Store` and click on it.
-[Image: Screenshot 2023-05-01 at 12.32.24 PM.png]
+<img width="1108" alt="Screenshot 2023-05-01 at 12 32 24 PM" src="https://github.com/chanzuckerberg/napari-hub/assets/70177777/116a1e3e-e4c3-4fa1-bfd4-c488e1c1f2fe">
 Step 2: Search for `napari-hub/data-workflows/config`.
-[Image: Screenshot 2023-05-01 at 12.37.04 PM.png]
+<img width="1697" alt="Screenshot 2023-05-01 at 12 37 04 PM" src="https://github.com/chanzuckerberg/napari-hub/assets/70177777/e40337bb-bcb3-4b79-9ed7-5b2aa5f6592c">
 Step 3: To backfill the entire data, set the `last_activity_fetched_timestamp` variable to 0 in the staging and prod environments to kickstart the workflow.
-[Image: Screenshot 2023-05-01 at 12.46.58 PM.png]
+<img width="880" alt="Screenshot 2023-05-01 at 12 46 58 PM" src="https://github.com/chanzuckerberg/napari-hub/assets/70177777/7e6e6e55-5e63-4362-8ad7-70ba2701cfc0">
 
 ### Troubleshooting
 
