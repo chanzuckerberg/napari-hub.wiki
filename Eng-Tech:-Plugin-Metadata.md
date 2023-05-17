@@ -41,7 +41,7 @@ The following are fields included in GitHub Metadata
 
 * `citation`
 * `license`
-* `authors`, `visibility`, `conda`, `category` are fetched from `.napari-hub/config.yml.`
+* `authors`, `visibility`, `conda`, `category` are fetched from `.napari-hub/config.yml`.
 * `description` is fetched from `.napari-hub/DESCRIPTION.md`
 * `project_urls` will be deprecated soon.
 
