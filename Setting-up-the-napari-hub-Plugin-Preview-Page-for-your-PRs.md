@@ -103,7 +103,7 @@ a "true fork" i.e. release the fork as a standalone plugin, you should probably 
 This message may also occur if you've mistyped your source code URL, or if it points to a personal account instead
 of the organization where your plugin is stored. In this case, you may also want to update the source code URL.
 
-[This guide](./customizing-plugin-listing#source-code) has information on how to set the source code URL of your plugin.
+[This guide](https://github.com/chanzuckerberg/napari-hub/wiki/Customizing-your-plugin's-listing#source-code) has information on how to set the source code URL of your plugin.
 
 ## How does it work?
 One of the challenges of building this preview is that much of the metadata of your 
