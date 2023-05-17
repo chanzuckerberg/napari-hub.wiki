@@ -179,7 +179,7 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 - `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 ### Set up Local Dynamo
-Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Setting-up-local-dynamo
+Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Setting-up-local-dynamo
 
 ### Run backend server
 
