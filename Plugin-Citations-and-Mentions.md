@@ -6,6 +6,7 @@ Developers are strongly urged to complete the [CITATION.cff](https://docs.github
 3. Choose `Create new file` from the dropdown.
 4. On the next screen that appears, enter `CITATION.cff` where it says `Name your file ...`. A blue bar appears across the top of the new file window.  
 5. Click the `Insert example` button on the blue bar to get the template for the file. 
+**Note: Do not enclose anything in quotation marks except the contents of the message field and the title field.
 6. Enter the correct data in the fields provided.   
 7. Scroll down, add a description (optional), and save the file. 
 
