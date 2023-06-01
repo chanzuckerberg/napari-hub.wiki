@@ -529,6 +529,8 @@ visibility: public
 # ...
 ```
 
+Note: You must release a new version of your plugin if you update the visibility in order for the change to take effect.
+
 ## Removing your plugin from both napari and the napari hub
 As shown, the visibility of a plugin in the napari hub is determined by its level of visibility, which can be set to `public`, `hidden`, or `disabled`. However, regardless of its visibility level, any Python package on PyPI or conda with the `framework :: napari` trove classifier will appear in the napari plugin installation dialog. This means that even if a plugin is hidden or disabled in the napari hub, it can still be installed via the plugin installation dialog as long as it has the `framework :: napari` classifier. 
 
@@ -556,3 +558,4 @@ classifiers = [
     # And so on...
 ]
 ```
+Note: You must release a new version of your plugin in order for the change to take effect.
