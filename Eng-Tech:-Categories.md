@@ -80,15 +80,7 @@ Categories can be accessed using the following APIs:
 - `https://api.napari-hub.org/categories/<name>/versions/<version>`
   - Example: https://api.napari-hub.org/categories/Ablation/versions/EDAM-BIOIMAGING:alpha06
 
-The APIs are relatively simple and mostly work by fetching the mappings from S3 / DynamoDB and returning the category list by `<name>`.
-
-### DynamoDB Flag
-
-Currently the categories API uses S3 for fetching category data, but data can be fetched from DynamoDB by specifying the DynamoDB query parameter. For each API above, you can specify `use_dynamo_category=true`:
-
-- https://api.napari-hub.org/categories?use_dynamo_category=true
-- https://api.napari-hub.org/categories/Ablation?use_dynamo_category=true
-- https://api.napari-hub.org/categories/Ablation/versions/EDAM-BIOIMAGING:alpha06?use_dynamo_category=true
+The APIs are relatively simple and mostly work by fetching the mappings from DynamoDB and returning the category list by `<name>`.
 
 ### References
 
