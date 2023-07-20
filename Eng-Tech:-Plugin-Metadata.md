@@ -111,6 +111,10 @@ cache/{plugin}/{version}-manifest.json
 
 ## Fetching New Plugin Data in data-workflows (Cron Job)
 
+Architecture spec for the plugin using Dynamo:
+
+![Plugin data architecture](https://github.com/chanzuckerberg/napari-hub/assets/14958785/a61a95e2-e35d-4173-8e71-1a660567c84d)
+
 
 `CloudWatch` event rule triggers the update to the data stored in DynamoDB. The schedule is set to once every 5 minutes for production, once every hour for staging, and once every day for dev environments. For more information, check out https://us-west-2.console.aws.amazon.com/cloudwatch/home#rules.
 
