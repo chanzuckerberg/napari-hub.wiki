@@ -178,7 +178,7 @@ Returns results from query on plugin table for the plugin name and version. It f
 Returns results from scan on latest_plugins index of plugin table. It filters to ensure the plugin visibility is public. The data for each plugin is formatted to include only the required fields from the data, and total_install from install_activity table.
 
 
-## Disaster Recovery:
+## Disaster Recovery
 Running the regular data-workflow for the plugin will backfill any missing data.
 
 ## Troubleshooting
