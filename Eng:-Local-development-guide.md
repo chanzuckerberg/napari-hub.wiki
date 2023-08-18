@@ -174,8 +174,6 @@ pip install -r backend/requirements.txt
 If you use an IDE, you should be able to configure the Python interpreter for your `napari-hub` project to use this virtual environment now.
 
 #### **_Note_**
-
-- It may be a good idea to update this document in `January 2023`, so that everything aligns with the current changes.
 - `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 ### Set up Local Dynamo
