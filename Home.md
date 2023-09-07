@@ -14,7 +14,6 @@ Welcome to the napari hub wiki!
   - [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Search)
   - [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-CDN)
   - [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Frontend-State-Management)
-  - [Preview page](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Preview-Page)
   - [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Plugin-Metadata)
   - [Feature flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
 - We also plan to document the following topics in the future:
