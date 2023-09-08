@@ -1,4 +1,4 @@
-### Docs
+#### Docs
 
 - [A plugin developer’s guide to categories on the napari hub](https://github.com/chanzuckerberg/napari-hub/wiki/Docs-%5C-A-plugin-developer%E2%80%99s-guide-to-categories-on-the-napari-hub)
 - [Customizing your plugin's listing](https://github.com/chanzuckerberg/napari-hub/wiki/Docs-%5C-Customizing-your-plugin's-listing)
@@ -9,14 +9,14 @@
 - [Roadmap Guide](https://github.com/chanzuckerberg/napari-hub/wiki/Docs-%5C-Roadmap-Guide)
 - [Writing the Perfect Description for your Plugin](https://github.com/chanzuckerberg/napari-hub/wiki/Docs-%5C-Writing-the-Perfect-Description-for-your-Plugin)
 
-### Backend
+#### Backend
 
 - [Architecture](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Backend-%5C-Architecture)
 - [Categories](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Backend-%5C-Categories)
 - [Metrics](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Backend-%5C-Metrics)
 - [Plugin Metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Backend-%5C-Plugin-Metadata)
 
-### Frontend
+#### Frontend
 
 - [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Frontend-%5C-CDN)
 - [Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Frontend-%5C-Feature-Flagging)
@@ -26,12 +26,12 @@
 - [Testing](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Frontend-%5C-Testing)
 - [Tooling](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Frontend-%5C-Tooling)
 
-### Local Development
+#### Local Development
 
 - [Dynamo](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Local-Dev-%5C-Dynamo)
 - [hub frontend and backend](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Local-Dev-%5C-hub-frontend-and-backend)
 
-### Release
+#### Release
 
 - [Deployment Environments](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Release-%5C-Deployment-Environments)
 - [Guide](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-%5C-Release-%5C-Guide)
