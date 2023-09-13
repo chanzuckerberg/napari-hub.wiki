@@ -6,19 +6,19 @@ Welcome to the napari hub wiki!
 
 ## Technical Documentation
 
-- See our [local development guide](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Local-development-guide) for information on how to get the napari hub development environment running locally on your machine.
+- See our [local development guide](Local-Dev-%E2%80%90-hub-frontend-and-backend) for information on how to get the napari hub development environment running locally on your machine.
 
-- See our documentation on [deployment environments](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
+- See our documentation on [deployment environments](Release-%E2%80%90-Deployment-Environments) for information on our release process, and how our production, staging, and dev environments work.
 
 - See below for high-level technical documentation on how the napari hub works and its features.
-  - [Search](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Search)
-  - [CDN](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-CDN)
-  - [Frontend State Management](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Frontend-State-Management)
-  - [Plugin metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech:-Plugin-Metadata)
-  - [Feature flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
+  - [Search](Frontend-%E2%80%90-Search)
+  - [CDN](Frontend-%E2%80%90-CDN)
+  - [Frontend State Management](Frontend-%E2%80%90-State-Management)
+  - [Plugin metadata](Backend-%E2%80%90-Plugin-Metadata)
+  - [Feature flagging](Frontend-%E2%80%90-Feature-Flagging)
 - We also plan to document the following topics in the future:
   - [Internationalization](https://github.com/chanzuckerberg/napari-hub/issues/676)
   - [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
   - [Search Engine Optimization](https://github.com/chanzuckerberg/napari-hub/issues/678)
   - [Feature Flags](https://github.com/chanzuckerberg/napari-hub/issues/686)
-  - [Release Process](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Release-Process)
+  - [Release Process](Release-%E2%80%90-Guide)
