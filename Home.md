@@ -16,9 +16,8 @@ Welcome to the napari hub wiki!
   - [Frontend State Management](Frontend-%E2%80%90-State-Management)
   - [Plugin metadata](Backend-%E2%80%90-Plugin-Metadata)
   - [Feature flagging](Frontend-%E2%80%90-Feature-Flagging)
+  - [Release Process](Release-%E2%80%90-Guide)
 - We also plan to document the following topics in the future:
   - [Internationalization](https://github.com/chanzuckerberg/napari-hub/issues/676)
   - [Server Side Rendering](https://github.com/chanzuckerberg/napari-hub/issues/677)
   - [Search Engine Optimization](https://github.com/chanzuckerberg/napari-hub/issues/678)
-  - [Feature Flags](https://github.com/chanzuckerberg/napari-hub/issues/686)
-  - [Release Process](Release-%E2%80%90-Guide)
