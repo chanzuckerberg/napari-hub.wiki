@@ -40,7 +40,7 @@ The following environment variables can be set with values to override default v
 
 ## How to run the script
 
-[The script](https://github.com/chanzuckerberg/napari-hub/blob/v23.04.0/data-workflows/local-dynamo-setup.sh) takes the names of tables to be created as arguments.
+[The script](https://github.com/chanzuckerberg/napari-hub/blob/v23.09.1/local-dynamo-setup.sh) takes the names of tables to be created as arguments.
 
 To access the remote table, you may need to set your `AWS_PROFILE` environment variable. Before running any of the below commands, make sure you run:
 
