@@ -55,6 +55,9 @@ ENV=dev
 SPLIT_IO_SERVER_KEY=<token>
 ```
 
+If the `SPLIT_IO_SERVER_KEY` environment variable is not defined, then all
+feature flags will be enabled by default.
+
 ## Run frontend server
 
 Make sure that you are in the `napari-hub/frontend` directory, and run the following command:
