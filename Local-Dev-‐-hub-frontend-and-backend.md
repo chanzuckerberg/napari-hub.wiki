@@ -44,7 +44,7 @@ The frontend authenticates as a GitHub OAuth app to allow an increase of the API
 
 ### Split.io API token
 
-[Eng: Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Feature-Flagging)
+[Feature Flagging](https://github.com/chanzuckerberg/napari-hub/wiki/Frontend-%E2%80%90-Feature-Flagging)
 
 To use Split.io locally, you can set the `ENV` and `SPLIT_IO_SERVER_KEY`
 environment variables in the `.env` file. The `ENV` variable can be set to `dev`
@@ -174,10 +174,12 @@ pip install -r backend/requirements.txt
 If you use an IDE, you should be able to configure the Python interpreter for your `napari-hub` project to use this virtual environment now.
 
 #### **_Note_**
+
 - `DEV_ENV.md` and `REMOTE_DEV.md` are deprecated and no longer being maintained.
 
 ### Set up Local Dynamo
-Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Setting-up-local-dynamo
+
+Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Local-Dev-%E2%80%90-Dynamo
 
 ### Run backend server
 
@@ -213,7 +215,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:12345 (http://127.0.0.1:12345/)
 ```
 
-Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub API interface. To run the frontend connected to the backend, follow one more step outlined at https://github.com/chanzuckerberg/napari-hub/wiki/Eng:-Local-development-guide#running-frontend--backend-e2e.
+Open a web browser and go to `http://127.0.0.1:12345`, and you should be able to see the napari hub API interface. To run the frontend connected to the backend, follow one more step outlined at https://github.com/chanzuckerberg/napari-hub/wiki/Local-Dev-%E2%80%90-hub-frontend-and-backend
 
 For any feature that you develop locally, you can now leverage this local development process to validate that the feature is functioning correctly. This process is especially useful, as sometimes the `GitHub Actions` either take a long time (more than 10 minutes) to complete their runs.
 
