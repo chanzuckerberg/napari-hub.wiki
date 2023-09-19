@@ -68,7 +68,7 @@ For each of the fields in a plugin's listing, we outline below how the field is 
 | Twitter          | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Source Code      | ✅         | ⛔         | ⛔          | ⛔        | ⛔        | PyPI   | --       |
 | Release Date     | ✅         | ✅         | ⛔          | ✅        | ⛔        | PyPI   | --       |
-| Visibility       | --        | --        | --         | --       | --       | GitHub | --       |
+| Visibility       | --        | --        | --         | --       | --       | npe2 | --       |
 
 ### Display Name
 
