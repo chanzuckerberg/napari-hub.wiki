@@ -1,3 +1,5 @@
+**Note categories in config.yml are being deprecated in favour of the categories in the npe2 manifest. This guide is here for legacy purposes only.**
+
 The napari hub lets users explore napari plugins based on the Imaging Modalities they are relevant to, the Workflow Steps they implement, and the Data Dimensions they support. We do this by offering filters on search listings and based on the plugin developer’s own annotations of their plugin selected from terms in the [EDAM Bioimaging ontology](https://github.com/edamontology/edam-bioimaging). 
 
 This guide orients plugin developers to the information architecture we implement and how to label their plugin so that it can be viewed using categories.
