@@ -171,7 +171,8 @@ Now that your environment is activated, navigate to your `napari-hub` folder and
 
 ```
 pip install --upgrade pip
-pip install -r backend/requirements.txt
+cd backend
+pip install -r requirements.txt
 ```
 
 If you use an IDE, you should be able to configure the Python interpreter for your `napari-hub` project to use this virtual environment now.
