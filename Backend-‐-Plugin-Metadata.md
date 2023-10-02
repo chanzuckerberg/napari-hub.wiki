@@ -57,8 +57,9 @@ Since the release of `npe2` (napari's new of plugin engine), a plugin manifest f
 
 ### Architecture
 
-Because discovering plugin manifests requires the fetching and inspection of Python package distributions, the discovery process must happen independently of the data fetch workflow. A separate lambda (the `plugins` lambda) is executed to discover manifests. This lambda is invoked by the data fetching process when a new plugin version is released. It discovers the manifest file for the plugin using `npe2`'s own fetching mechanism, and then writes the manifest to s3 under `cache/{plugin}/{version}-manifest.json`. When `npe2` metadata is requested e.g. by the frontend, the raw manifest is parsed into the appropriate fields. The raw manifest is made available through the API at the `/manifest/{plugin-name}` endpoint.
+Because discovering plugin manifests requires the fetching and inspection of Python package distributions, the discovery process must happen independently of the data fetch workflow. A separate lambda (the `plugins` lambda) is executed to discover manifests. This lambda is invoked by the data fetching process when a new plugin version is released. It discovers the manifest file for the plugin using `npe2`'s own fetching mechanism, and then writes the manifest to dynamo plugin-metadata table as record of `type=DISTRIBUTION`. 
 
+<!--
 For more detail on the manifest discovery implementation, see the [tech spec](https://docs.google.com/document/d/1g36PzXafm1vfbWSW2w4-0rX-xO5rv4rBo27e0_dSE1s/edit?usp=sharing) and the diagrams below.
 
 #### Diagrams
@@ -74,6 +75,7 @@ For more detail on the manifest discovery implementation, see the [tech spec](ht
 - The function reading a manifest (or the appropriate error message) from S3 is `napari-hub/backend/api/model/get_manifest`
 - The function parsing the frontend fields from the raw manifest is `napari-hub/backend/utils/parse_manifest`
 
+-->
 #### Metadata fields
 
 The `npe2` manifest specification is being regularly (and sometimes frequently) updated. Refer to the docs on napari.org for a full listing of the [manifest](https://napari.org/stable/plugins/manifest.html) and [contributions](https://napari.org/stable/plugins/contributions.html) specifications.
@@ -86,28 +88,6 @@ A subset of this metadata is used for the napari hub:
 - `writer_file_extensions` are a set of all `filename_extensions` declared in `writers` contributions
 - `writer_save_layers` are a set of all `layer_types` declared in `writers` contributions
 - `npe2` is `True` when the manifest's `npe1_shim` field is `False`, and vice versa
-
-## Fetching New Plugin Data in Backend (Cron Job)
-
-In `model.py -> update_cache()` of the backend codebase, we update the following files on `S3`:
-
-```
-excluded_plugins.json
-cache/public-plugins.json
-cache/hidden-plugins.json
-cache/index.json
-cache/{plugin}/{version}.json
-cache/{plugin}/{version}-manifest.json
-```
-
-`CloudWatch` event rule triggers the update event to refresh the cache in `S3` bucket. The schedule is set to once every 5 minutes for production, once every hour for staging, and once every day for dev environments. 
-
-
-## S3 Data Storage
-
-* `napari-hub-dev,` `napari-hub-staging`, and `napari-hub-prod` are our existing `S3` buckets used by application. Check out https://s3.console.aws.amazon.com/s3/home?region=us-west-2 for more information.
-* `S3` buckets napari-hub-{env} are used to hold the files specified in the above section, and are the ground truth data sources that populate the napari hub website: https://www.napari-hub.org/.
-* In `napari-hub-dev`, each dev-branch has its own subfolder at the top level, which contains the cache.
 
 
 ## Fetching New Plugin Data in data-workflows (Cron Job)
