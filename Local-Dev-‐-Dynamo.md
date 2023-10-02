@@ -53,11 +53,17 @@ The script can be run from the command line as follows, from the folder where th
 $ ./local-dynamo-setup.sh "install-activity" 
 ```
 This will create the table `local-install-activity` if it doesn't already exist in the local dynamo.
+This will also provide an option to backfill the local table with all the data present in the remote table.
 
 Multiple table names can also be passed in a single invocation as follows:
+```
+$ ./local-dynamo-setup.sh plugin-metadata category
+```
+
+The following command should create all the tables needed for the backend application:
 
 ```
-$ ./local-dynamo-setup.sh "install-activity" "github-activity" "category"
+$ ./local-dynamo-setup.sh category plugin plugin-metadata plugin-blocked install-activity github-activity 
 ```
 
 ### Pointing applications to local dynamo

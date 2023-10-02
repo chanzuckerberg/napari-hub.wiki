@@ -1,10 +1,11 @@
 The hub team uses several deployment environments to help with development, testing, and hosting the napari hub. 
 
 ## Release Process
+Currently, the releases are made on as needed basis.
 
-The napari hub has a 2 week [release cycle](https://github.com/chanzuckerberg/napari-hub/wiki/Release-%E2%80%90-Guide) that goes through different stages from development to production.  QA is heavily involved in the process and is vital for ensuring a smooth release.
+The napari hub's release process goes through different stages from development to production.  QA is heavily involved in the process and is vital for ensuring a smooth release.
 
-Currently, the flow is:
+The flow is:
 
 1. Any branches created with a `dev-` prefix are deployed to a dev environment. Currently, we are utilizing a single dev branch, `dev-shared`. The process for using this is as follows:
     - Create non-dev branches for all new PRs, e.g. instead of `dev-new-feature` it would be `new-feature`
@@ -23,24 +24,24 @@ Currently, the flow is:
 
 ## Cron Jobs
 
-We have one cron job set up in CloudWatch for updating the cached plugin data that runs every 5 minutes for production, staging, and development environments.
+We have one cron job set up in CloudWatch for updating the cached plugin data. This job runs once every 5 minutes in production, once every 1 hour in staging, and once every 24 hours in development environment.
 
 ## Production
 
 The production environment for the napari hub represents what all public facing users will see when visiting the hub at [https://napari-hub.org](https://napari-hub.org/) and [https://api.napari-hub.org.](https://api.napari-hub.org/)
 
-The architecture of the deployment can be found in these [diagrams](https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/view?page=0_0&invitationId=inv_045b5080-5a15-4d03-90dd-f6c285fa7c66#). Overall, the architecture consists of the following components:
+The architecture of the deployment can be found in these [diagrams](https://lucid.app/lucidchart/d32995a2-42d6-4ccd-84fc-9c5a097304de/view). Overall, the architecture consists of the following components:
 
 * ECS container for the frontend
 * AWS lambda for running backend code
 * API gateway proxying backend code and caching APIs
-* S3 bucket for storing plugin data
-* CloudWatch event for updating plugin S3 cache
+* Dynamo for storing plugin data
+* CloudWatch event for updating plugin data
 * CloudFront for caching frontend assets and serving as public endpoint to the hub
 * Terraform for managing infrastructure as code
 
 
-The tech stack for the backend is very simple: it’s primarily a Python application running as a Flask server that exposes several API endpoints for API gateway. There’s also an AWS client library for interacting with S3 and CloudWatch events.
+The tech stack for the backend is very simple: it’s primarily a Python application running as a Flask server that exposes several API endpoints for API gateway. There’s also an AWS client library for interacting with Dynamo and CloudWatch events.
 
 The tech stack for the frontend is a bit more involved, but generally it’s a TypeScript web application built with [React.js](https://reactjs.org/) and [Next.js](https://nextjs.org/). React.js allows us to build the frontend as a composition of components, making it easier to build UIs on top of each other, and Next.js provides us with utilities such as hosting, fetching data, and rendering components on the server for improved SEO and mobile response time.
 
@@ -64,6 +65,6 @@ The infrastructure and architecture is also the same as production and staging, 
 
 When developers create a branch prefixed by `dev-` in their IDE, it allows the branch to run the code using `GitHub Actions`, in which it generates the aforementioned url for the developers to see the actual changes of their features in the development environment. To remove a deployment, developers can delete the branch to cleanup and take down the development environment.
 
-By creating a branch with the aforementioned prefix, it also generates a folder and workspace with the same name as the branch in `S3` in the `napari-hub-dev` bucket and in `Terraform` in the `happy-sci-imaging` organization, respectively. 
+By creating a branch with the aforementioned prefix, it also generates a folder and workspace with the same name in `Terraform` in the `happy-sci-imaging` organization, respectively. 
 
 The development environment is very useful, in that it allows developers to simulate how the features would function in staging and production environments without the risk of accidentally breaking those environments. As such, the development environment allows the developers to quickly iterate on features until they are ready to be merged in, tested during the quality assurance process. and eventually be ready for all public facing users to see.

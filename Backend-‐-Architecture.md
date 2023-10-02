@@ -3,11 +3,13 @@ Napari Hub's backend acts as a conduit for accessing data specific to plugins on
 
 ## Infrastructure Architecture Summary
 
-We leverage serverless architecture to implement the backend service for the Napari Hub. The backend server runs on [Lambdas](https://aws.amazon.com/lambda/) in the AWS ecosystem. S3 is used to persist data rendered by the backend. Caching layers reduce the latency for user requests. The caching layers include caching of response using CloudFront and plugin metadata in S3.
+We leverage serverless architecture to implement the backend service for the Napari Hub. The backend server runs on [Lambdas](https://aws.amazon.com/lambda/) in the AWS ecosystem. DynamoDB is used to persist data rendered by the backend. Caching layers reduce the latency for user requests. The caching layers include caching of response using CloudFront and plugin data in Dynamo.
 
 ### Architecture Diagram
 
-https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/view
+The high level architecture diagram can be found here: https://lucid.app/lucidchart/d32995a2-42d6-4ccd-84fc-9c5a097304de/view
+
+To find more detailed architecture diagrams on [categories](https://github.com/chanzuckerberg/napari-hub/wiki/Backend-%E2%80%90-Categories), [metrics](https://github.com/chanzuckerberg/napari-hub/wiki/Backend-%E2%80%90-Metrics), and, [plugin-metadata](https://github.com/chanzuckerberg/napari-hub/wiki/Backend-%E2%80%90-Plugin-Metadata) please refer to their linked individual pages.
 
 ### Application Design Choices
 
@@ -16,25 +18,12 @@ As we leverage lambdas to serve the backend request, the application's startup n
 
 ## Client calls
 
-Currently, all the API calls the frontend client utilizes are GET methods routed to the backend through an API gateway. This call triggers the start of the flask application that renders the results for the requested path.
+Currently, all the API calls the frontend client utilizes are GET methods routed to the backend through an API gateway. This call triggers the start of the flask application that renders the results for the requested path. The code for this is defined in the backend module. 
 
+The Napari Hub does not support API calls for clients with POST methods.
 
 ## Data Update Jobs
 
-To reduce latency at request time, we pre-fetch data for plugins and pre-aggregate the metrics for the plugin. Data update jobs are run periodically in the background to keep those data up to date.
+To reduce latency at request time, we pre-fetch and compute data for plugins and pre-aggregate the metrics for the plugin. Data update jobs are run periodically in the background to keep those data up to date. The code this is defined in the data-workflows and plugin module.
 
-Currently, the Napari Hub does not support public  API calls for clients with POST methods. The POST calls are used exclusively to trigger data update workflows. So, we use API keys to authenticate all incoming POST requests to secure the data update workflows from being called without valid authorization.
-
-
-### Implementation details of securing data update workflow
-
-We need a shared secret between the workflow trigger (the caller) and the backend application (the callee) to secure the API calls.
-The `random_uuid` from the `random` provider in terraform securely generates the API key at the time of deployment of the infrastructure. This secret is known only to the callers and callees, keeping it secure. It can also be manually updated if needed. 
-In this case, the callee is a lambda, so the secret is passed to it as environment variables. In contrast, the event bridge's lambda invocation is the caller, so we format the call to include the API key header. 
-
-Code changes to introduce the API key: https://github.com/chanzuckerberg/napari-hub/pull/718
- 
-### Developer Notes
-When setting up new secure POST endpoints, the `X-API-Key` header with the valid API key value should be available to the endpoint's client. 
-
-If that endpoint does not have to be secured, the authentication made in `@app.before_request` should be revised.
+These workflows are not exposed via API calls.  

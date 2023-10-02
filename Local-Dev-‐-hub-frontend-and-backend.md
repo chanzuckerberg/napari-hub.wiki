@@ -183,27 +183,31 @@ If you use an IDE, you should be able to configure the Python interpreter for yo
 
 ### Set up Local Dynamo
 
-Please reference the detailed guide here: https://github.com/chanzuckerberg/napari-hub/wiki/Local-Dev-%E2%80%90-Dynamo
+To run the application completely locally, you will have to set up your local dynamo. 
+
+Please reference the detailed guide [here](https://github.com/chanzuckerberg/napari-hub/wiki/Local-Dev-%E2%80%90-Dynamo) for instructions to set up your local dynamo.
 
 ### Run backend server
 
 Make sure that you are in the `napari-hub/backend` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
 
-Set the necessary environment variables:
+To connect the backend server to local dynamo, set the following environment variables:
 
 ```
-export BUCKET=napari-hub-staging
+export STACK_NAME=local
+export LOCAL_DYNAMO_HOST=http://localhost:8000
+```
+Update the `STACK_NAME` and `LOCAL_DYNAMO_HOST` values to any relevant values if not using the default values.
+
+To connect the backend server to dev-shared dynamo, instead, set the following environment variables:
+
+```
+export STACK_NAME=dev-shared
 export AWS_PROFILE=sci-imaging
 ```
 
-To run the workflows involving querying the snowflake, you would also need access to the snowflake credentials in your environment variables. You can reach out to the team to get the credentials.
 
-```
-export SNOWFLAKE_USER=<snowflake_user>
-export SNOWFLAKE_PASSWORD=<snowflake_password>
-```
-
-Run the command:
+To start the server, run the command:
 
 ```
 python -m api.app
@@ -225,7 +229,54 @@ For any feature that you develop locally, you can now leverage this local develo
 
 As a result, engineers can iterate on features more quickly by following the local development process, and troubleshoot for errors more easily without the issues of external dependencies. Once you feel like the pr is in a good state, then you can proceed onto the next stages of the development process.
 
-### Tests
+
+### Run Data workflows:
+
+Make sure that you are in the `napari-hub/data-workflows` directory and in a virtual environment (see **Set up Python environment** for more information on how to set up your virtual environment in the IDE).
+
+To connect the data-workflows server to local dynamo, set the following environment variables:
+
+```
+export STACK_NAME=local
+export LOCAL_DYNAMO_HOST=http://localhost:8000
+```
+Update the `STACK_NAME` and `LOCAL_DYNAMO_HOST` values to any relevant values if not using the default values.
+
+To run the activity workflows that involves querying the snowflake, you would also need access to the snowflake credentials in your environment variables. You can reach out to the team to get the credentials.
+
+```
+export SNOWFLAKE_USER=<snowflake_user>
+export SNOWFLAKE_PASSWORD=<snowflake_password>
+```
+
+
+You can trigger the workflow by executing the handle method of the handler.
+
+```
+python -c 'from handler import handle; handle({"Records":[]}, None)'
+```
+
+#### Plugin Metadata
+To trigger the plugin metadata data fetch, you can pass the following record: `{"body": {"type":"plugin"}}`.
+
+The call to the handle method would look like this, as the json body will have to be an escaped string:
+
+```
+python -c 'from handler import handle; handle({"Records":[{"body": "{\"type\":\"plugin\"}"}]}, None)'
+```
+
+
+#### Plugin
+To trigger the plugin aggregation, you can pass the following record: 
+```
+{"dynamodb": {"Keys": {"name": {"S": "napari-demo"}, "version_type": {"S": "0.0.1"}}}}
+```
+The value of "napari-demo" should be replaced with relevant plugin name, and "0.0.1" with the corresponding version. This represents the essential parts of a dynamo stream record. 
+```
+python -c 'from handler import handle; handle({"Records":[{"dynamodb": {"Keys": {"name": {"S": "napari-demo"}, "version_type": {"S": "0.0.1"}}}}]}, None)'
+```
+
+### Unit Tests
 
 Prior to running unit tests, you should install `pytest` by running the below command into your napari hub environment. As a general note, all of the packages that are installed should be in the virtual environment you created for the napari hub:
 
@@ -233,13 +284,18 @@ Prior to running unit tests, you should install `pytest` by running the below co
 pip install -r [<folder_name>/test-requirements.txt]
 ```
 
-The `backend`, `data-workflows` and `plugins` directories contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies.
+The `backend`, `data-workflows`, `napari-hub-commons` and `plugins` directories contain unit tests that can be run with the below commands. In general, for cases in which the tests rely on the responses of the API or external data (AWS, Snowflake, etc), we rely on mocked objects to avoid external dependencies.
 
 ```
 python -m pytest [backend/file_path]
 python -m pytest [plugins/file_path]
 python -m pytest [data-workflows/file_path]
+python -m pytest [napari-hub-commons/file_path]
 ```
+
+### Behavioural Tests:
+
+To run behavioural tests, please follow the instructions specified [here](https://github.com/chanzuckerberg/napari-hub/blob/5f2eb62c9bea887befbff4ac833f1baced884fbe/backend/bdd_tests/README.md).
 
 ## Running frontend + backend E2E
 

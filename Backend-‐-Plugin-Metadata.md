@@ -1,8 +1,9 @@
-Summary: This feature details how we fetch metadata for plugins from various data sources. After aggregating all the metadata we need for plugins in the backend codebase, we display this information on the plugin detail page, e.g. [https://www.napari-hub.org/plugins/{plugin}](https://www.napari-hub.org/plugins/%7Bplugin). See below for more details on type of metadata, the specific fields we pull, and how often this runs.
+## Summary 
+This page details how we fetch metadata for plugins from various data sources. After aggregating all the metadata we need for plugins in the backend codebase, we display this information on the plugin detail page, e.g. [https://www.napari-hub.org/plugins/{plugin}](https://www.napari-hub.org/plugins/napari-demo). 
 
-Check out the napari hub tech diagram for high-level architecture of our system: https://lucid.app/lucidchart/1ad7e89e-7265-4a04-b37b-135e7a57432c/edit?page=0_0&invitationId=inv_045b5080-5a15-4d03-90dd-f6c285fa7c66
+See below for more details on type of metadata, the specific fields we pull, and how often this runs.
 
-Reminder: It may be a good idea to revisit this document in `January 2023`, to ensure it is up to date.
+Check out the napari hub tech diagram for high-level architecture of our system: https://lucid.app/lucidchart/d32995a2-42d6-4ccd-84fc-9c5a097304de/view
 
 ## PyPI Metadata
 
@@ -136,28 +137,28 @@ The data from Pypi, GitHub, and Manifest are all stored for the various versions
 Blocked plugins are listed here. The data in this table is filled manually.
 
 ## Workflow
-The generation of the records for plugins is a two-part process. The first step is to fetch all the required plugin metadata and write it to the plugin metadata table. The second step is to create/update the aggregate record for all of the plugins that have had updates to their metadata. 
+The generation of the records for plugins is a two-part process. The first step is to fetch all the required plugin metadata and write it to the plugin metadata table. The second step is to create/update the aggregate record for all the plugins that have had updates to their metadata. 
 
 ### Fetching and Updating plugin metadata
 
-**Fetch the latest plugins from Dynamo:** Get all the plugins currently marked as latest in the plugin table. 
+**Fetch the latest plugins from Dynamo:** Get all the plugins currently marked as latest in the plugin table. This produces a result of all the plugins marked as latest in our system.
 
-**Fetching plugin list from PyPI:** We make requests to PyPI to fetch all of the latest versions of plugins that are classified with the framework as napari. This helps generate a list of all the latest plugins.
+**Fetching plugin list from PyPI:** We make requests to PyPI to fetch the latest versions of plugins that are classified with the framework as napari. This helps generate a list of all the latest plugins.
 
-**Identify newly added plugins:** By filtering out those already in the plugin dynamo table marked as latest. For the newly added plugins, fetch metadata from various sources. Also, write a record to plugin-metadata of `type=PYPI` with `is_latest=True`.
+**Identify newly added plugins:** By filtering out the plugins already marked as latest in our system, we identify new plugins that have been added. For the newly added plugins, fetch metadata from various sources. Also, write a record to plugin-metadata of `type=PYPI` with `is_latest=True`.
 
-**Fetching PYPI metadata:** Get metadata such as the release information, code repository, etc from PyPI.
+**Fetching PYPI metadata:** Get metadata such as the release information, code repository, etc. from PyPI.
 
-**Fetching Github Metadata:** If a valid GitHub code repository link exists for the plugin, fetch information from the README and the config files.
+**Fetching GitHub Metadata:** If a valid GitHub code repository link exists for the plugin, fetch information from the README and the config files.
 
 **Fetching Manifest Metadata:** Invoke the plugin lambda to capture the data from its manifest as specified [above](https://github.com/chanzuckerberg/napari-hub/wiki/Eng-Tech%3A-Plugin-Metadata#npe2-enabled-metadata--manifest-files).
 
-**Identify stale plugins:** All the plugins not in the latest plugins list fetched from PYPI, or if their version doesn’t match the latest list, are stale. For those plugins, we update their PYPI record by removing the `is_latest` field.
+**Identify stale plugins:** All the plugins not in the latest plugins list fetched from PYPI, or if their version doesn't match the latest list, are stale. For those plugins, we update their PYPI record by removing the `is_latest` field.
 
 ### Writing to Plugin Metadata: 
 The metadata is written to the plugin metadata table. The different types of records are as follows:
 * The `PYPI` record is used to identify if a specific version of the plugin is the latest version. 
-* The `METADATA` record contains the metadata aggregated from PYPI and GitHub if valid code_repository url exists.
+* The `METADATA` record contains the metadata aggregated from PyPI and GitHub if a valid code_repository url exists.
 * The `DISTRIBUTION` record contains the data from the manifest files.
 
 ### Aggregating Plugin Data
@@ -168,23 +169,16 @@ The metadata is written to the plugin metadata table. The different types of rec
 
 ## Plugin API
 
-### /plugins/excluded
-Returns results from scan on plugin_blocked table, and the scan on excluded_plugins index of plugin table
-
 ### /plugins/\<plugin\>
-Returns results from query of latest_plugins index on plugin table for the plugin name.
-It filters to ensure the plugin visibility is either public or hidden. If no result is found, we return empty map
+Returns result from query of latest_plugins index on plugin table for the plugin name.
+It filters to ensure the plugin visibility is either public or hidden. If no result is found, the api returns a 404 HTTP status response.
 
 ### /plugins/\<plugin\>/versions/\<version\> 
-Returns results from query on plugin table for the plugin name and version. It filters to ensure the plugin visibility is either public or hidden. If no result is found, we return empty map
-
-### /plugins/index/
-Returns results from scan on latest_plugins index of plugin table. It filters to ensure the plugin visibility is public. The data for each plugin is formatted to include only the required fields from the data, and total_install from install_activity table.
+Returns result from query on plugin table for the plugin name and version. It filters to ensure the plugin visibility is either public or hidden. If no result is found, the api returns a 404 HTTP status response.
 
 
 ## Disaster Recovery
 Running the regular data-workflow for the plugin will backfill any missing data.
 
 ## Troubleshooting
-
-If any issue occurs from backfilling the data, look through Lambda’s execution logs to pinpoint the problem.
+If any issue occurs during data-workflow execution, look through Lambda’s execution logs to identify the problem.
