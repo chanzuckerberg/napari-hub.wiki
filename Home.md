@@ -4,6 +4,8 @@ Welcome to the napari hub wiki!
 
 - [Our team and how we work](Our-team-and-how-we-work) for more information on the napari hub team and how we work
 
+- [Bug prioritization](Bug-prioritization) for information on how we prioritize & triage bugs
+
 ## Technical Documentation
 
 - See our [local development guide](Local-Dev-%E2%80%90-hub-frontend-and-backend) for information on how to get the napari hub development environment running locally on your machine.
