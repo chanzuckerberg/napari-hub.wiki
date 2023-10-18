@@ -1,4 +1,4 @@
-# Bug Prioritization
+### # Bug Prioritization
 
 Issues identified to have critical or high prioritization will be addressed. Medium and low-priority tickets will be added to the backlog and picked up based on the engineering bandwidth and impact of the ticket.
 
